@@ -393,7 +393,7 @@ h1 .birthday{display:block;color:#e99aae;text-shadow:2px 3px 0 #fbe2e8}
   const saved=localStorage.getItem('birthday-recipient-name');
   if(saved){nameEdit.textContent=saved+' ♡';nameInput.value=saved}
  }catch(error){}
- nameEdit.addEventListener('click',()=>{nameInput.value=nameEdit.textContent.replace(/\\s*♡$/,'');openModal('nameModal');nameInput.focus()});
+ nameEdit.addEventListener('click',()=>{nameInput.value=nameEdit.textContent.replace(/\s*♡$/,'');openModal('nameModal');nameInput.focus()});
  document.getElementById('nameForm').addEventListener('submit',event=>{
   event.preventDefault();const name=nameInput.value.trim();
   if(!name){showToast('Nhập tên hoặc biệt danh trước nhé');nameInput.focus();return}
