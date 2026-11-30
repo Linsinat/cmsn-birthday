@@ -158,7 +158,7 @@
     .photo-edit{min-width:0;border:1px solid #e8dfda;background:#fffdfa;padding:8px}
     .photo-edit-preview{aspect-ratio:1.35/1;overflow:hidden;background:linear-gradient(135deg,#eaf0f0,#f1e2e4);display:grid;place-items:center;color:#a87888;font:italic 22px var(--serif)}
     .photo-edit-preview img{width:100%;height:100%;object-fit:cover}
-    .photo-edit input[type=url]{width:100%;margin-top:8px;padding:8px;border:1px solid #e8dfda;border-radius:7px;font-size:9px;min-width:0}
+    .photo-edit input[type=url],.photo-edit input[type=text]{width:100%;margin-top:8px;padding:8px;border:1px solid #e8dfda;border-radius:7px;font-size:9px;min-width:0}
     .file-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
     .file-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px 8px;background:#f0e6e5;color:#805466;font-size:9px;font-weight:800;cursor:pointer}
     .file-btn input{display:none}
@@ -364,7 +364,7 @@
         <div class="gallery-controls"><button class="gallery-control" id="prevPhoto" aria-label="Ảnh trước">←</button><button class="gallery-control" id="nextPhoto" aria-label="Ảnh tiếp theo">→</button></div>
       </aside>
     </div>
-    <div class="gallery-tools"><span class="helper">Ảnh chọn từ máy chỉ được lưu trên thiết bị này. Dùng URL ảnh công khai để người nhận cũng xem được.</span><button class="button button-main" id="editPhotos">Thêm / sắp xếp ảnh ✎</button></div>
+    <div class="gallery-tools"><span class="helper">Ảnh chọn từ máy chỉ được lưu trên thiết bị này. Dùng URL ảnh công khai để người nhận cũng xem được.</span><button class="button button-main" id="editPhotos">Thêm / đổi ảnh ✎</button></div>
   </section></div>
 
   <div class="modal" id="wishModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
@@ -385,7 +385,7 @@
     <section class="editor-section active" id="wordsSection">
       <div class="editor-grid">
         <div class="field"><label for="editRecipient">Tên người nhận</label><input id="editRecipient" maxlength="40" placeholder="Tên hoặc biệt danh"></div>
-        <div class="field"><label for="editHeadline">Tiêu đề chính</label><input id="editHeadline" maxlength="90" placeholder="Hôm nay là ngày của cậu."></div>
+        <div class="field"><label for="editHeadline">Tiêu đề chính</label><textarea id="editHeadline" rows="2" maxlength="90" placeholder="Mỗi dòng là một hàng tiêu đề."></textarea></div>
         <div class="field full"><label for="editIntro">Lời mở đầu trên trang</label><textarea id="editIntro" maxlength="450" placeholder="Viết vài dòng mở đầu..."></textarea></div>
         <div class="field full"><label for="editLetter">Lời nhắn riêng</label><textarea class="letter-input" id="editLetter" maxlength="4000" placeholder="Viết điều cậu thực sự muốn nói. Xuống dòng để chia đoạn."></textarea><span class="helper">Đây là nội dung hiện ra khi người nhận mở thư. Không có mẫu bắt buộc — cứ viết theo giọng của cậu.</span></div>
         <div class="field full"><label for="editSignature">Ký tên</label><input id="editSignature" maxlength="80" placeholder="Tên / biệt danh / một câu ngắn"></div>
@@ -417,7 +417,7 @@
     const LEGACY_KEY = 'a-little-day-card-v4';
     const DEFAULTS = {
       recipient:'cậu',
-      headline:'Hôm nay là ngày của cậu.',
+      headline:'Hôm nay là\nngày của cậu.',
       intro:'Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.',
       letter:'Chúc mừng sinh nhật cậu.\\n\\nTớ mong hôm nay sẽ là một ngày thật vui, có những điều bất ngờ nho nhỏ và những người cậu quý ở bên.\\n\\nBước sang tuổi mới, mong cậu có thêm nhiều cơ hội để làm điều mình thích, đủ can đảm thử những điều mới và đủ kiên nhẫn với những ngày chưa thật suôn sẻ. Đừng quên dành cho bản thân một chút dịu dàng nữa nhé.\\n\\nCảm ơn vì đã là cậu. Chúc cậu một tuổi mới thật đáng nhớ. ♡',
       signature:'Thương mến, ♡',
@@ -516,7 +516,14 @@
     function totalImages() { return Array.from({length:6},(_,i)=>currentImage(i)).filter(Boolean).length; }
     function render() {
       $('recipient').textContent = (config.recipient || 'cậu') + ' ♡';
-      $('headline').textContent = config.headline;
+      const headlineParts = config.headline.split('\\n',2);
+      $('headline').replaceChildren();
+      if (headlineParts.length > 1) {
+        $('headline').append(document.createTextNode(headlineParts[0]));
+        const accent = document.createElement('em');
+        accent.textContent = headlineParts[1];
+        $('headline').append(accent);
+      } else $('headline').textContent = config.headline;
       $('introText').textContent = config.intro;
       $('letterTitle').textContent = 'Gửi ' + (config.recipient || 'cậu') + ',';
       $('letterBody').textContent = config.letter;
@@ -630,6 +637,12 @@
         url.setAttribute('aria-label','URL ảnh ' + (i+1));
         url.value = config.photoUrls[i];
         url.dataset.photoUrl = String(i);
+        const caption = document.createElement('input');
+        caption.type = 'text';
+        caption.maxLength = 80;
+        caption.placeholder = 'Chú thích cho ảnh';
+        caption.value = config.photoCaptions[i] || '';
+        caption.dataset.photoCaption = String(i);
         const row = document.createElement('div');
         row.className = 'file-row';
         const label = document.createElement('label');
@@ -656,7 +669,7 @@
         status.className = 'helper';
         status.style.marginTop = '6px';
         status.textContent = source ? (config.photoUrls[i] ? 'Ảnh công khai' : 'Ảnh trên thiết bị này') : 'Chưa có ảnh';
-        card.append(preview,url,row,status);
+        card.append(preview,url,caption,row,status);
         editor.append(card);
       }
     }
@@ -668,7 +681,8 @@
         intro:$('editIntro').value.trim(),
         letter:$('editLetter').value.trim(),
         signature:$('editSignature').value.trim(),
-        photoUrls:urls
+        photoUrls:urls,
+        photoCaptions:Array.from(document.querySelectorAll('[data-photo-caption]'),input=>input.value.trim())
       });
       urls.forEach((url,i)=>{if(url) localPhotos[i]=''});
     }
