@@ -325,7 +325,7 @@
       recipient:'cậu',
       headline:'Chúc mừng sinh nhật!',
       intro:'Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.',
-      letter:'Chúc mừng sinh nhật cậu.\\n\\nTớ mong hôm nay sẽ là một ngày thật vui, có những điều bất ngờ nho nhỏ và những người cậu quý ở bên.\\n\\nBước sang tuổi mới, mong cậu có thêm nhiều cơ hội để làm điều mình thích, đủ can đảm thử những điều mới và đủ kiên nhẫn với những ngày chưa thật suôn sẻ. Đừng quên dành cho bản thân một chút dịu dàng nữa nhé.\\n\\nCảm ơn vì đã là cậu. Chúc cậu một tuổi mới thật đáng nhớ. ♡',
+      letter:'Chúc mừng sinh nhật cậu.\n\nTớ mong hôm nay sẽ là một ngày thật vui, có những điều bất ngờ nho nhỏ và những người cậu quý ở bên.\n\nBước sang tuổi mới, mong cậu có thêm nhiều cơ hội để làm điều mình thích, đủ can đảm thử những điều mới và đủ kiên nhẫn với những ngày chưa thật suôn sẻ. Đừng quên dành cho bản thân một chút dịu dàng nữa nhé.\n\nCảm ơn vì đã là cậu. Chúc cậu một tuổi mới thật đáng nhớ. ♡',
       signature:'Thương mến, ♡',
       photoUrls:['','','','']
     };
@@ -603,7 +603,6 @@
       const urlInput = event.target.closest('[data-photo-url]');
       if (!urlInput) return;
       const index = Number(urlInput.dataset.photoUrl);
-      config.photoUrls[index] = urlInput.value.trim();
       if (urlInput.value.trim()) {
         const preview = urlInput.parentElement.querySelector('.photo-edit-preview');
         preview.replaceChildren();
@@ -614,7 +613,7 @@
         urlInput.parentElement.querySelector('.helper').textContent = 'Đường dẫn ảnh sẽ đi theo link';
       }
     });
-    $('copyLetter').addEventListener('click',()=>copyText(config.letter + '\\n\\n' + config.signature));
+    $('copyLetter').addEventListener('click',()=>copyText(config.letter + '\n\n' + config.signature));
     $('copyWish').addEventListener('click',()=>copyText($('wishText').textContent));
     $('newWish').addEventListener('click',()=>{
       const old = $('wishText').textContent;
