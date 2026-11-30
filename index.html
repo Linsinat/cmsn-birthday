@@ -164,7 +164,28 @@
     .file-btn input{display:none}
     .remove-photo{border:0;background:transparent;color:#a49ba0;font-size:9px;text-decoration:underline}
     .editor-bottom{position:sticky;bottom:-34px;margin:22px -34px -34px;padding:15px 34px 20px;background:#fbf8f3;border-top:1px solid #e9e0da;display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .music-embed{margin-top:20px;width:100%;min-height:352px;border:0;background:#e9e7e4}
+    .music-visual-card{margin-top:20px;padding:17px 18px;background:#35323a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}
+    .music-visual-copy{display:flex;align-items:center;gap:11px;min-width:0}
+    .playing-dot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#b9d8c6;box-shadow:0 0 0 5px rgba(185,216,198,.12)}
+    .music-visual-copy div{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .music-visual-copy strong{font-size:11px;letter-spacing:.12em}
+    .music-visual-copy small{font-size:8px;letter-spacing:.14em;color:#b8afb9}
+    .visual-bars{height:35px;display:flex;align-items:center;gap:3px;flex:1;justify-content:center;min-width:65px}
+    .visual-bars i{display:block;width:3px;height:7px;border-radius:4px;background:#d9a4b3;transform-origin:center;animation:equalize 760ms ease-in-out infinite alternate;animation-delay:calc(var(--i)*-83ms)}
+    .visual-bars:not(.active) i,.visual-bars.paused i{animation-play-state:paused;height:5px}
+    .visual-toggle{flex:0 0 auto;padding:7px 9px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#eee5ea;font-size:8px;font-weight:700}
+    .music-embed{margin-top:10px;width:100%;min-height:352px;border:0;background:#e9e7e4}
+    .utility-panel{width:min(640px,100%)}
+    .utility-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+    .utility-item{min-width:0;padding:14px 12px;border:1px solid #e7ded8;background:#fffdfa;display:flex;align-items:center;gap:11px;text-align:left;transition:background .18s,border .18s,transform .18s}
+    .utility-item:hover{background:#f2e9e7;border-color:#d9c4c3;transform:translateY(-2px)}
+    .utility-icon{width:35px;height:35px;flex:0 0 auto;display:grid;place-items:center;background:#eaf0ef;color:#8d6572;font-size:17px}
+    .utility-item span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+    .utility-item strong{font-size:10px;color:#403a43}
+    .utility-item small{font-size:9px;line-height:1.45;color:#968d93}
+    .utility-item>b{margin-left:auto;color:#a4939a;font-size:14px}
+    .utility-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #e7ded8;color:#988e93;font-size:9px;line-height:1.6}
+    body.calm-mode *,body.calm-mode *:before,body.calm-mode *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     .spotify-link{display:inline-flex;margin-top:12px;color:#725d67;font-size:11px;font-weight:800;text-decoration:none}
     .spotify-link:hover{text-decoration:underline}
     .toast{position:fixed;z-index:60;left:50%;bottom:30px;transform:translate(-50%,12px);max-width:calc(100% - 28px);padding:11px 16px;background:#39343c;color:#fff;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;text-align:center}
@@ -175,6 +196,7 @@
     @keyframes slowspin{to{transform:rotate(360deg)}}
     @keyframes blink{0%,100%{opacity:.38;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
     @keyframes photoIn{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+    @keyframes equalize{0%{height:5px;opacity:.55}25%{height:22px}50%{height:11px}75%{height:29px}100%{height:16px;opacity:1}}
     @keyframes scatter{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
     @media(max-width:850px){
       .wrap{width:min(620px,calc(100% - 40px))}
@@ -204,9 +226,17 @@
       .wordmark{gap:8px}.mark{width:30px;height:30px}
       .wordmark-copy strong{font-size:9px}.wordmark-copy small{font-size:8px}
       .top-actions{gap:3px}
-      .top-btn{width:34px;height:34px;padding:0;justify-content:center;font-size:0;gap:0;border-color:#e5ddd7}
+      .top-btn{width:32px;height:34px;padding:0;justify-content:center;font-size:0;gap:0;border-color:#e5ddd7}
       .top-btn .ico{font-size:15px}
-      .top-btn.primary{width:37px;height:37px}
+      .top-btn.primary{width:36px;height:37px}
+      .wordmark-copy small{display:none}
+      .utility-grid{grid-template-columns:1fr}
+      .utility-item{min-height:62px}
+      .utility-foot{align-items:flex-start;flex-direction:column}
+      .music-visual-card{padding:14px 12px;gap:8px}
+      .visual-bars{gap:2px;min-width:48px}
+      .visual-bars i{width:2.5px}
+      .visual-toggle{font-size:7px;padding:7px}
       .hero{padding:27px 0 16px}
       .eyebrow{font-size:8px}
       h1{font-size:clamp(48px,13.8vw,66px);letter-spacing:-.06em}
@@ -275,6 +305,7 @@
       <span class="wordmark-copy"><strong>a little day</strong><small>A SMALL BIRTHDAY EDITION</small></span>
     </div>
     <div class="top-actions">
+      <button class="top-btn" id="toolsOpen" aria-label="Mở tiện ích"><span class="ico">✳</span>Tiện ích</button>
       <button class="top-btn" id="musicOpen" aria-label="Mở nhạc"><span class="ico">♫</span>Nhạc</button>
       <button class="top-btn" id="share" aria-label="Chia sẻ thiệp"><span class="ico">↗</span>Chia sẻ</button>
       <button class="top-btn primary" id="editOpen" aria-label="Chỉnh sửa thiệp"><span class="ico">✎</span>Sửa thiệp</button>
@@ -403,9 +434,29 @@
     <p class="kicker">THE SOUNDTRACK · 04</p>
     <h2 id="musicTitle">Một chút nhạc nhé.</h2>
     <p class="subcopy">DANGRANGTO — mở trình phát Spotify để chọn bài cậu thích.</p>
+    <div class="music-visual-card">
+      <div class="music-visual-copy"><span class="playing-dot"></span><div><strong>DANGRANGTO</strong><small>YOUR BIRTHDAY SOUNDTRACK</small></div></div>
+      <div class="visual-bars active" id="visualBars" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i></div>
+      <button class="visual-toggle" id="visualToggle" type="button" aria-pressed="true">Tắt hiệu ứng</button>
+    </div>
     <iframe class="music-embed" id="spotifyFrame" title="Spotify — DANGRANGTO" data-src="https://open.spotify.com/embed/artist/5xY6E5PMZNtz9jDvxTRiGI?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở DANGRANGTO trên Spotify ↗</a>
     <p class="helper">Quảng cáo, đăng nhập và quyền phát do Spotify quyết định; trang thiệp không thể tự tắt quảng cáo.</p>
+  </section></div>
+  <div class="modal" id="toolsModal" aria-hidden="true"><section class="panel utility-panel" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">LITTLE TOOLBOX · QUICK ACTIONS</p>
+    <h2 id="toolsTitle">Tiện ích nhỏ.</h2>
+    <p class="subcopy">Những thao tác cần dùng được gom ở đây, không phải tìm khắp trang.</p>
+    <div class="utility-grid">
+      <button class="utility-item" id="toolCopyLink"><span class="utility-icon">↗</span><span><strong>Sao chép link thiệp</strong><small>Gửi phiên bản đã chỉnh sửa</small></span><b>→</b></button>
+      <button class="utility-item" id="toolDownloadLetter"><span class="utility-icon">↓</span><span><strong>Tải lời nhắn</strong><small>Lưu thành tệp văn bản .txt</small></span><b>→</b></button>
+      <button class="utility-item" id="toolOpenAlbum"><span class="utility-icon">▧</span><span><strong>Mở album ảnh</strong><small>Xem và chuyển từng khoảnh khắc</small></span><b>→</b></button>
+      <button class="utility-item" id="toolEditPhotos"><span class="utility-icon">＋</span><span><strong>Quản lý ảnh</strong><small>Thêm, xóa, đặt chú thích</small></span><b>→</b></button>
+      <button class="utility-item" id="toolNewWish"><span class="utility-icon">✳</span><span><strong>Nhận lời chúc khác</strong><small>Đổi câu chúc ngẫu nhiên</small></span><b>→</b></button>
+      <button class="utility-item" id="toolMotion"><span class="utility-icon">◌</span><span><strong id="motionTitle">Giảm chuyển động</strong><small id="motionDescription">Bật chế độ xem dịu mắt</small></span><b>→</b></button>
+    </div>
+    <div class="utility-foot"><span>Được thiết kế để dùng bằng một tay trên điện thoại.</span><button class="button button-outline" id="toolEditWords">Chỉnh lời nhắn ✎</button></div>
   </section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -506,17 +557,25 @@
       document.body.classList.add('locked');
       const close = $(id).querySelector('.close');
       if (close) close.focus();
-      if (id === 'musicModal' && !$('spotifyFrame').src) $('spotifyFrame').src = $('spotifyFrame').dataset.src;
+      if (id === 'musicModal') {
+        if (!$('spotifyFrame').src) $('spotifyFrame').src = $('spotifyFrame').dataset.src;
+        if (!visualPaused) $('visualBars').classList.add('active');
+      }
     }
     function closeModal() {
+      const musicWasOpen = $('musicModal').classList.contains('open');
       modals.forEach(modal=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});
       document.body.classList.remove('locked');
+      if (musicWasOpen) {
+        $('visualBars').classList.remove('active');
+        $('spotifyFrame').src = '';
+      }
     }
     function currentImage(i) { return config.photoUrls[i] || localPhotos[i] || ''; }
     function totalImages() { return Array.from({length:6},(_,i)=>currentImage(i)).filter(Boolean).length; }
     function render() {
       $('recipient').textContent = (config.recipient || 'cậu') + ' ♡';
-      const headlineParts = config.headline.split('\\n',2);
+      const headlineParts = config.headline.split('\n',2);
       $('headline').replaceChildren();
       if (headlineParts.length > 1) {
         $('headline').append(document.createTextNode(headlineParts[0]));
@@ -736,9 +795,44 @@
         box.remove();
       }
     }
+    let visualPaused = false;
+    function setVisualizer(active) {
+      visualPaused = !active;
+      $('visualBars').classList.toggle('paused',!active);
+      $('visualToggle').textContent = active ? 'Tắt hiệu ứng' : 'Bật hiệu ứng';
+      $('visualToggle').setAttribute('aria-pressed',String(active));
+    }
+    function setCalmMode(active) {
+      document.body.classList.toggle('calm-mode',active);
+      try { localStorage.setItem('a-little-day-calm-mode',active?'1':'0'); } catch(error) {}
+      $('motionTitle').textContent = active ? 'Bật chuyển động' : 'Giảm chuyển động';
+      $('motionDescription').textContent = active ? 'Khôi phục hiệu ứng trang trí' : 'Bật chế độ xem dịu mắt';
+    }
+    function downloadLetter() {
+      const blob = new Blob([config.letter + '\\n\\n' + config.signature],{type:'text/plain;charset=utf-8'});
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = 'loi-nhan-sinh-nhat.txt';
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+      notify('Đã tải lời nhắn xuống máy.');
+    }
+    async function shareCard() {
+      const url = shareUrl();
+      const localOnly = localPhotos.some((photo,i)=>photo && !config.photoUrls[i]);
+      if(localOnly) notify('Lời nhắn đã sẵn sàng; ảnh tải từ máy chưa đi theo link.');
+      try {
+        if(navigator.share) await navigator.share({title:'Một ngày dành cho cậu ♡',text:'Có một chiếc thiệp nhỏ đang chờ cậu mở ra.',url});
+        else await copyText(url,'Đã sao chép link thiệp.');
+      } catch(error) {if(error.name!=='AbortError') await copyText(url,'Đã sao chép link thiệp.')}
+    }
 
     loadState();
     render();
+    try { setCalmMode(localStorage.getItem('a-little-day-calm-mode')==='1'); } catch(error) { setCalmMode(false); }
     $('openLetter').addEventListener('click',()=>openModal('letterModal'));
     $('navLetter').addEventListener('click',()=>openModal('letterModal'));
     $('dockLetter').addEventListener('click',()=>openModal('letterModal'));
@@ -750,15 +844,23 @@
     $('navMusic').addEventListener('click',()=>openModal('musicModal'));
     $('dockMusic').addEventListener('click',()=>openModal('musicModal'));
     $('musicOpen').addEventListener('click',()=>openModal('musicModal'));
-    $('share').addEventListener('click',async()=>{
-      const url=shareUrl();
-      const localOnly=localPhotos.some((photo,i)=>photo && !config.photoUrls[i]);
-      if(localOnly) notify('Lời nhắn đã sẵn sàng; ảnh tải từ máy chưa đi theo link.');
-      try {
-        if(navigator.share) await navigator.share({title:'Một ngày dành cho cậu ♡',text:'Có một chiếc thiệp nhỏ đang chờ cậu mở ra.',url});
-        else await copyText(url,'Đã sao chép link thiệp.');
-      } catch(error) {if(error.name!=='AbortError') await copyText(url,'Đã sao chép link thiệp.')}
+    $('share').addEventListener('click',shareCard);
+    $('toolsOpen').addEventListener('click',()=>openModal('toolsModal'));
+    $('toolCopyLink').addEventListener('click',()=>copyText(shareUrl(),'Đã sao chép link thiệp.'));
+    $('toolDownloadLetter').addEventListener('click',downloadLetter);
+    $('toolOpenAlbum').addEventListener('click',()=>{closeModal();activePhoto=0;renderGallery();openModal('galleryModal')});
+    $('toolEditPhotos').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('photos');openModal('editorModal')});
+    $('toolNewWish').addEventListener('click',()=>{
+      closeModal();
+      $('navWish').click();
+      const current=$('wishText').textContent;
+      let next=current;
+      while(next===current) next=wishes[Math.floor(Math.random()*wishes.length)];
+      $('wishText').textContent=next;
     });
+    $('toolMotion').addEventListener('click',()=>setCalmMode(!document.body.classList.contains('calm-mode')));
+    $('toolEditWords').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('words');openModal('editorModal')});
+    $('visualToggle').addEventListener('click',()=>setVisualizer(visualPaused));
     $('editOpen').addEventListener('click',()=>{fillEditor();switchEditorTab('words');openModal('editorModal')});
     $('editFromLetter').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('words');openModal('editorModal')});
     $('editPhotos').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('photos');openModal('editorModal')});
