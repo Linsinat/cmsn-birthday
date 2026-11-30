@@ -218,8 +218,11 @@
   (() => {
     const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(location.search);
-    const recipient = (params.get('to') || '').trim().slice(0,32);
+    let recipient = (params.get('to') || '').trim().slice(0,32);
     if (recipient) $('recipient').textContent = recipient + ' ♡';
+    $('recipient').title = 'Chạm để đổi tên người nhận';
+    $('recipient').style.cursor = 'pointer';
+    $('recipient').addEventListener('click',()=>{const next=prompt('Tên hoặc biệt danh người nhận:',recipient);if(next===null)return;recipient=next.trim().slice(0,32);$('recipient').textContent=(recipient||'cậu')+' ♡';const nextUrl=new URL(location.href);if(recipient)nextUrl.searchParams.set('to',recipient);else nextUrl.searchParams.delete('to');history.replaceState({},'',nextUrl);});
     const modals = [...document.querySelectorAll('.modal')];
     const toast = $('toast');
     let toastTimer;
@@ -230,6 +233,9 @@
     modals.forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal()}));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
     const showLetter=()=>openModal('letterModal'),showGallery=()=>openModal('galleryModal'),showWish=()=>openModal('wishModal');
+    // Thêm ảnh công khai bằng đường dẫn tương đối, ví dụ ./images/photo-01.jpg.
+    const galleryPhotos=['','',''];
+    galleryPhotos.forEach((src,index)=>{if(!src)return;const frame=$('gallery').children[index];if(!frame)return;frame.replaceChildren();const image=document.createElement('img');image.src=src;image.alt='Kỷ niệm '+(index+1);image.loading='lazy';frame.append(image)});
     $('openLetter').addEventListener('click',showLetter);$('navLetter').addEventListener('click',showLetter);
     $('openGallery').addEventListener('click',showGallery);$('navGallery').addEventListener('click',showGallery);
     $('navWish').addEventListener('click',showWish);
