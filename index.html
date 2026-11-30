@@ -3,243 +3,338 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff8f8">
-  <meta name="description" content="Một chiếc thiệp sinh nhật nhỏ, dịu dàng và được chuẩn bị riêng cho ngày đặc biệt của cậu.">
+  <meta name="theme-color" content="#fff9fa">
+  <meta name="description" content="Một chiếc thiệp sinh nhật nhỏ, được viết riêng cho cậu.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="A little day">
-  <meta property="og:title" content="Một ngày thật đặc biệt dành cho cậu ♡">
-  <meta property="og:description" content="Có một chiếc thiệp nhỏ và vài điều dễ thương đang chờ cậu mở ra.">
+  <meta property="og:title" content="Một ngày đặc biệt dành cho cậu ♡">
+  <meta property="og:description" content="Mở thiệp nhé — có vài điều dễ thương đang chờ cậu.">
   <meta property="og:url" content="https://linsinat.github.io/cmsn-birthday/">
   <meta property="og:image" content="https://linsinat.github.io/cmsn-birthday/share-card.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/svg+xml">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Một ngày thật đặc biệt dành cho cậu ♡">
-  <meta name="twitter:description" content="Có một chiếc thiệp nhỏ và vài điều dễ thương đang chờ cậu mở ra.">
-  <meta name="twitter:image" content="https://linsinat.github.io/cmsn-birthday/share-card.svg">
   <title>A little day — Happy Birthday ♡</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <style>
-    :root{--paper:#fffafa;--ink:#544b62;--muted:#958b9f;--pink:#e99caf;--pink-dark:#cf8298;--blue:#b9d8e9;--blue-deep:#7eaec8;--cream:#fff0dc;--line:#f1e5e8;--white:#fff;--shadow:0 22px 70px rgba(116,91,111,.12);--sans:"DM Sans",sans-serif;--serif:"Playfair Display",Georgia,serif}
+    :root{--bg:#fff9fa;--ink:#554d61;--muted:#988e9e;--pink:#df9caf;--pink2:#f7e3e9;--blue:#c5dce9;--blue2:#edf5f8;--line:#f0e5e9;--white:#fff;--shadow:0 24px 70px #795c6c18;--sans:"DM Sans",sans-serif;--serif:"Playfair Display",Georgia,serif}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-    body{min-height:100svh;overflow-x:hidden}
-    button{font:inherit;color:inherit;cursor:pointer}
-    button:focus-visible{outline:3px solid #9fc7dc;outline-offset:4px}
-    .page{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:76px minmax(0,1fr) 82px;padding:0 clamp(22px,6vw,92px);overflow:hidden;background:radial-gradient(ellipse at 10% 15%,#fce8ed 0,transparent 28%),radial-gradient(ellipse at 88% 18%,#e8f3f9 0,transparent 30%),radial-gradient(ellipse at 70% 100%,#fff1df 0,transparent 32%),var(--paper)}
-    .grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
-    .top{width:100%;max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:3}
-    .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#897d91}
-    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--pink-dark);font-size:18px;box-shadow:0 5px 18px #b995a21a}
-    .top-right{display:flex;align-items:center;gap:10px}
-    .date-tag{font-size:10px;letter-spacing:.13em;font-weight:800;color:#9b91a2;text-transform:uppercase}
-    .icon-btn{width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:#ffffffc9;display:grid;place-items:center;font-size:16px;transition:.22s}
-    .icon-btn:hover{transform:translateY(-2px);background:white;box-shadow:0 7px 18px #b995a21a}
-    .main{width:100%;max-width:1190px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.92fr);align-items:center;gap:clamp(30px,6vw,90px);padding:12px 0 24px}
-    .intro{position:relative;z-index:2;animation:enter .8s both}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #f0e1e5;background:#ffffffa8;border-radius:999px;color:#a88d9a;font-size:10px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
-    .eyebrow i{width:7px;height:7px;border-radius:50%;background:#e9a2b4;box-shadow:0 0 0 4px #f8e8ed}
-    h1{font:700 clamp(60px,7.2vw,98px)/.98 var(--serif);letter-spacing:-.055em;margin:25px 0 15px;color:#5d526b}
-    h1 span{display:block;color:var(--pink-dark);font-style:italic}
-    .to-line{display:flex;align-items:center;gap:9px;margin:18px 0 14px;color:#9c8d9e;font-size:13px;font-weight:600}
-    .to-name{font:700 23px var(--serif);color:#7d9fb4}
-    .lead{max-width:435px;color:var(--muted);font-size:14px;line-height:1.9;margin:0}
-    .actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:27px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;padding:13px 18px;font-size:12px;font-weight:800;border:1px solid transparent;transition:transform .22s,box-shadow .22s,background .22s}
-    .btn:hover{transform:translateY(-3px)}
-    .btn-main{background:#e8a2b4;color:white;box-shadow:0 6px 0 #d78fa4,0 12px 24px #d78fa433}
-    .btn-main:hover{box-shadow:0 8px 0 #d78fa4,0 17px 28px #d78fa433}
-    .btn-soft{background:#ffffffc9;border-color:var(--line);color:#81758b}
-    .btn-soft:hover{background:#fff;box-shadow:0 9px 22px #b995a21a}
-    .micro{display:flex;align-items:center;gap:8px;margin-top:25px;color:#b2a4b1;font-size:10px;font-weight:700;letter-spacing:.04em}
-    .micro span{color:#d994a7;font-size:15px}
-    .scene{position:relative;min-height:490px;display:grid;place-items:center;animation:enter .9s .12s both}
-    .scene-ring{position:absolute;width:min(39vw,470px);aspect-ratio:1;border-radius:50%;border:1px solid #f0dfe5;box-shadow:0 0 0 18px #ffffff48,0 0 0 19px #e5eef2a8}
-    .scene-ring:before,.scene-ring:after{content:"";position:absolute;border:1px dashed #e7cbd4;border-radius:50%;inset:8%;animation:rotate 48s linear infinite}
-    .scene-ring:after{inset:-9%;border-color:#d5e5ec;animation-direction:reverse;animation-duration:70s}
-    .birthday-card{position:relative;width:min(100%,420px);min-height:430px;border:1px solid #ffffff;background:linear-gradient(150deg,#fff 0%,#fff8f8 55%,#f2f8fb 100%);border-radius:34px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px 25px;overflow:hidden;transform:rotate(1.3deg);transition:transform .4s}
-    .birthday-card:hover{transform:rotate(0) translateY(-4px)}
-    .card-topline{position:absolute;top:23px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#b6a4b2;font-weight:800}
-    .card-caption{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#a99baa;font:italic 14px var(--serif)}
-    .cake-art{width:min(100%,320px);height:auto;overflow:visible;filter:drop-shadow(0 17px 16px #bd9eaa25);animation:float 4.5s ease-in-out infinite}
-    .orbit{position:absolute;font-size:23px;color:#dca2b2;animation:twinkle 3s ease-in-out infinite}
-    .o1{top:90px;left:42px}.o2{top:142px;right:40px;animation-delay:1s;font-size:17px}.o3{bottom:85px;left:62px;animation-delay:.5s;font-size:16px}
-    .balloon{position:absolute;width:43px;height:57px;border-radius:52% 48% 50% 50%;opacity:.86;box-shadow:inset 7px 6px 0 #ffffff60}
-    .balloon:after{content:"";position:absolute;left:50%;top:100%;height:48px;border-left:1px solid currentColor;opacity:.45}
-    .balloon.p{background:#f1c0cc;color:#e8aab9;top:56px;right:40px;transform:rotate(12deg)}
-    .balloon.b{background:#c5deeb;color:#a9cadb;bottom:65px;right:30px;transform:rotate(-12deg)}
-    .bottom{width:100%;max-width:750px;margin:auto;display:flex;justify-content:center;align-items:center;position:relative;z-index:4}
-    .nav{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;background:#ffffffc9;border:1px solid #f0e5e8;border-radius:18px;box-shadow:0 10px 35px #aa8b9817;backdrop-filter:blur(14px)}
-    .nav-btn{display:flex;align-items:center;gap:9px;padding:9px 16px;border:0;border-radius:13px;background:transparent;color:#8f8296;font-size:11px;font-weight:800;transition:.2s}
-    .nav-btn:hover{background:#fff1f4;color:#bd8297}
-    .nav-btn .ico{font-size:17px}
-    .footer-credit{position:absolute;right:0;bottom:18px;color:#b9abb7;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-    .footer-credit b{color:#d98fa4}
-    .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#574c6240;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:.25s}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer;color:inherit}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b9d5e4;outline-offset:3px}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .backdrop{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 4% 9%,#fbe9ee 0,transparent 29%),radial-gradient(ellipse at 95% 20%,#e9f4f8 0,transparent 30%),radial-gradient(ellipse at 68% 100%,#fff1e4 0,transparent 33%),var(--bg)}
+    .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+    .shell{width:min(1160px,calc(100% - 56px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;color:#887c91;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--line);border-radius:12px;background:#ffffffc9;display:grid;place-items:center;color:var(--pink);font-size:18px;box-shadow:0 6px 20px #967a8812}
+    .top-actions{display:flex;gap:9px;align-items:center}
+    .quiet-btn{height:39px;border:1px solid var(--line);border-radius:13px;padding:0 14px;background:#ffffffc7;color:#84798c;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;transition:.2s}
+    .quiet-btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 22px #977b8914}
+    .quiet-btn .glyph{font-size:16px;color:#c58ca0}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);align-items:center;gap:clamp(38px,7vw,100px);min-height:calc(100svh - 152px);padding:20px 0 92px}
+    .copy{position:relative;z-index:2;animation:rise .8s both}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #f0e3e8;border-radius:999px;background:#ffffffa6;color:#a18f9f;font-size:9px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#e2a2b4;box-shadow:0 0 0 4px #f8e9ed}
+    h1{max-width:580px;margin:25px 0 14px;color:#5c5369;font:700 clamp(56px,7vw,91px)/.99 var(--serif);letter-spacing:-.055em}
+    h1 em{display:block;color:#ca8da1;font-weight:600}
+    .recipient-line{display:flex;align-items:center;gap:9px;margin:20px 0 13px;color:#a093a1;font-size:12px;font-weight:600}
+    .recipient-name{color:#7f9fb2;font:700 23px var(--serif)}
+    .lead{max-width:440px;margin:0;color:var(--muted);font-size:14px;line-height:1.9;white-space:pre-line}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+    .btn{min-height:46px;padding:0 18px;border:1px solid transparent;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:11px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:#df9caf;color:#fff;box-shadow:0 5px 0 #cc8b9f,0 12px 24px #d392a522}
+    .btn-primary:hover{box-shadow:0 7px 0 #cc8b9f,0 16px 27px #d392a533}
+    .btn-secondary{background:#ffffffd4;border-color:var(--line);color:#81758b}
+    .btn-secondary:hover{background:#fff;box-shadow:0 8px 22px #977b8914}
+    .small-note{display:flex;align-items:center;gap:8px;margin-top:23px;color:#b2a5b3;font-size:10px;font-weight:700}
+    .small-note span{color:#d99aaa;font-size:15px}
+    .visual{position:relative;min-height:490px;display:grid;place-items:center;animation:rise .9s .12s both}
+    .halo{position:absolute;width:min(39vw,445px);aspect-ratio:1;border:1px solid #efdee4;border-radius:50%;box-shadow:0 0 0 17px #ffffff48,0 0 0 18px #e6eff2a3}
+    .halo:before,.halo:after{content:"";position:absolute;inset:8%;border:1px dashed #e7cbd5;border-radius:50%;animation:spin 48s linear infinite}
+    .halo:after{inset:-9%;border-color:#d3e4ec;animation-direction:reverse;animation-duration:70s}
+    .art-card{position:relative;width:min(100%,405px);min-height:430px;border:1px solid #fff;border-radius:33px;background:linear-gradient(150deg,#fff 0%,#fff7f8 57%,#f2f8fb 100%);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;overflow:hidden;transform:rotate(1deg);transition:transform .35s}
+    .art-card:hover{transform:rotate(0) translateY(-4px)}
+    .art-kicker,.art-caption{position:absolute;left:15px;right:15px;text-align:center;color:#b3a2b1;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .art-kicker{top:22px}.art-caption{bottom:19px;font:italic 14px var(--serif);letter-spacing:0;text-transform:none}
+    .cake{width:min(100%,310px);height:auto;overflow:visible;filter:drop-shadow(0 17px 16px #bd9eaa25);animation:float 4.5s ease-in-out infinite;cursor:pointer}
+    .cake:focus-visible{outline:none;filter:drop-shadow(0 0 8px #e3a5b7)}
+    .spark{position:absolute;color:#d99eaf;font-size:20px;animation:twinkle 3s ease-in-out infinite}
+    .s1{top:87px;left:39px}.s2{right:40px;top:145px;animation-delay:.8s;font-size:16px}.s3{bottom:80px;left:55px;animation-delay:1.4s;font-size:15px}
+    .balloon{position:absolute;width:38px;height:51px;border-radius:52% 48% 50% 50%;box-shadow:inset 6px 5px 0 #ffffff66;opacity:.9}
+    .balloon:after{content:"";position:absolute;left:50%;top:100%;height:45px;border-left:1px solid currentColor;opacity:.45}
+    .balloon.pink{right:36px;top:55px;background:#f1c0cc;color:#e8aab9;transform:rotate(12deg)}
+    .balloon.blue{right:26px;bottom:61px;background:#c5ddea;color:#a9cadb;transform:rotate(-12deg)}
+    .quick-strip{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+    .quick-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #f0e6e9;border-radius:999px;background:#ffffff8c;color:#9a8d9e;font-size:10px;font-weight:700}
+    .quick-pill b{color:#d398aa;font-size:14px}
+    .bottom-nav{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:7px;border:1px solid #f0e5e9;border-radius:18px;background:#ffffffdf;box-shadow:0 12px 36px #96798822;backdrop-filter:blur(18px)}
+    .nav-btn{min-width:105px;min-height:45px;padding:6px 12px;border:0;border-radius:12px;background:transparent;color:#8e8294;display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:800;transition:.2s}
+    .nav-btn:hover{background:#fff0f4;color:#bd8297}
+    .nav-ico{font-size:16px;color:#cf98a9}
+    .credit{position:fixed;right:28px;bottom:28px;color:#bdafbc;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+    .credit b{color:#d99aaa}
+    .modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#54495f50;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
     .modal.open{opacity:1;visibility:visible}
-    .modal-card{position:relative;width:min(540px,100%);max-height:min(88svh,760px);overflow:auto;padding:32px;border-radius:27px;background:#fffdfd;border:1px solid white;box-shadow:0 28px 90px #4d3d5830;transform:translateY(14px) scale(.98);transition:transform .3s}
-    .modal.open .modal-card{transform:translateY(0) scale(1)}
-    .modal-card.wide{width:min(760px,100%)}
-    .close{position:absolute;right:16px;top:15px;width:34px;height:34px;border:0;border-radius:50%;background:#fff0f3;color:#b57d91;font-size:20px}
-    .kicker{margin:0 42px 10px 0;color:#c18b9e;font-size:9px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
-    .modal h2{font:700 34px/1.12 var(--serif);color:#62566f;margin:0 0 12px}
-    .modal-copy{color:#998e9f;font-size:13px;line-height:1.8;margin:0}
-    .letter{margin-top:20px;padding:23px 24px;border:1px solid #f2e6e8;border-radius:18px;background:linear-gradient(135deg,#fff8f7,#f7fbfd);color:#827889;font-size:13px;line-height:2}
-    .letter p{margin:0 0 13px}.letter p:last-of-type{margin-bottom:0}
-    .signature{margin-top:16px;color:#c9899e;font:italic 21px var(--serif)}
-    .wish-card{min-height:150px;margin:20px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,#fff0f3,#f0f8fb);display:grid;place-items:center;text-align:center}
-    .wish-card p{margin:0;max-width:430px;color:#82758b;font:600 20px/1.6 var(--serif)}
-    .modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
-    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-    .photo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:17px;border:1px solid #f0e5e8;background:linear-gradient(145deg,#fff0f3,#f0f7fb);display:grid;place-items:center}
-    .photo img{width:100%;height:100%;object-fit:cover;display:block}
-    .photo-empty{text-align:center;padding:12px;color:#b19eae;font-size:10px;line-height:1.6;font-weight:700}
-    .photo-empty b{display:block;color:#d8a6b5;font:700 30px var(--serif);margin-bottom:5px}
-    .gallery-note{margin:13px 0 0;color:#b1a5b2;font-size:10px;line-height:1.7;text-align:center}
-    .toast{position:fixed;z-index:40;left:50%;bottom:25px;transform:translate(-50%,14px);padding:11px 17px;border-radius:999px;background:#63576d;color:white;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 25px #55445d30;white-space:nowrap}
+    .panel{position:relative;width:min(560px,100%);max-height:min(88svh,800px);overflow:auto;padding:32px;border:1px solid #fff;border-radius:27px;background:#fffdfd;box-shadow:0 28px 90px #4d3d5838;transform:translateY(13px) scale(.985);transition:transform .25s}
+    .modal.open .panel{transform:translateY(0) scale(1)}
+    .panel.wide{width:min(760px,100%)}
+    .panel h2{margin:0 38px 10px 0;color:#60566d;font:700 33px/1.12 var(--serif)}
+    .kicker{margin:0 38px 10px 0;color:#c28da0;font-size:9px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}
+    .subcopy{margin:0;color:#9c91a0;font-size:12px;line-height:1.8}
+    .close{position:absolute;top:15px;right:15px;width:35px;height:35px;border:0;border-radius:50%;background:#fff0f3;color:#b77f93;font-size:21px}
+    .letter-paper{margin-top:19px;padding:24px;border:1px solid #f0e6e9;border-radius:19px;background:linear-gradient(135deg,#fff8f7,#f5fafc);color:#82788b;font-size:13px;line-height:2;white-space:pre-line}
+    .signature{margin-top:17px;color:#c58ba0;font:italic 21px var(--serif)}
+    .panel-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .wish-box{min-height:150px;margin:20px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,#fff0f3,#eff7fb);display:grid;place-items:center;text-align:center}
+    .wish-box p{margin:0;max-width:430px;color:#82768b;font:600 20px/1.6 var(--serif)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    .photo-tile{position:relative;min-width:0;aspect-ratio:4/5;overflow:hidden;border:1px solid #f0e5e9;border-radius:17px;background:linear-gradient(145deg,#fff0f3,#eef6fa);display:grid;place-items:center}
+    .photo-tile img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-placeholder{padding:12px;text-align:center;color:#ad9eae;font-size:10px;line-height:1.6;font-weight:700}
+    .photo-placeholder b{display:block;margin-bottom:5px;color:#d6a3b2;font:700 29px var(--serif)}
+    .gallery-foot{margin:13px 0 0;color:#a99eaa;font-size:10px;line-height:1.75;text-align:center}
+    .editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:21px}
+    .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .field.full{grid-column:1/-1}
+    .field label{color:#7d7186;font-size:10px;font-weight:800;letter-spacing:.04em}
+    .field input,.field textarea{width:100%;border:1px solid #eee3e8;border-radius:12px;background:#fff;padding:12px 13px;color:#62596c;font-size:12px;line-height:1.6;outline:none;transition:border .2s,box-shadow .2s}
+    .field input:focus,.field textarea:focus{border-color:#d8a6b6;box-shadow:0 0 0 3px #f8eaf0}
+    .field textarea{min-height:94px;resize:vertical}
+    .field textarea.letter-input{min-height:190px}
+    .helper{color:#ad9fac;font-size:10px;line-height:1.65}
+    .photo-editor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .photo-edit{min-width:0;padding:9px;border:1px solid #f0e5e9;border-radius:13px;background:#fffafb}
+    .photo-edit-preview{aspect-ratio:1;border-radius:9px;overflow:hidden;background:#f7edf1;display:grid;place-items:center;color:#c69bab;font:700 20px var(--serif)}
+    .photo-edit-preview img{width:100%;height:100%;object-fit:cover}
+    .photo-edit input[type=url]{width:100%;margin-top:7px;padding:8px;border:1px solid #eee3e8;border-radius:8px;font-size:9px;min-width:0}
+    .file-btn{display:block;margin-top:7px;padding:8px 4px;border:1px dashed #d9bdc8;border-radius:8px;text-align:center;color:#a77f91;font-size:9px;font-weight:800;cursor:pointer}
+    .file-btn input{display:none}
+    .editor-actions{position:sticky;bottom:-32px;margin:22px -32px -32px;padding:15px 32px 20px;background:#fffdfd;border-top:1px solid #f2e8eb;display:flex;justify-content:flex-end;gap:9px}
+    .music-frame{margin-top:18px;width:100%;min-height:352px;border:0;border-radius:14px;background:#f3f0f2}
+    .spotify-link{display:inline-flex;margin-top:12px;color:#9a8292;font-size:11px;font-weight:800;text-decoration:none}
+    .spotify-link:hover{text-decoration:underline}
+    .toast{position:fixed;z-index:60;left:50%;bottom:92px;transform:translate(-50%,12px);max-width:calc(100% - 28px);padding:11px 16px;border-radius:999px;background:#62576d;color:#fff;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 8px 25px #55445d30;text-align:center}
     .toast.show{opacity:1;transform:translate(-50%,0)}
-    .confetti{position:fixed;z-index:35;width:8px;height:12px;border-radius:3px;pointer-events:none;animation:burst 1.5s ease-out forwards}
-    @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .confetti{position:fixed;z-index:55;width:8px;height:12px;border-radius:3px;pointer-events:none;animation:burst 1.5s ease-out forwards}
+    @keyframes rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
     @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
-    @keyframes rotate{to{transform:rotate(360deg)}}
-    @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
     @keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
     @media(max-width:850px){
-      .page{grid-template-rows:64px 1fr 76px;padding:0 22px;overflow:visible}
-      .main{grid-template-columns:1fr;gap:10px;padding:18px 0 20px;max-width:560px}
-      .intro{text-align:center}.eyebrow{font-size:9px}h1{font-size:clamp(58px,12vw,82px);margin:17px 0 10px}
-      .to-line{justify-content:center;margin:12px 0}.lead{margin:auto;font-size:13px}
-      .actions{justify-content:center;margin-top:20px}.micro{justify-content:center;margin-top:15px}
-      .scene{min-height:390px}.scene-ring{width:min(75vw,390px)}
-      .birthday-card{width:min(100%,370px);min-height:360px}.cake-art{max-width:285px}
-      .card-topline{top:19px}.card-caption{bottom:18px}
-      .bottom{padding-bottom:12px}.footer-credit{display:none}
+      .shell{width:min(620px,calc(100% - 40px))}
+      .topbar{height:65px}
+      .hero{grid-template-columns:1fr;gap:0;min-height:auto;padding:24px 0 120px}
+      .copy{text-align:center}
+      h1{margin:19px auto 12px;font-size:clamp(59px,11vw,78px)}
+      .recipient-line{justify-content:center;margin:13px 0}
+      .lead{margin:auto;font-size:13px;line-height:1.8}
+      .hero-actions{justify-content:center;margin-top:21px}
+      .small-note{justify-content:center;margin-top:16px}
+      .quick-strip{justify-content:center;margin-top:18px}
+      .visual{min-height:355px;margin-top:14px}
+      .halo{width:min(74vw,365px)}
+      .art-card{width:min(100%,355px);min-height:360px}
+      .cake{max-width:270px}
+      .credit{display:none}
+      .bottom-nav{width:min(560px,calc(100% - 22px));justify-content:space-between}
+      .nav-btn{flex:1;min-width:0;padding:5px 4px;gap:5px;font-size:9px}
     }
     @media(max-width:520px){
-      .page{padding:0 16px;grid-template-rows:58px 1fr 70px}
-      .brand{font-size:11px;letter-spacing:.1em}.brand-mark{width:30px;height:30px}
-      .date-tag{display:none}.icon-btn{width:35px;height:35px}
-      .main{padding:15px 0 10px;gap:0}
-      h1{font-size:clamp(54px,15vw,72px)}.lead{font-size:12px;line-height:1.75}
-      .actions{gap:8px}.btn{padding:11px 14px;font-size:11px}
-      .scene{min-height:315px}.birthday-card{min-height:300px;padding:24px 18px}
-      .cake-art{max-width:240px}.orbit{font-size:18px}.o1{top:65px;left:25px}.o2{top:105px;right:25px}
-      .balloon.p{top:40px;right:27px;transform:scale(.8) rotate(12deg)}.balloon.b{bottom:45px;right:20px;transform:scale(.8) rotate(-12deg)}
-      .nav{width:100%;justify-content:space-around;gap:0;padding:5px}
-      .nav-btn{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:6px 3px;font-size:9px}
-      .nav-btn .ico{font-size:16px}
-      .modal-card{padding:26px 20px 22px}.modal h2{font-size:29px}
-      .gallery{gap:7px}.photo{border-radius:12px}.photo-empty{font-size:9px;padding:5px}
+      .shell{width:calc(100% - 32px)}
+      .topbar{height:59px}
+      .brand{font-size:10px;letter-spacing:.11em;gap:8px}
+      .brand-mark{width:30px;height:30px}
+      .quiet-btn{height:35px;padding:0 10px;font-size:10px;border-radius:11px}
+      .quiet-btn .glyph{font-size:14px}
+      .hero{padding:18px 0 116px}
+      .eyebrow{font-size:8px;padding:8px 11px}
+      h1{font-size:clamp(51px,14vw,68px);margin:17px 0 10px}
+      .recipient-name{font-size:21px}
+      .lead{font-size:12px;line-height:1.8}
+      .hero-actions{gap:8px}.btn{min-height:43px;padding:0 14px;font-size:10px}
+      .quick-pill{padding:8px 10px;font-size:9px}
+      .visual{min-height:300px;margin-top:12px}
+      .art-card{min-height:300px;padding:22px 17px;border-radius:27px}
+      .cake{max-width:235px}
+      .art-kicker{top:17px;font-size:8px}.art-caption{bottom:15px;font-size:13px}
+      .s1{top:58px;left:22px}.s2{top:100px;right:22px}.s3{bottom:61px;left:32px}
+      .balloon.pink{right:24px;top:37px;transform:scale(.77) rotate(12deg)}
+      .balloon.blue{right:20px;bottom:43px;transform:scale(.77) rotate(-12deg)}
+      .bottom-nav{bottom:max(8px,env(safe-area-inset-bottom));padding:5px;border-radius:15px}
+      .nav-btn{min-height:43px;flex-direction:column;gap:2px;font-size:8px}
+      .nav-ico{font-size:15px}
+      .panel{padding:25px 19px 22px;border-radius:23px;max-height:91svh}
+      .panel.wide{width:100%}
+      .panel h2{font-size:28px}
+      .editor-grid{grid-template-columns:1fr;gap:12px}
+      .field.full{grid-column:auto}
+      .field textarea.letter-input{min-height:160px}
+      .photo-editor{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .photo-edit{padding:8px}
+      .editor-actions{bottom:-22px;margin:18px -19px -22px;padding:13px 19px max(14px,env(safe-area-inset-bottom));justify-content:stretch}
+      .editor-actions .btn{flex:1}
+      .gallery-grid{gap:7px;margin-top:17px}
+      .photo-tile{border-radius:12px}
+      .photo-placeholder{padding:6px;font-size:8px}
+      .photo-placeholder b{font-size:23px}
+      .letter-paper{padding:18px;font-size:12px}
+      .wish-box p{font-size:18px}
+      .music-frame{min-height:352px}
     }
-    @media(max-height:740px) and (min-width:851px){.page{grid-template-rows:60px minmax(0,1fr) 70px}.main{gap:35px}.scene{min-height:400px}.birthday-card{min-height:370px}.cake-art{max-width:285px}h1{font-size:clamp(58px,6vw,80px)}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="grain" aria-hidden="true"></div>
-    <header class="top">
-      <div class="brand"><span class="brand-mark">♡</span> a little day</div>
-      <div class="top-right"><span class="date-tag">a small celebration, just for you</span><button class="icon-btn" id="music" aria-label="Bật nhạc" title="Bật nhạc">♫</button><button class="icon-btn" id="share" aria-label="Chia sẻ thiệp" title="Chia sẻ">↗</button></div>
-    </header>
-    <main class="main">
-      <section class="intro">
-        <div class="eyebrow"><i></i> TODAY IS YOUR DAY</div>
-        <h1>A day <span>for you.</span></h1>
-        <div class="to-line">gửi đến <strong class="to-name" id="recipient">cậu ♡</strong></div>
-        <p class="lead">Hôm nay, mong thế giới sẽ dịu dàng với cậu hơn một chút. Chúc cậu có thật nhiều niềm vui, những bất ngờ xinh xắn và một tuổi mới đầy ắp điều đáng nhớ.</p>
-        <div class="actions"><button class="btn btn-main" id="openLetter">Mở lời nhắn <span>♡</span></button><button class="btn btn-soft" id="openGallery">Xem kỷ niệm ↗</button></div>
-        <div class="micro"><span>✳</span> dành một điều ước thật đẹp cho hôm nay nhé</div>
-      </section>
-      <section class="scene" aria-label="Thiệp sinh nhật minh họa">
-        <div class="scene-ring"></div>
-        <div class="birthday-card">
-          <div class="card-topline">a little wish for your birthday</div>
-          <span class="orbit o1">✧</span><span class="orbit o2">♡</span><span class="orbit o3">✦</span>
-          <span class="balloon p"></span><span class="balloon b"></span>
-          <svg class="cake-art" id="cake" viewBox="0 0 360 360" role="button" tabindex="0" aria-label="Chạm để thổi nến">
-            <ellipse cx="180" cy="318" rx="126" ry="17" fill="#e9d8dd" opacity=".55"/>
-            <ellipse cx="180" cy="296" rx="132" ry="22" fill="#fff" stroke="#eadde3" stroke-width="3"/>
-            <path d="M67 216 Q180 198 293 216 L282 292 Q180 325 78 292Z" fill="#eeb3c2" stroke="#dc9cad" stroke-width="3"/>
-            <ellipse cx="180" cy="216" rx="113" ry="25" fill="#fff7f7" stroke="#dc9cad" stroke-width="3"/>
-            <path d="M69 216 Q88 194 105 214 Q122 234 140 213 Q158 191 177 213 Q196 236 214 212 Q234 191 252 213 Q274 234 291 216 Q285 245 270 244 Q254 261 239 243 Q220 226 205 247 Q185 268 169 247 Q150 226 134 247 Q116 265 100 245 Q82 237 76 246Z" fill="#fff" stroke="#f0dfe5" stroke-width="2"/>
-            <path d="M91 159 Q180 142 269 159 L262 215 Q180 238 98 215Z" fill="#bcd9e9" stroke="#9fc2d6" stroke-width="3"/>
-            <ellipse cx="180" cy="159" rx="89" ry="21" fill="#f5fbff" stroke="#9fc2d6" stroke-width="3"/>
-            <path d="M93 159 Q110 143 126 159 Q143 177 157 158 Q174 139 190 158 Q208 177 224 157 Q244 139 258 159 Q251 180 240 181 Q225 195 212 180 Q196 165 181 184 Q164 200 149 182 Q133 166 120 184 L101 178Z" fill="#fff" stroke="#dbeaf1" stroke-width="2"/>
-            <g fill="#e4a0b2"><circle cx="121" cy="225" r="4"/><circle cx="153" cy="233" r="3"/><circle cx="207" cy="231" r="3"/><circle cx="243" cy="224" r="4"/></g>
-            <g fill="#fff" opacity=".9"><circle cx="140" cy="180" r="3"/><circle cx="218" cy="174" r="3"/></g>
-            <rect x="143" y="111" width="12" height="47" rx="6" fill="#e9b5c5"/><rect x="174" y="103" width="12" height="55" rx="6" fill="#b5d8e8"/><rect x="205" y="111" width="12" height="47" rx="6" fill="#f3d39e"/>
-            <g class="flame"><path d="M149 108 C129 87 157 74 150 55 C177 79 171 96 149 108Z" fill="#f8c36f"/><path d="M151 103 C143 90 157 82 153 73 C166 88 161 99 151 103Z" fill="#fff2c2"/></g>
-            <g class="flame"><path d="M180 100 C160 79 188 66 181 47 C208 71 202 88 180 100Z" fill="#f8c36f"/><path d="M182 95 C174 82 188 74 184 65 C197 80 192 91 182 95Z" fill="#fff2c2"/></g>
-            <g class="flame"><path d="M211 108 C191 87 219 74 212 55 C239 79 233 96 211 108Z" fill="#f8c36f"/><path d="M213 103 C205 90 219 82 215 73 C228 88 223 99 213 103Z" fill="#fff2c2"/></g>
-            <path d="M180 270 C164 254 143 266 151 281 Q160 298 180 308 Q200 298 209 281 C217 266 196 254 180 270Z" fill="#fff5f7" opacity=".95"/>
-            <g fill="#d991a6"><circle cx="110" cy="275" r="3"/><circle cx="250" cy="275" r="3"/></g>
-          </svg>
-          <div class="card-caption">make a wish, little star ✧</div>
-        </div>
-      </section>
-    </main>
-    <footer class="bottom">
-      <nav class="nav" aria-label="Những điều bất ngờ">
-        <button class="nav-btn" id="navLetter"><span class="ico">💌</span><span>Lời nhắn</span></button>
-        <button class="nav-btn" id="navGallery"><span class="ico">▧</span><span>Album ảnh</span></button>
-        <button class="nav-btn" id="navWish"><span class="ico">✧</span><span>Lời chúc</span></button>
-        <button class="nav-btn" id="navCandle"><span class="ico">♧</span><span id="candleLabel">Thổi nến</span></button>
-      </nav>
-      <div class="footer-credit">made with <b>♥</b> and a little magic</div>
-    </footer>
-  </div>
+  <div class="backdrop"></div><div class="grain"></div>
+  <header class="topbar shell">
+    <div class="brand"><span class="brand-mark">♡</span> a little day</div>
+    <div class="top-actions">
+      <button class="quiet-btn" id="editOpen"><span class="glyph">✎</span> Chỉnh sửa</button>
+      <button class="quiet-btn" id="musicOpen"><span class="glyph">♫</span> Nhạc</button>
+      <button class="quiet-btn" id="share"><span class="glyph">↗</span> Chia sẻ</button>
+    </div>
+  </header>
 
-  <div class="modal" id="letterModal" aria-hidden="true"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
-    <button class="close" data-close aria-label="Đóng">×</button><p class="kicker">A NOTE FROM THE HEART · 01</p><h2 id="letterTitle">Gửi cậu, ♡</h2><p class="modal-copy">Có vài điều tớ muốn dành riêng cho cậu trong ngày hôm nay.</p>
-    <div class="letter"><p>Chúc mừng sinh nhật! Mong tuổi mới sẽ mang đến cho cậu nhiều niềm vui, những cơ hội thật tốt và những người luôn chân thành ở bên.</p><p>Mong cậu vẫn giữ được sự tò mò với thế giới, can đảm thử những điều mới và luôn tự hào về những bước tiến của mình, dù lớn hay nhỏ.</p><p>Và nếu có ngày mọi thứ không như ý, hãy nhớ rằng cậu không cần phải hoàn hảo mới xứng đáng được yêu thương. Cứ đi từng bước, theo nhịp của riêng mình nhé.</p><div class="signature">Thương mến, ♡</div></div>
+  <main class="hero shell">
+    <section class="copy">
+      <div class="eyebrow">A LITTLE CELEBRATION</div>
+      <h1 id="headline">Chúc mừng <em>sinh nhật!</em></h1>
+      <div class="recipient-line">gửi đến <strong class="recipient-name" id="recipient">cậu ♡</strong></div>
+      <p class="lead" id="introText">Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="openLetter">Mở lời nhắn <span>♡</span></button>
+        <button class="btn btn-secondary" id="openGallery">Album kỷ niệm ↗</button>
+      </div>
+      <div class="small-note"><span>✧</span> dành một điều ước thật đẹp cho hôm nay nhé</div>
+      <div class="quick-strip">
+        <span class="quick-pill"><b>✦</b> Lời nhắn riêng</span>
+        <span class="quick-pill"><b>♡</b> Ảnh kỷ niệm</span>
+        <span class="quick-pill"><b>♫</b> Nhạc yêu thích</span>
+      </div>
+    </section>
+
+    <section class="visual" aria-label="Bánh sinh nhật minh họa">
+      <div class="halo"></div>
+      <div class="art-card">
+        <div class="art-kicker">a little wish for your birthday</div>
+        <span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✦</span>
+        <span class="balloon pink"></span><span class="balloon blue"></span>
+        <svg class="cake" id="cake" viewBox="0 0 360 360" role="button" tabindex="0" aria-label="Chạm để thổi nến">
+          <ellipse cx="180" cy="318" rx="126" ry="17" fill="#e9d8dd" opacity=".55"/>
+          <ellipse cx="180" cy="296" rx="132" ry="22" fill="#fff" stroke="#eadde3" stroke-width="3"/>
+          <path d="M67 216 Q180 198 293 216 L282 292 Q180 325 78 292Z" fill="#eeb3c2" stroke="#dc9cad" stroke-width="3"/>
+          <ellipse cx="180" cy="216" rx="113" ry="25" fill="#fff7f7" stroke="#dc9cad" stroke-width="3"/>
+          <path d="M69 216 Q88 194 105 214 Q122 234 140 213 Q158 191 177 213 Q196 236 214 212 Q234 191 252 213 Q274 234 291 216 Q285 245 270 244 Q254 261 239 243 Q220 226 205 247 Q185 268 169 247 Q150 226 134 247 Q116 265 100 245 Q82 237 76 246Z" fill="#fff" stroke="#f0dfe5" stroke-width="2"/>
+          <path d="M91 159 Q180 142 269 159 L262 215 Q180 238 98 215Z" fill="#bcd9e9" stroke="#9fc2d6" stroke-width="3"/>
+          <ellipse cx="180" cy="159" rx="89" ry="21" fill="#f5fbff" stroke="#9fc2d6" stroke-width="3"/>
+          <path d="M93 159 Q110 143 126 159 Q143 177 157 158 Q174 139 190 158 Q208 177 224 157 Q244 139 258 159 Q251 180 240 181 Q225 195 212 180 Q196 165 181 184 Q164 200 149 182 Q133 166 120 184 L101 178Z" fill="#fff" stroke="#dbeaf1" stroke-width="2"/>
+          <g fill="#e4a0b2"><circle cx="121" cy="225" r="4"/><circle cx="153" cy="233" r="3"/><circle cx="207" cy="231" r="3"/><circle cx="243" cy="224" r="4"/></g>
+          <g fill="#fff" opacity=".9"><circle cx="140" cy="180" r="3"/><circle cx="218" cy="174" r="3"/></g>
+          <rect x="143" y="111" width="12" height="47" rx="6" fill="#e9b5c5"/><rect x="174" y="103" width="12" height="55" rx="6" fill="#b5d8e8"/><rect x="205" y="111" width="12" height="47" rx="6" fill="#f3d39e"/>
+          <g class="flame"><path d="M149 108 C129 87 157 74 150 55 C177 79 171 96 149 108Z" fill="#f8c36f"/><path d="M151 103 C143 90 157 82 153 73 C166 88 161 99 151 103Z" fill="#fff2c2"/></g>
+          <g class="flame"><path d="M180 100 C160 79 188 66 181 47 C208 71 202 88 180 100Z" fill="#f8c36f"/><path d="M182 95 C174 82 188 74 184 65 C197 80 192 91 182 95Z" fill="#fff2c2"/></g>
+          <g class="flame"><path d="M211 108 C191 87 219 74 212 55 C239 79 233 96 211 108Z" fill="#f8c36f"/><path d="M213 103 C205 90 219 82 215 73 C228 88 223 99 213 103Z" fill="#fff2c2"/></g>
+          <path d="M180 270 C164 254 143 266 151 281 Q160 298 180 308 Q200 298 209 281 C217 266 196 254 180 270Z" fill="#fff5f7" opacity=".95"/>
+          <g fill="#d991a6"><circle cx="110" cy="275" r="3"/><circle cx="250" cy="275" r="3"/></g>
+        </svg>
+        <div class="art-caption">make a wish, little star ✧</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Thiệp sinh nhật">
+    <button class="nav-btn" id="navLetter"><span class="nav-ico">💌</span><span>Lời nhắn</span></button>
+    <button class="nav-btn" id="navGallery"><span class="nav-ico">▧</span><span>Album</span></button>
+    <button class="nav-btn" id="navWish"><span class="nav-ico">✧</span><span>Lời chúc</span></button>
+    <button class="nav-btn" id="navCandle"><span class="nav-ico">♧</span><span id="candleLabel">Thổi nến</span></button>
+  </nav>
+  <div class="credit">made with <b>♥</b> and a little magic</div>
+
+  <div class="modal" id="letterModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">A NOTE FROM THE HEART · 01</p>
+    <h2 id="letterTitle">Gửi cậu, ♡</h2>
+    <p class="subcopy">Có vài điều tớ muốn dành riêng cho cậu trong ngày hôm nay.</p>
+    <div class="letter-paper" id="letterBody"></div>
+    <div class="signature" id="signature">Thương mến, ♡</div>
+    <div class="panel-actions"><button class="btn btn-secondary" id="copyLetter">Sao chép lời nhắn</button><button class="btn btn-primary" id="editFromLetter">Sửa nội dung ✎</button></div>
   </section></div>
-  <div class="modal" id="galleryModal" aria-hidden="true"><section class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
-    <button class="close" data-close aria-label="Đóng">×</button><p class="kicker">LITTLE MEMORY CORNER · 02</p><h2 id="galleryTitle">Những khung hình dành cho cậu</h2><p class="modal-copy">Ba khoảng nhỏ để lưu lại những khoảnh khắc đáng nhớ. Ảnh sẽ xuất hiện với tất cả mọi người khi được thêm vào thư mục website.</p>
-    <div class="gallery" id="gallery">
-      <div class="photo"><div class="photo-empty"><b>01</b>một ngày đáng nhớ</div></div>
-      <div class="photo"><div class="photo-empty"><b>02</b>một khoảnh khắc vui</div></div>
-      <div class="photo"><div class="photo-empty"><b>03</b>một điều thân thương</div></div>
-    </div><p class="gallery-note">Để thêm ảnh công khai: đặt ảnh trong thư mục <strong>images</strong> của repository rồi cập nhật đường dẫn trong danh sách ảnh ở cuối tệp index.html.</p>
+
+  <div class="modal" id="galleryModal" aria-hidden="true"><section class="panel wide" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">LITTLE MEMORY CORNER · 02</p>
+    <h2 id="galleryTitle">Những khung hình dành cho cậu</h2>
+    <p class="subcopy">Một vài khoảnh khắc nhỏ, để sau này nhìn lại vẫn thấy vui.</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <p class="gallery-foot">Chủ thiệp có thể thêm ảnh trong mục <b>Chỉnh sửa</b>. Để người nhận ở thiết bị khác cũng thấy ảnh, hãy dùng đường dẫn ảnh công khai.</p>
+    <div class="panel-actions"><button class="btn btn-secondary" id="editPhotos">Thêm / đổi ảnh ✎</button></div>
   </section></div>
-  <div class="modal" id="wishModal" aria-hidden="true"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
-    <button class="close" data-close aria-label="Đóng">×</button><p class="kicker">A WISH FOR YOUR NEW YEAR · 03</p><h2 id="wishTitle">Một điều ước nhỏ</h2><p class="modal-copy">Một lời chúc ngẫu nhiên, nhưng mong sẽ thành thật.</p>
-    <div class="wish-card"><p id="wishText">Mong những điều tốt đẹp sẽ tìm được đường đến bên cậu, kể cả những điều cậu chưa kịp gọi tên. ✨</p></div>
-    <div class="modal-actions"><button class="btn btn-main" id="newWish">Gửi thêm một lời chúc ✧</button><button class="btn btn-soft" id="copyWish">Sao chép lời chúc</button></div>
+
+  <div class="modal" id="wishModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">A WISH FOR YOUR NEW YEAR · 03</p>
+    <h2 id="wishTitle">Một điều ước nhỏ</h2>
+    <p class="subcopy">Bấm để nhận một lời chúc ngẫu nhiên — không phải chỉ có một câu đâu.</p>
+    <div class="wish-box"><p id="wishText">Mong những điều tốt đẹp sẽ tìm được đường đến bên cậu, kể cả những điều cậu chưa kịp gọi tên. ✨</p></div>
+    <div class="panel-actions"><button class="btn btn-primary" id="newWish">Một lời chúc khác ✧</button><button class="btn btn-secondary" id="copyWish">Sao chép</button></div>
   </section></div>
-  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép ♡</div>
+
+  <div class="modal" id="editorModal" aria-hidden="true"><section class="panel wide" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">PERSONALISE YOUR CARD · SETTINGS</p>
+    <h2 id="editorTitle">Tự viết chiếc thiệp này</h2>
+    <p class="subcopy">Sửa nội dung theo cách cậu muốn. Khi lưu, trang sẽ ghi nhớ trên thiết bị này và tạo link mang theo phần chữ đã sửa để gửi cho bạn.</p>
+    <div class="editor-grid">
+      <div class="field"><label for="editRecipient">Tên người nhận</label><input id="editRecipient" maxlength="40" placeholder="Tên hoặc biệt danh"></div>
+      <div class="field"><label for="editHeadline">Tiêu đề chính</label><input id="editHeadline" maxlength="60" placeholder="Chúc mừng sinh nhật!"></div>
+      <div class="field full"><label for="editIntro">Lời mở đầu trên trang</label><textarea id="editIntro" maxlength="450" placeholder="Viết vài dòng ngắn ở đây..."></textarea></div>
+      <div class="field full"><label for="editLetter">Lời nhắn riêng</label><textarea class="letter-input" id="editLetter" maxlength="4000" placeholder="Viết lời nhắn của cậu. Xuống dòng để tách đoạn."></textarea><span class="helper">Đây là nội dung xuất hiện khi người nhận bấm “Mở lời nhắn”. Cậu có thể viết dài, xuống dòng tùy ý.</span></div>
+      <div class="field full"><label for="editSignature">Ký tên cuối thư</label><input id="editSignature" maxlength="80" placeholder="Thương mến, ..."></div>
+      <div class="field full"><label>Album ảnh · tối đa 4 ảnh</label><span class="helper">Chọn ảnh từ máy để xem trước trên thiết bị này, hoặc dán đường dẫn ảnh công khai để người nhận cũng xem được khi mở link chia sẻ.</span></div>
+      <div class="field full"><div class="photo-editor" id="photoEditor"></div></div>
+    </div>
+    <div class="editor-actions"><button class="btn btn-secondary" id="cancelEdit">Hủy</button><button class="btn btn-primary" id="saveEdit">Lưu thay đổi</button></div>
+  </section></div>
+
+  <div class="modal" id="musicModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
+    <button class="close" data-close aria-label="Đóng">×</button>
+    <p class="kicker">A LITTLE SOUNDTRACK · 04</p>
+    <h2 id="musicTitle">Nhạc của DANGRANGTO</h2>
+    <p class="subcopy">Trình phát Spotify chính thức. Cậu có thể chọn bài trong trang nghệ sĩ và điều khiển phát ngay tại đây.</p>
+    <iframe class="music-frame" id="spotifyFrame" title="Spotify — DANGRANGTO" data-src="https://open.spotify.com/embed/artist/5xY6E5PMZNtz9jDvxTRiGI?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở DANGRANGTO trên Spotify ↗</a>
+    <p class="helper">Lưu ý: thời lượng phát, đăng nhập và quảng cáo do Spotify quyết định; trang thiệp không thể loại bỏ quảng cáo hoặc thay đổi quyền phát.</p>
+  </section></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
   (() => {
-    const $ = (id) => document.getElementById(id);
-    const params = new URLSearchParams(location.search);
-    let recipient = (params.get('to') || '').trim().slice(0,32);
-    if (recipient) $('recipient').textContent = recipient + ' ♡';
-    $('recipient').title = 'Chạm để đổi tên người nhận';
-    $('recipient').style.cursor = 'pointer';
-    $('recipient').addEventListener('click',()=>{const next=prompt('Tên hoặc biệt danh người nhận:',recipient);if(next===null)return;recipient=next.trim().slice(0,32);$('recipient').textContent=(recipient||'cậu')+' ♡';const nextUrl=new URL(location.href);if(recipient)nextUrl.searchParams.set('to',recipient);else nextUrl.searchParams.delete('to');history.replaceState({},'',nextUrl);});
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'a-little-day-card-v4';
+    const DEFAULTS = {
+      recipient:'cậu',
+      headline:'Chúc mừng sinh nhật!',
+      intro:'Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.',
+      letter:'Chúc mừng sinh nhật cậu.\\n\\nTớ mong hôm nay sẽ là một ngày thật vui, có những điều bất ngờ nho nhỏ và những người cậu quý ở bên.\\n\\nBước sang tuổi mới, mong cậu có thêm nhiều cơ hội để làm điều mình thích, đủ can đảm thử những điều mới và đủ kiên nhẫn với những ngày chưa thật suôn sẻ. Đừng quên dành cho bản thân một chút dịu dàng nữa nhé.\\n\\nCảm ơn vì đã là cậu. Chúc cậu một tuổi mới thật đáng nhớ. ♡',
+      signature:'Thương mến, ♡',
+      photoUrls:['','','','']
+    };
+    let config = structuredClone(DEFAULTS);
+    let localPhotos = ['','','',''];
+    let toastTimer = null;
+    let candlesOn = true;
     const modals = [...document.querySelectorAll('.modal')];
-    const toast = $('toast');
-    let toastTimer;
-    function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
-    function openModal(id){modals.forEach(m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true')});const m=$(id);m.classList.add('open');m.setAttribute('aria-hidden','false');m.querySelector('.close').focus()}
-    function closeModal(){modals.forEach(m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true')})}
-    document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModal));
-    modals.forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal()}));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-    const showLetter=()=>openModal('letterModal'),showGallery=()=>openModal('galleryModal'),showWish=()=>openModal('wishModal');
-    // Thêm ảnh công khai bằng đường dẫn tương đối, ví dụ ./images/photo-01.jpg.
-    const galleryPhotos=['','',''];
-    galleryPhotos.forEach((src,index)=>{if(!src)return;const frame=$('gallery').children[index];if(!frame)return;frame.replaceChildren();const image=document.createElement('img');image.src=src;image.alt='Kỷ niệm '+(index+1);image.loading='lazy';frame.append(image)});
-    $('openLetter').addEventListener('click',showLetter);$('navLetter').addEventListener('click',showLetter);
-    $('openGallery').addEventListener('click',showGallery);$('navGallery').addEventListener('click',showGallery);
-    $('navWish').addEventListener('click',showWish);
-    const wishes=[
+    const wishes = [
       'Mong những điều tốt đẹp sẽ tìm được đường đến bên cậu, kể cả những điều cậu chưa kịp gọi tên. ✨',
       'Chúc cậu luôn có một nơi để trở về, một người để sẻ chia và thật nhiều lý do để mỉm cười. ♡',
       'Tuổi mới mong cậu gặp đúng cơ hội, đủ can đảm và thật nhiều niềm vui trên hành trình của mình.',
@@ -247,21 +342,300 @@
       'Chúc cậu đủ dũng khí để bắt đầu, đủ kiên nhẫn để đi xa và đủ dịu dàng với chính mình.',
       'Hy vọng năm nay sẽ tặng cậu những bất ngờ xinh xắn mà cậu chẳng cần chờ đợi quá lâu. 🎀'
     ];
-    let wishIndex=0;
-    $('newWish').addEventListener('click',()=>{wishIndex=(wishIndex+1+Math.floor(Math.random()*(wishes.length-1)))%wishes.length;$('wishText').textContent=wishes[wishIndex];$('wishText').animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:300})});
-    async function copyText(value){try{await navigator.clipboard.writeText(value);notify('Đã sao chép ♡')}catch(e){const area=document.createElement('textarea');area.value=value;document.body.append(area);area.select();document.execCommand('copy');area.remove();notify('Đã sao chép ♡')}}
+
+    function cleanConfig(input) {
+      const safe = Object.assign({}, DEFAULTS, input || {});
+      return {
+        recipient:String(safe.recipient || '').slice(0,40),
+        headline:String(safe.headline || DEFAULTS.headline).slice(0,60),
+        intro:String(safe.intro || '').slice(0,450),
+        letter:String(safe.letter || '').slice(0,4000),
+        signature:String(safe.signature || '').slice(0,80),
+        photoUrls:Array.from({length:4},(_,i)=>String((safe.photoUrls || [])[i] || '').slice(0,1000))
+      };
+    }
+    function decodeShare() {
+      const match = location.hash.match(/(?:^#|&)card=([^&]+)/);
+      if (!match) return null;
+      try {
+        let raw = match[1].replace(/-/g,'+').replace(/_/g,'/');
+        while (raw.length % 4) raw += '=';
+        const json = decodeURIComponent(escape(atob(raw)));
+        return cleanConfig(JSON.parse(json));
+      } catch (error) { return null; }
+    }
+    function encodeShare(data) {
+      const bytes = unescape(encodeURIComponent(JSON.stringify(data)));
+      return btoa(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }
+    function loadState() {
+      const shared = decodeShare();
+      if (shared) {
+        config = shared;
+        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(config)); } catch(error) {}
+      } else {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) config = cleanConfig(saved);
+        } catch(error) {}
+      }
+      try {
+        const storedPhotos = JSON.parse(localStorage.getItem(STORAGE_KEY + '-photos') || '[]');
+        localPhotos = Array.from({length:4},(_,i)=>String(storedPhotos[i] || ''));
+      } catch(error) {}
+    }
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(config));
+        localStorage.setItem(STORAGE_KEY + '-photos',JSON.stringify(localPhotos));
+        return true;
+      } catch(error) {
+        notify('Bộ nhớ trình duyệt đã đầy. Hãy dùng ảnh nhỏ hơn hoặc đường dẫn công khai.');
+        return false;
+      }
+    }
+    function shareUrl() {
+      const url = new URL(location.href);
+      url.hash = 'card=' + encodeShare(config);
+      return url.href;
+    }
+    function notify(message) {
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove('show'),2600);
+    }
+    function openModal(id) {
+      modals.forEach(m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true')});
+      const modal = $(id);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      const close = modal.querySelector('.close');
+      if (close) close.focus();
+      if (id === 'musicModal' && !$('spotifyFrame').src) $('spotifyFrame').src = $('spotifyFrame').dataset.src;
+    }
+    function closeModal() {
+      modals.forEach(m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true')});
+    }
+    function render() {
+      $('recipient').textContent = (config.recipient || 'cậu') + ' ♡';
+      $('headline').textContent = config.headline;
+      $('introText').textContent = config.intro;
+      $('letterTitle').textContent = 'Gửi ' + (config.recipient || 'cậu') + ', ♡';
+      $('letterBody').textContent = config.letter;
+      $('signature').textContent = config.signature;
+      document.title = config.recipient ? 'Happy Birthday, ' + config.recipient + ' ♡' : 'A little day — Happy Birthday ♡';
+      renderGallery();
+    }
+    function imageFor(index) { return config.photoUrls[index] || localPhotos[index] || ''; }
+    function renderGallery() {
+      const gallery = $('galleryGrid');
+      gallery.replaceChildren();
+      const labels = ['một ngày đáng nhớ','một khoảnh khắc vui','một điều thân thương','một kỷ niệm nữa'];
+      for (let i=0;i<4;i++) {
+        const tile = document.createElement('div');
+        tile.className = 'photo-tile';
+        const source = imageFor(i);
+        if (source) {
+          const img = document.createElement('img');
+          img.src = source;
+          img.alt = 'Kỷ niệm ' + (i+1);
+          img.loading = 'lazy';
+          img.onerror = () => { tile.replaceChildren(); tile.innerHTML = '<div class="photo-placeholder"><b>♡</b>Không tải được ảnh</div>'; };
+          tile.append(img);
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'photo-placeholder';
+          const number = document.createElement('b');
+          number.textContent = String(i+1).padStart(2,'0');
+          empty.append(number,document.createTextNode(labels[i]));
+          tile.append(empty);
+        }
+        gallery.append(tile);
+      }
+    }
+    function fillEditor() {
+      $('editRecipient').value = config.recipient;
+      $('editHeadline').value = config.headline;
+      $('editIntro').value = config.intro;
+      $('editLetter').value = config.letter;
+      $('editSignature').value = config.signature;
+      const editor = $('photoEditor');
+      editor.replaceChildren();
+      for (let i=0;i<4;i++) {
+        const card = document.createElement('div');
+        card.className = 'photo-edit';
+        const preview = document.createElement('div');
+        preview.className = 'photo-edit-preview';
+        const source = imageFor(i);
+        if (source) {
+          const img = document.createElement('img');
+          img.src = source;
+          img.alt = 'Ảnh số ' + (i+1);
+          preview.append(img);
+        } else preview.textContent = String(i+1).padStart(2,'0');
+        const url = document.createElement('input');
+        url.type = 'url';
+        url.placeholder = 'Dán link ảnh công khai';
+        url.setAttribute('aria-label','Đường dẫn ảnh ' + (i+1));
+        url.value = config.photoUrls[i];
+        url.dataset.photoUrl = String(i);
+        const label = document.createElement('label');
+        label.className = 'file-btn';
+        label.textContent = 'Chọn ảnh từ máy';
+        const file = document.createElement('input');
+        file.type = 'file';
+        file.accept = 'image/*';
+        file.dataset.photoFile = String(i);
+        label.append(file);
+        const status = document.createElement('div');
+        status.className = 'helper';
+        status.style.marginTop = '6px';
+        status.textContent = localPhotos[i] && !config.photoUrls[i] ? 'Ảnh lưu trên thiết bị này' : 'Ảnh công khai sẽ đi theo link';
+        card.append(preview,url,label,status);
+        editor.append(card);
+      }
+    }
+    function collectEditor() {
+      config = cleanConfig({
+        recipient:$('editRecipient').value.trim() || 'cậu',
+        headline:$('editHeadline').value.trim() || DEFAULTS.headline,
+        intro:$('editIntro').value.trim(),
+        letter:$('editLetter').value.trim(),
+        signature:$('editSignature').value.trim(),
+        photoUrls:Array.from(document.querySelectorAll('[data-photo-url]'),input=>input.value.trim())
+      });
+    }
+    async function copyText(value,success) {
+      try {
+        await navigator.clipboard.writeText(value);
+        notify(success || 'Đã sao chép ♡');
+      } catch(error) {
+        const area = document.createElement('textarea');
+        area.value = value;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        try { document.execCommand('copy'); notify(success || 'Đã sao chép ♡'); }
+        catch(copyError) { notify('Không thể sao chép tự động. Hãy thử lại trên trình duyệt.'); }
+        area.remove();
+      }
+    }
+    function burst(count) {
+      const colors = ['#efb6c5','#c5deeb','#f8dfb2','#d9d0ed','#fff'];
+      for (let i=0;i<count;i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = (45+Math.random()*10) + 'vw';
+        piece.style.top = (42+Math.random()*12) + 'vh';
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.setProperty('--x',(Math.random()*460-230)+'px');
+        piece.style.setProperty('--y',(Math.random()*-390-70)+'px');
+        piece.style.setProperty('--r',(Math.random()*600-300)+'deg');
+        document.body.append(piece);
+        setTimeout(()=>piece.remove(),1700);
+      }
+    }
+    async function processImage(file,index) {
+      if (!file || !file.type.startsWith('image/')) { notify('Tệp này không phải ảnh.'); return; }
+      if (file.size > 8*1024*1024) { notify('Ảnh hơi lớn. Hãy chọn ảnh dưới 8 MB nhé.'); return; }
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1,1000/Math.max(bitmap.width,bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1,Math.round(bitmap.width*scale));
+        canvas.height = Math.max(1,Math.round(bitmap.height*scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+        bitmap.close();
+        localPhotos[index] = canvas.toDataURL('image/webp',.76);
+        const preview = $('photoEditor').children[index].querySelector('.photo-edit-preview');
+        preview.replaceChildren();
+        const img = document.createElement('img');
+        img.src = localPhotos[index];
+        img.alt = 'Ảnh xem trước';
+        preview.append(img);
+        $('photoEditor').children[index].querySelector('.helper').textContent = 'Ảnh lưu trên thiết bị này';
+        $('photoEditor').children[index].querySelector('[data-photo-url]').value = '';
+        notify('Đã thêm ảnh xem trước ♡');
+      } catch(error) { notify('Không đọc được ảnh này. Hãy thử ảnh khác.'); }
+    }
+
+    loadState();
+    render();
+    $('openLetter').addEventListener('click',()=>openModal('letterModal'));
+    $('navLetter').addEventListener('click',()=>openModal('letterModal'));
+    $('openGallery').addEventListener('click',()=>openModal('galleryModal'));
+    $('navGallery').addEventListener('click',()=>openModal('galleryModal'));
+    $('navWish').addEventListener('click',()=>openModal('wishModal'));
+    $('musicOpen').addEventListener('click',()=>openModal('musicModal'));
+    $('share').addEventListener('click',async()=>{
+      const url = shareUrl();
+      const localOnly = localPhotos.some((photo,index)=>photo && !config.photoUrls[index]);
+      if (localOnly) notify('Lời nhắn sẽ được chia sẻ. Ảnh chọn từ máy chỉ hiện trên thiết bị này.');
+      try {
+        if (navigator.share) await navigator.share({title:'Một chiếc thiệp dành riêng cho cậu ♡',text:'Có một chiếc thiệp nhỏ đang chờ cậu mở ra.',url});
+        else await copyText(url,'Đã sao chép link thiệp ♡');
+      } catch(error) { if (error.name !== 'AbortError') await copyText(url,'Đã sao chép link thiệp ♡'); }
+    });
+    $('editOpen').addEventListener('click',()=>{fillEditor();openModal('editorModal')});
+    $('editFromLetter').addEventListener('click',()=>{closeModal();fillEditor();openModal('editorModal')});
+    $('editPhotos').addEventListener('click',()=>{closeModal();fillEditor();openModal('editorModal')});
+    $('cancelEdit').addEventListener('click',closeModal);
+    $('saveEdit').addEventListener('click',()=>{
+      collectEditor();
+      if (!saveLocal()) return;
+      render();
+      const url = shareUrl();
+      history.replaceState({},'',url);
+      closeModal();
+      const localOnly = localPhotos.some((photo,index)=>photo && !config.photoUrls[index]);
+      if (localOnly) notify('Đã lưu! Ảnh tải từ máy chỉ hiện trên thiết bị này.');
+      else notify('Đã lưu nội dung thiệp ♡');
+    });
+    $('photoEditor').addEventListener('change',event=>{
+      const fileInput = event.target.closest('[data-photo-file]');
+      if (fileInput && fileInput.files && fileInput.files[0]) processImage(fileInput.files[0],Number(fileInput.dataset.photoFile));
+    });
+    $('photoEditor').addEventListener('input',event=>{
+      const urlInput = event.target.closest('[data-photo-url]');
+      if (!urlInput) return;
+      const index = Number(urlInput.dataset.photoUrl);
+      config.photoUrls[index] = urlInput.value.trim();
+      if (urlInput.value.trim()) {
+        const preview = urlInput.parentElement.querySelector('.photo-edit-preview');
+        preview.replaceChildren();
+        const img = document.createElement('img');
+        img.src = urlInput.value.trim();
+        img.alt = 'Ảnh xem trước';
+        preview.append(img);
+        urlInput.parentElement.querySelector('.helper').textContent = 'Đường dẫn ảnh sẽ đi theo link';
+      }
+    });
+    $('copyLetter').addEventListener('click',()=>copyText(config.letter + '\\n\\n' + config.signature));
     $('copyWish').addEventListener('click',()=>copyText($('wishText').textContent));
-    $('share').addEventListener('click',async()=>{const url=new URL(location.href);if(recipient)url.searchParams.set('to',recipient);try{if(navigator.share)await navigator.share({title:'Một ngày thật đặc biệt dành cho cậu ♡',text:'Có một chiếc thiệp nhỏ dành riêng cho cậu.',url:url.href});else await copyText(url.href)}catch(e){if(e.name!=='AbortError')notify('Không thể chia sẻ lúc này')}});
-    let candlesOn=true;
-    function blowCandles(){candlesOn=!candlesOn;document.querySelectorAll('.flame').forEach(f=>f.style.opacity=candlesOn?'1':'0');$('candleLabel').textContent=candlesOn?'Thổi nến':'Thắp nến';if(!candlesOn){burst(34);notify('Ước một điều thật đẹp nhé! ✨')}else notify('Nến đã sáng rồi nè ♡')}
-    $('cake').addEventListener('click',blowCandles);$('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blowCandles()}});
-    $('navCandle').addEventListener('click',blowCandles);
-    function burst(count){const colors=['#efb6c5','#c5deeb','#f8dfb2','#d9d0ed','#fff'];for(let i=0;i<count;i++){const p=document.createElement('i');p.className='confetti';p.style.left=(45+Math.random()*10)+'vw';p.style.top=(42+Math.random()*12)+'vh';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--x',(Math.random()*460-230)+'px');p.style.setProperty('--y',(Math.random()*-390-70)+'px');p.style.setProperty('--r',(Math.random()*600-300)+'deg');document.body.append(p);setTimeout(()=>p.remove(),1700)}}
-    let audio=null,musicTimer=null,musicOn=false,note=0;
-    const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-    function playNote(freq){if(!audio||audio.state!=='running')return;const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audio.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.48);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.5)}
-    $('music').addEventListener('click',async()=>{try{if(!musicOn){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){notify('Trình duyệt chưa hỗ trợ âm thanh');return}audio=audio||new AC();await audio.resume();musicOn=true;$('music').textContent='♫';$('music').style.background='#fff0f3';musicTimer=setInterval(()=>playNote(melody[note++%melody.length]),560);playNote(melody[note++%melody.length]);notify('Một giai điệu nhỏ đang phát ♫')}else{musicOn=false;clearInterval(musicTimer);await audio.suspend();$('music').style.background='';notify('Đã tắt nhạc')}}catch(e){notify('Không thể bật nhạc lúc này')}});
-    document.title=recipient?'Happy Birthday, '+recipient+' ♡':'A little day — Happy Birthday ♡';
+    $('newWish').addEventListener('click',()=>{
+      const old = $('wishText').textContent;
+      let next = old;
+      while (next === old && wishes.length > 1) next = wishes[Math.floor(Math.random()*wishes.length)];
+      $('wishText').textContent = next;
+      $('wishText').animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280});
+    });
+    $('navCandle').addEventListener('click',toggleCandles);
+    $('cake').addEventListener('click',toggleCandles);
+    $('cake').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCandles()}});
+    function toggleCandles() {
+      candlesOn = !candlesOn;
+      document.querySelectorAll('.flame').forEach(flame=>flame.style.opacity=candlesOn?'1':'0');
+      $('candleLabel').textContent = candlesOn ? 'Thổi nến' : 'Thắp nến';
+      if (!candlesOn) { burst(38); notify('Ước một điều thật đẹp nhé! ✨'); }
+      else notify('Nến đã sáng rồi nè ♡');
+    }
+    document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',closeModal));
+    modals.forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)closeModal()}));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
   })();
   </script>
 </body>
