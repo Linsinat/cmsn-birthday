@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f4ef">
-  <meta name="description" content="Một chiếc thiệp sinh nhật nhỏ, được viết riêng cho cậu.">
+  <meta name="theme-color" content="#faf7f4">
+  <meta name="description" content="Hoa anh đào, những vì sao và một ngày thật ngọt ngào — chiếc thiệp sinh nhật dành riêng cho cậu.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="A little day">
   <meta property="og:title" content="Hôm nay là ngày của cậu.">
-  <meta property="og:description" content="Mở thiệp nhé — có vài điều nhỏ xinh đang chờ cậu.">
+  <meta property="og:description" content="Một chiếc thiệp nhỏ, gói bằng hoa anh đào, bánh ngọt và thật nhiều thương mến.">
   <meta property="og:url" content="https://linsinat.github.io/cmsn-birthday/">
   <meta property="og:image" content="https://linsinat.github.io/cmsn-birthday/share-card.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>A little day — một ngày dành cho cậu</title>
+  <title>A little day — flowers, sugar & stardust</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   
 
 
@@ -739,167 +739,382 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
 
 </style>
 
-<style id="cute-anime-sakura-layer">
-/* Sakura × magical-girl × idol sparkle × patisserie — original CSS ornaments */
+
+
+
+<style id="birthday-design-system-v5">
+:root{--paper:#faf7f4;--surface:#fffdfb;--ink:#493b46;--muted:#8f808b;--rose:#d995aa;--rose-deep:#b66e89;--rose-pale:#f7e8ed;--lilac:#b9acd9;--lilac-pale:#efebf7;--sage:#b7c9bf;--gold:#d5b16b;--line:#eadfe3;--shadow:0 24px 70px rgba(88,59,76,.10)}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+.page-bg{background:radial-gradient(ellipse at 5% 8%,rgba(244,215,225,.75),transparent 27%),radial-gradient(ellipse at 96% 24%,rgba(224,218,242,.62),transparent 30%),radial-gradient(ellipse at 45% 100%,rgba(247,228,207,.42),transparent 36%),linear-gradient(145deg,#fcfaf7 0%,#faf5f4 57%,#f6f3f8 100%)}
+.floating-decor{color:#cf9cad;z-index:0}
+.wrap{width:min(1180px,calc(100% - 64px))}
+.topbar{position:relative;z-index:20;min-height:82px;border-bottom:1px solid rgba(221,199,208,.72)}
+.wordmark{gap:12px}
+.mark{width:42px;height:42px;border-radius:15px 15px 15px 5px;border:1px solid #e9d4dc;background:linear-gradient(145deg,#fff,#fff1f5);color:#bd7891;font:normal 19px var(--serif);box-shadow:0 7px 20px rgba(185,119,146,.12)}
+.wordmark-copy strong{color:#5a4855;font-size:11px;letter-spacing:.18em}
+.wordmark-copy small{color:#ad98a4;font-size:9px;letter-spacing:.13em}
+.top-actions{gap:7px}
+.top-btn{min-height:42px;padding:0 14px;border:1px solid rgba(226,211,217,.75);border-radius:13px;background:rgba(255,253,251,.68);color:#766774;font-size:11px;font-weight:800;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.top-btn:hover{background:#fff;border-color:#d9b9c7;box-shadow:0 8px 20px rgba(137,95,117,.09)}
+.top-btn.primary{background:#574455;border-color:#574455;color:#fff;box-shadow:0 7px 18px rgba(82,62,80,.14)}
+.top-btn.primary:hover{background:#6b5366;transform:translateY(-2px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(390px,.98fr);align-items:center;gap:clamp(25px,4.5vw,68px);width:min(1180px,calc(100% - 64px));min-height:590px;margin:26px auto 0;padding:clamp(34px,5.4vw,68px);border:1px solid rgba(234,213,222,.9);border-radius:34px;background:linear-gradient(116deg,rgba(255,253,251,.97) 0%,rgba(255,247,249,.94) 52%,rgba(246,242,253,.95) 100%);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;z-index:-1;width:590px;height:590px;right:-185px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(231,205,221,.42),rgba(231,205,221,0) 70%)}
+.hero:after{content:"";position:absolute;z-index:-1;left:-155px;bottom:-300px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(240,222,202,.3),transparent 70%)}
+.hero-copy{max-width:560px;z-index:2;animation:heroEnter .75s cubic-bezier(.2,.7,.2,1) both}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#af758e;font-size:9px;font-weight:900;letter-spacing:.19em;line-height:1.5}
+.eyebrow:before{content:"";width:22px;height:1px;background:#d39aaf}
+.eyebrow-spark{font-size:16px;color:#c395b7}
+h1{max-width:570px;margin:24px 0 17px;color:#51404d;font:600 clamp(52px,6vw,82px)/1.055 var(--serif);letter-spacing:-.058em;overflow-wrap:normal}
+h1 em{display:block;margin-top:5px;color:#bd7894;font-weight:500}
+.to{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0 16px;padding:8px 13px;border:1px solid #eedee5;border-radius:999px;background:rgba(255,255,255,.65);color:#94828e;font-size:11px}
+.to strong{color:#8e9bab;font:italic 21px var(--serif)}
+.intro{max-width:44ch;margin:0;color:#796d77;font-size:14px;line-height:1.95;white-space:pre-line}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
+.button{min-height:48px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-size:11px;font-weight:900;letter-spacing:.01em;transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s,background .24s,border-color .24s}
+.button:hover{transform:translateY(-3px)}
+.button-main{background:linear-gradient(135deg,#c9829d,#b86e8b);color:#fff;box-shadow:0 4px 0 #985c77,0 10px 23px rgba(184,110,141,.16)}
+.button-main:hover{background:linear-gradient(135deg,#d18da6,#c17a98);box-shadow:0 5px 0 #985c77,0 15px 28px rgba(184,110,141,.23)}
+.button-outline{border-color:#e8d8df;background:rgba(255,255,255,.68);color:#705f6c}
+.button-outline:hover{background:#fff;border-color:#d5b8c5;box-shadow:0 9px 20px rgba(128,91,111,.08)}
+.hero-signoff{display:flex;align-items:center;gap:11px;margin-top:29px}
+.signoff-mark{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border:1px solid #ead2dc;border-radius:12px;background:#fff7fa;color:#c286a0;font-size:16px}
+.hero-signoff>span:last-child{display:flex;flex-direction:column;gap:4px}
+.hero-signoff b{color:#a88295;font-size:8px;letter-spacing:.16em}
+.hero-signoff small{color:#a798a1;font-size:10px;line-height:1.5}
+.art-stage{position:relative;isolation:isolate;min-width:0;min-height:445px;display:grid;place-items:center;overflow:visible;animation:heroEnter .9s .08s cubic-bezier(.2,.7,.2,1) both}
+.art-halo{position:absolute;z-index:-1;width:95%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(239,216,230,.72) 0 33%,rgba(228,221,243,.45) 50%,transparent 72%);filter:blur(6px);animation:haloBreath 7s ease-in-out infinite}
+.art-disc{position:absolute;z-index:0;width:min(86%,410px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95) 0 7%,transparent 7.5%),linear-gradient(145deg,#f7e7ed 0%,#eee8f8 55%,#fff0df 100%);border:1px solid rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 24px 65px rgba(102,74,94,.10)}
+.art-disc:before{content:"";position:absolute;inset:7%;border:1px solid rgba(255,255,255,.92);border-radius:50%}
+.art-disc:after{content:"";position:absolute;inset:15%;border:1px dashed rgba(184,137,164,.5);border-radius:50%;animation:slowspin 54s linear infinite}
+.art-orbit{position:absolute;z-index:1;border:1px solid rgba(199,157,184,.27);border-radius:50%;pointer-events:none}
+.art-orbit-one{width:95%;aspect-ratio:1;transform:rotate(-18deg) scaleY(.8)}
+.art-orbit-two{width:75%;aspect-ratio:1;border-style:dotted;transform:rotate(22deg) scaleY(.82)}
+.cake-art{position:relative;z-index:2;width:min(94%,420px);height:auto;overflow:visible;filter:drop-shadow(0 20px 20px rgba(91,65,77,.16));animation:cakeFloat 5.8s ease-in-out infinite;cursor:pointer;transition:filter .25s}
+.cake-art:hover{filter:drop-shadow(0 24px 24px rgba(91,65,77,.2))}
+.art-stamp{position:absolute;z-index:4;right:2%;top:5%;width:82px;height:82px;display:grid;place-content:center;border:1px solid rgba(183,132,157,.48);border-radius:50%;background:rgba(255,253,251,.88);color:#a7738d;font:italic 12px/1.2 var(--serif);text-align:center;transform:rotate(9deg);box-shadow:0 10px 28px rgba(116,77,101,.12);backdrop-filter:blur(9px)}
+.art-stamp:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(184,139,163,.55);border-radius:50%}
+.art-stamp b{font:normal 15px var(--sans);color:#d4a95f}
+.art-spark{position:absolute;z-index:5;color:#c187a2;font-size:22px;animation:twinkle 3.4s ease-in-out infinite}
+.spark-a{left:5%;top:19%}.spark-b{right:6%;bottom:16%;color:#b09bcf;animation-delay:-1.2s}
+.art-caption{position:absolute;z-index:5;left:50%;bottom:0;max-width:80%;transform:translateX(-50%);color:#a28f9b;font:italic 13px var(--serif);letter-spacing:.02em;text-align:center;white-space:nowrap}
+.stage-note{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(233,214,224,.9);border-radius:999px;background:rgba(255,253,252,.8);box-shadow:0 6px 18px rgba(109,79,101,.08);color:#987d90;font-size:7px;font-weight:900;letter-spacing:.14em;backdrop-filter:blur(10px)}
+.stage-note i{color:#c48aa5;font-style:normal;font-size:12px}
+.stage-note-top{left:0;top:11%}.stage-note-bottom{right:0;bottom:13%}
+.anime-charms{position:absolute;inset:0;z-index:4;pointer-events:none}
+.charm{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 7px 10px rgba(119,82,112,.15));animation:charmFloat 5s ease-in-out infinite}
+.charm-card{left:1%;top:26%;width:54px;height:72px;border:1px solid #d8c8ea;border-radius:9px 9px 13px 9px;background:linear-gradient(145deg,#fffaff,#e8e1f8);box-shadow:inset 0 0 0 4px rgba(255,255,255,.62),0 8px 20px rgba(120,91,133,.14);transform:rotate(-13deg)}
+.charm-card:before{content:"✧";font:29px Georgia;color:#a78acb;text-shadow:0 0 12px #fff}
+.charm-card:after{content:"MAGIC";position:absolute;bottom:6px;color:#9c83b6;font:800 6px var(--sans);letter-spacing:.16em}
+.charm-star{right:1%;top:34%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 19%,#f6c9dc 20% 52%,rgba(255,255,255,.35) 53%);color:#bc7298;font-size:27px;box-shadow:0 0 25px rgba(230,161,190,.27)}
+.charm-star:after{content:"✦";position:absolute;right:-4px;top:-7px;font-size:17px;color:#d9b66f}
+.charm-sweet{left:6%;bottom:15%;width:44px;height:44px;border:1px solid #f0d8df;border-radius:15px;background:linear-gradient(145deg,#fffaf4,#ffe8e8);color:#c77f98;font-size:23px;transform:rotate(9deg);animation-delay:-1.6s}
+.charm-sweet:after{content:"";position:absolute;inset:5px;border:1px dashed #e8bdcc;border-radius:11px}
+.charm-ribbon{right:7%;bottom:11%;font-size:27px;color:#bd8caf;animation-delay:-2.3s}
 .sakura-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sakura-petal{position:absolute;top:-34px;width:13px;height:18px;border-radius:90% 8% 90% 8%;background:linear-gradient(145deg,#ffeaf0,#e9a9bd);opacity:0;filter:drop-shadow(0 3px 4px rgba(180,112,143,.12));animation:petal-fall 12s linear infinite}
-.sakura-petal:nth-child(1){left:12%;animation-delay:-2s;animation-duration:13s}
-.sakura-petal:nth-child(2){left:31%;width:9px;height:14px;animation-delay:-8s;animation-duration:15s}
-.sakura-petal:nth-child(3){left:66%;animation-delay:-5s;animation-duration:14s}
-.sakura-petal:nth-child(4){left:87%;width:10px;height:15px;animation-delay:-10s;animation-duration:16s}
-@keyframes petal-fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:.75}85%{opacity:.55}100%{transform:translate3d(55px,105vh,0) rotate(500deg);opacity:0}}
-.anime-charms{position:absolute;inset:0;z-index:3;pointer-events:none}
-.charm{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 5px 9px rgba(119,82,112,.13));animation:charm-float 4.8s ease-in-out infinite}
-.charm-card{left:2%;top:17%;width:58px;height:76px;border:1px solid rgba(190,144,181,.7);border-radius:10px;background:linear-gradient(145deg,#fff8fc,#e9e2f7);transform:rotate(-12deg);box-shadow:inset 0 0 0 4px rgba(255,255,255,.65),0 8px 20px rgba(120,91,133,.12)}
-.charm-card:before{content:"✧";font:29px Georgia;color:#b38cc5;text-shadow:0 0 12px #fff}
-.charm-card:after{content:"MAGIC";position:absolute;bottom:7px;color:#a987b6;font:700 7px var(--sans);letter-spacing:.16em}
-.charm-star{right:1%;top:35%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#f8d9e6 23% 52%,rgba(255,255,255,.25) 53%);color:#bc7298;font-size:30px}
-.charm-star:after{content:"✦";position:absolute;right:-4px;top:-7px;font-size:18px;color:#e1b76f}
-.charm-sweet{left:7%;bottom:17%;width:48px;height:48px;border:1px solid #f0d8df;border-radius:16px;background:#fff7f3;color:#d18ca0;font-size:25px;transform:rotate(9deg);animation-delay:-1.4s}
-.charm-sweet:after{content:"";position:absolute;inset:6px;border:1px dashed #e8c1ce;border-radius:11px}
-.charm-ribbon{right:8%;bottom:12%;font-size:27px;color:#c88ba3;animation-delay:-2.2s}
-@keyframes charm-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:4deg}}
-.art-stage:before{content:"";position:absolute;z-index:0;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,transparent,#f5dce7 12%,transparent 24%,#e6e1f5 38%,transparent 53%,#f5e7ce 70%,transparent 88%);opacity:.38;filter:blur(13px);animation:slowspin 38s linear infinite}
-.art-disc{z-index:0}
-.cake-art{z-index:2}
-.art-stage .art-caption{z-index:4}
-.gallery-main img{transition:filter .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
-.gallery-main:hover img{transform:scale(1.018)}
-.thumb img{transition:transform .35s}
-.thumb:hover img{transform:scale(1.06)}
-.gallery-empty-mark{position:relative;animation:charm-float 3.8s ease-in-out infinite}
-.gallery-empty-mark:after{content:"✦";position:absolute;right:-13px;top:-10px;color:#d9a4b6;font-size:17px}
-body.dark-theme .sakura-petal{background:linear-gradient(145deg,#f4dce9,#b77b9b);opacity:.65}
+.sakura-petal{position:absolute;top:-34px;width:11px;height:15px;border-radius:90% 8% 90% 8%;background:linear-gradient(145deg,#ffeef4,#d99db5);opacity:0;filter:drop-shadow(0 3px 4px rgba(180,112,143,.15));animation:petalFall 15s linear infinite}
+.sakura-petal:nth-child(1){left:4%;animation-delay:-2s}
+.sakura-petal:nth-child(2){left:13%;width:8px;height:12px;animation-delay:-11s;animation-duration:19s}
+.sakura-petal:nth-child(3){left:24%;animation-delay:-6s;animation-duration:17s}
+.sakura-petal:nth-child(4){left:35%;width:9px;height:13px;animation-delay:-15s;animation-duration:18s}
+.sakura-petal:nth-child(5){left:47%;animation-delay:-8s;animation-duration:20s}
+.sakura-petal:nth-child(6){left:58%;width:8px;height:12px;animation-delay:-3s;animation-duration:16s}
+.sakura-petal:nth-child(7){left:69%;animation-delay:-13s;animation-duration:18s}
+.sakura-petal:nth-child(8){left:78%;width:9px;height:13px;animation-delay:-5s;animation-duration:17s}
+.sakura-petal:nth-child(9){left:88%;animation-delay:-17s;animation-duration:19s}
+.sakura-petal:nth-child(10){left:96%;width:8px;height:12px;animation-delay:-9s;animation-duration:16s}
+.sakura-petal:nth-child(11){left:18%;animation-delay:-19s;animation-duration:21s}
+.sakura-petal:nth-child(12){left:83%;animation-delay:-12s;animation-duration:22s}
+.birthday-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:24px;align-items:center;width:min(1110px,calc(100% - 96px));margin:20px auto 62px;padding:27px 30px 24px;overflow:hidden;border:1px solid #eadde3;border-radius:27px;background:linear-gradient(118deg,rgba(255,253,251,.97),rgba(255,247,249,.96) 65%,rgba(247,244,252,.96));box-shadow:0 16px 45px rgba(88,59,76,.065)}
+.birthday-panel:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-110px;top:-150px;border-radius:50%;background:rgba(237,208,225,.36);filter:blur(5px)}
+.birthday-copy{min-width:0}
+.birthday-kicker{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:#b27b94;font-size:8px;font-weight:900;letter-spacing:.17em}
+.birthday-kicker span{font-size:14px}
+.birthday-title{margin:0;color:#5b4857;font:600 clamp(25px,3vw,34px)/1.2 var(--serif);letter-spacing:-.03em}
+.birthday-subtitle{max-width:53ch;margin:9px 0 16px;color:#968691;font-size:11px;line-height:1.75}
+.birthday-date-line{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.birthday-calendar{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ead0dc;border-radius:14px;background:linear-gradient(145deg,#fff,#fff0f5);color:#bd7895;font-size:21px;box-shadow:0 6px 16px rgba(195,133,159,.1)}
+.birthday-date-text{display:flex;flex-direction:column;gap:3px}
+.birthday-date-text small{color:#ad96a1;font-size:8px;font-weight:900;letter-spacing:.15em}
+.birthday-date-text strong{color:#705868;font:600 16px var(--serif)}
+.birthday-age{margin-left:5px;padding:7px 10px;border:1px solid #eadce9;border-radius:999px;background:rgba(255,255,255,.7);color:#95779d;font-size:9px;font-weight:800}
+.birthday-count-wrap{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:15px 16px;border:1px solid rgba(232,211,223,.95);border-radius:19px;background:rgba(255,255,255,.66)}
+.countdown-caption{margin:0 0 10px;color:#a17e91;font-size:8px;font-weight:900;letter-spacing:.15em;text-align:center}
+.birthday-countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.count-unit{min-width:0;padding:11px 5px;border:1px solid #f0e1e8;border-radius:13px;background:linear-gradient(160deg,#fff,#fff7fa);text-align:center}
+.count-unit strong{display:block;color:#9f6c88;font:600 clamp(21px,2.8vw,28px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.count-unit small{display:block;margin-top:5px;color:#b49ca9;font-size:7px;font-weight:900;letter-spacing:.13em}
+.birthday-favorites{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:15px;border-top:1px solid rgba(228,204,216,.75)}
+.favorites-label{margin-right:5px;color:#a68d9b;font-size:8px;font-weight:900;letter-spacing:.15em}
+.favorite-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #eee0e7;border-radius:999px;background:rgba(255,255,255,.74);color:#806c7b;font-size:9px;font-weight:700}
+.favorite-chip span{font-size:13px}
+.favorite-chip.sakura span{color:#d58ca8}
+.favorite-chip.idol span{color:#c99c53}
+.favorite-chip.sweets span{color:#c9859a}
+.birthday-panel.is-unset .birthday-count-wrap{background:rgba(255,255,255,.48)}
+.birthday-panel.is-unset .count-unit strong{font-size:17px}
+.moments{display:block;width:min(1110px,calc(100% - 96px));margin:0 auto 25px;padding:0 0 22px}
+.moments-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.section-label{color:#ac899a;font-size:8px;font-weight:900;letter-spacing:.18em}
+.moments-title{margin:6px 0 0;color:#574653;font:600 clamp(24px,3vw,31px)/1.2 var(--serif);letter-spacing:-.025em}
+.section-side{color:#a48f9a;font:italic 12px var(--serif)}
+.section-side span{color:#c58ba3}
+.moment-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.moment-link{position:relative;min-width:0;min-height:90px;padding:15px;border:1px solid #ecdee4;border-radius:17px;background:rgba(255,253,251,.86);box-shadow:0 7px 22px rgba(95,67,81,.045);text-align:left;transition:transform .24s,border-color .24s,box-shadow .24s,background .24s}
+.moment-link:hover{transform:translateY(-4px);border-color:#dfbdcb;box-shadow:0 15px 28px rgba(95,67,81,.09);background:#fff}
+.moment-num{width:29px;height:29px;display:grid;place-items:center;flex:0 0 29px;border-radius:10px;background:#f7e8ed;color:#b66e89;font-size:14px}
+.moment-link:nth-child(2) .moment-num{background:#efebf7;color:#897db1}
+.moment-link:nth-child(3) .moment-num{background:#edf2ec;color:#7d9886}
+.moment-link:nth-child(4) .moment-num{background:#f7f0e3;color:#aa8a57}
+.moment-text{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.moment-text strong{font-size:11px;font-weight:900;line-height:1.35;color:#554651}
+.moment-text small{color:#a2919a;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.moment-arrow{margin-left:auto;color:#aa8a98;font-size:16px;transition:transform .2s}
+.moment-link:hover .moment-arrow{transform:translate(3px,-2px);color:var(--rose-deep)}
+.footer{min-height:58px;width:min(1110px,calc(100% - 96px));margin:0 auto;padding:14px 0 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:#aa9ca3;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.footer b{color:var(--rose-deep)}
+.footer .footer-right{font:italic 12px var(--serif);letter-spacing:0;text-transform:none}
+.reveal-on-scroll{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cakeFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.45deg)}}
+@keyframes charmFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:4deg}}
+@keyframes haloBreath{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.04);opacity:1}}
+@keyframes petalFall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}12%{opacity:.65}86%{opacity:.42}100%{transform:translate3d(38px,108vh,0) rotate(460deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.42;transform:scale(.9)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+@keyframes photoIn{from{opacity:.65;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+body.dark-theme{--paper:#211c25;--surface:#2c2631;--ink:#f2e8ed;--muted:#c0afb9;--line:#4e4050;--rose:#e1a7bb;--rose-deep:#dfa1b8;--rose-pale:#493541;background:#211c25;color:#f2e8ed}
+body.dark-theme .page-bg{background:radial-gradient(ellipse at 5% 8%,rgba(92,54,77,.5),transparent 28%),radial-gradient(ellipse at 96% 24%,rgba(61,55,88,.48),transparent 31%),linear-gradient(145deg,#211c25,#29222f 60%,#211f2c)}
+body.dark-theme .topbar{border-color:#4c3e4c}
+body.dark-theme .mark{background:#382c39;border-color:#6b5062;color:#efb8cc}
+body.dark-theme .wordmark-copy strong{color:#f3e7ed}
+body.dark-theme .wordmark-copy small,body.dark-theme .hero-signoff small{color:#b8a5b4}
+body.dark-theme .top-btn:not(.primary){background:rgba(49,40,52,.8);border-color:#5b4859;color:#e4d5e0}
+body.dark-theme .top-btn.primary{background:#d18da6;border-color:#d18da6;color:#30222d}
+body.dark-theme .hero{border-color:#604c5d;background:linear-gradient(116deg,rgba(47,37,49,.98),rgba(56,40,55,.96) 52%,rgba(43,42,64,.96));box-shadow:0 24px 70px rgba(0,0,0,.22)}
+body.dark-theme h1{color:#f2e7ed}
+body.dark-theme h1 em{color:#e3a9bd}
+body.dark-theme .to{background:rgba(47,39,50,.75);border-color:#655062;color:#c8b3c1}
+body.dark-theme .to strong{color:#b7c3d2}
+body.dark-theme .intro{color:#d0c0ca}
+body.dark-theme .signoff-mark{background:#443341;border-color:#775365;color:#efb8cc}
+body.dark-theme .hero-signoff b{color:#e1adc0}
+body.dark-theme .art-disc{background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.1) 0 7%,transparent 7.5%),linear-gradient(145deg,#493746,#3d354c 55%,#4a3d3c);border-color:rgba(222,197,216,.18);box-shadow:inset 0 0 0 1px rgba(224,205,218,.14),0 24px 65px rgba(0,0,0,.28)}
+body.dark-theme .art-disc:before{border-color:rgba(255,255,255,.16)}
+body.dark-theme .art-disc:after{border-color:rgba(220,169,190,.28)}
+body.dark-theme .art-stamp{background:rgba(49,39,52,.9);border-color:#806176;color:#e7b6c8}
+body.dark-theme .stage-note{background:rgba(48,39,52,.88);border-color:#6a5266;color:#d4bdca}
 body.dark-theme .charm-card{background:linear-gradient(145deg,#44354c,#342c43);border-color:#80658e}
 body.dark-theme .charm-card:before{color:#d8b0e8}
 body.dark-theme .charm-card:after{color:#c6a4d2}
-body.dark-theme .charm-star{background:radial-gradient(circle,#fff4fa 0 22%,#9b6688 23% 52%,rgba(255,255,255,.08) 53%);color:#f6c4dc}
+body.dark-theme .charm-star{background:radial-gradient(circle,#fff4fa 0 19%,#9b6688 20% 52%,rgba(255,255,255,.08) 53%);color:#f6c4dc}
 body.dark-theme .charm-sweet{background:#40323d;border-color:#755466;color:#efb8cb}
-body.calm-mode .sakura-drift,body.calm-mode .anime-charms{display:none}
-body.calm-mode .art-stage:before{animation:none}
-@media(max-width:700px){
- .sakura-petal{width:9px;height:13px}
- .charm-card{left:0;top:14%;width:39px;height:53px}
- .charm-card:before{font-size:21px}
- .charm-card:after{font-size:5px;bottom:5px}
- .charm-star{right:0;top:32%;width:39px;height:39px;font-size:22px}
- .charm-sweet{left:1%;bottom:17%;width:35px;height:35px;font-size:19px;border-radius:12px}
- .charm-sweet:after{inset:4px;border-radius:8px}
- .charm-ribbon{right:2%;bottom:13%;font-size:20px}
- .art-stage:before{width:83%}
-}
-@media(prefers-reduced-motion:reduce){
- .sakura-petal,.charm,.art-stage:before,.gallery-empty-mark{animation:none!important}
-}
-</style>
-
-<style id="birthday-sakura-redesign">
-:root{
-  --candy-rose:#e9a9bd;--candy-pink:#f8e3eb;--candy-lilac:#d9d1f0;
-  --candy-cream:#fff7ed;--candy-ink:#594553;--candy-gold:#d9b66f;
-}
-body{font-family:"Quicksand",var(--sans)}
-.topbar{border-bottom-color:rgba(222,190,204,.55)}
-.wordmark .mark{border-radius:15px 15px 15px 5px;background:linear-gradient(145deg,#fff,#fff2f7);box-shadow:0 8px 22px rgba(205,140,166,.15)}
-.hero{gap:clamp(26px,4vw,56px);padding-top:48px}
-.hero-copy{max-width:590px}
-.eyebrow{letter-spacing:.2em}
-h1{font-size:clamp(48px,5.8vw,76px);line-height:1.08}
-.button,.moment-link,.top-btn{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s,border-color .24s,background .24s}
-.button-main{background:linear-gradient(135deg,#c77f99,#b86e8d);box-shadow:0 4px 0 #9f5e79,0 10px 24px rgba(184,110,141,.12)}
-.button-main:hover{background:linear-gradient(135deg,#d28da6,#c17a98);box-shadow:0 5px 0 #9f5e79,0 14px 28px rgba(184,110,141,.2)}
-.art-stage{min-height:450px}
-.art-disc{background:radial-gradient(circle at 32% 25%,#fff 0 8%,transparent 8.5%),linear-gradient(145deg,#f6e8ef,#ece7f7 54%,#fff1dd)}
-.art-stage:after{content:"";position:absolute;inset:9% 4%;border:1px solid rgba(212,164,188,.22);border-radius:50%;pointer-events:none;animation:orbitPulse 7s ease-in-out infinite}
-@keyframes orbitPulse{50%{transform:scale(1.035);opacity:.5}}
-.anime-charms .charm-card{background:linear-gradient(145deg,#fffaff,#e8e1f8);border-color:#d7c5e9}
-.charm-card:before{content:"✧";color:#a88ac8}
-.charm-star{background:radial-gradient(circle,#fff 0 20%,#f6c9dc 21% 52%,rgba(255,255,255,.3) 53%);box-shadow:0 0 28px rgba(230,161,190,.32)}
-.charm-sweet{background:linear-gradient(145deg,#fffaf4,#ffe8e8);color:#c7839a}
-.charm-ribbon{color:#bd8caf;text-shadow:0 5px 14px rgba(189,140,175,.22)}
-.birthday-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);gap:22px;margin:4px auto 42px;padding:clamp(22px,3vw,34px);overflow:hidden;border:1px solid rgba(230,204,214,.85);border-radius:26px;background:linear-gradient(120deg,rgba(255,253,251,.96),rgba(255,246,249,.94) 55%,rgba(246,242,255,.94));box-shadow:0 18px 48px rgba(100,70,90,.075)}
-.birthday-panel:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-90px;top:-150px;border-radius:50%;background:rgba(236,204,225,.35);filter:blur(5px)}
-.birthday-copy{min-width:0}
-.birthday-kicker{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:#b27b94;font-size:9px;font-weight:900;letter-spacing:.18em}
-.birthday-kicker span{font-size:15px}
-.birthday-title{margin:0;color:#5c4857;font:600 clamp(25px,3vw,35px)/1.2 var(--serif);letter-spacing:-.025em}
-.birthday-subtitle{margin:9px 0 16px;color:#97858f;font-size:12px;line-height:1.7}
-.birthday-date-line{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
-.birthday-calendar{width:48px;height:48px;display:grid;place-items:center;border:1px solid #ead0dc;border-radius:15px;background:linear-gradient(145deg,#fff,#fff0f5);color:#bd7895;font-size:23px;box-shadow:0 7px 18px rgba(195,133,159,.12)}
-.birthday-date-text{display:flex;flex-direction:column;gap:3px}
-.birthday-date-text small{color:#ad96a1;font-size:9px;font-weight:800;letter-spacing:.13em}
-.birthday-date-text strong{color:#705868;font:600 17px var(--serif)}
-.birthday-age{margin-left:auto;padding:7px 11px;border:1px solid #eadce9;border-radius:999px;background:rgba(255,255,255,.7);color:#95779d;font-size:10px;font-weight:800}
-.birthday-count-wrap{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px;border:1px solid rgba(232,211,223,.9);border-radius:20px;background:rgba(255,255,255,.66)}
-.countdown-caption{margin:0 0 12px;color:#a17e91;font-size:9px;font-weight:900;letter-spacing:.16em;text-align:center}
-.birthday-countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.count-unit{min-width:0;padding:12px 6px;border:1px solid #f0e1e8;border-radius:14px;background:linear-gradient(160deg,#fff,#fff7fa);text-align:center}
-.count-unit strong{display:block;color:#9f6c88;font:600 clamp(22px,3vw,30px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
-.count-unit small{display:block;margin-top:5px;color:#b49ca9;font-size:8px;font-weight:900;letter-spacing:.12em}
-.birthday-favorites{grid-column:1/-1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(228,204,216,.75)}
-.favorites-label{margin-right:3px;color:#a68d9b;font-size:9px;font-weight:900;letter-spacing:.14em}
-.favorite-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #eee0e7;border-radius:999px;background:rgba(255,255,255,.74);color:#806c7b;font-size:10px;font-weight:700}
-.favorite-chip span{font-size:14px}
-.favorite-chip.sakura span{color:#d58ca8}.favorite-chip.idol span{color:#c99c53}.favorite-chip.sweets span{color:#c9859a}
-.birthday-panel.is-unset .birthday-count-wrap{background:rgba(255,255,255,.45)}
-.birthday-panel.is-unset .count-unit strong{font-size:19px}
-.moments{padding-top:4px}
-.moments-head{margin-bottom:18px}
-.moment-link{border-radius:19px;background:rgba(255,253,252,.9)}
-.moment-link:hover{box-shadow:0 13px 28px rgba(160,111,139,.12)}
-.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
-body.dark-theme .birthday-panel{background:linear-gradient(120deg,rgba(48,39,51,.97),rgba(58,42,58,.96) 55%,rgba(43,41,62,.96));border-color:#655063;box-shadow:0 18px 48px rgba(0,0,0,.22)}
-body.dark-theme .birthday-title,body.dark-theme .birthday-date-text strong{color:#f1e3ec}
+body.dark-theme .birthday-panel{background:linear-gradient(118deg,rgba(47,38,50,.98),rgba(58,42,58,.96) 65%,rgba(43,42,62,.96));border-color:#655063;box-shadow:0 16px 45px rgba(0,0,0,.2)}
+body.dark-theme .birthday-title{color:#f1e3ec}
 body.dark-theme .birthday-subtitle,body.dark-theme .birthday-date-text small{color:#c5afbd}
 body.dark-theme .birthday-calendar{background:#493542;border-color:#765669;color:#f1bfd2}
+body.dark-theme .birthday-date-text strong{color:#f0dbe7}
 body.dark-theme .birthday-age{background:#403443;border-color:#6c566c;color:#e0c1dc}
 body.dark-theme .birthday-count-wrap{background:rgba(36,30,40,.45);border-color:#695368}
 body.dark-theme .count-unit{background:#403443;border-color:#6a5266}
 body.dark-theme .count-unit strong{color:#efbad0}
 body.dark-theme .count-unit small,body.dark-theme .countdown-caption,body.dark-theme .favorites-label{color:#c5a8bc}
-body.dark-theme .favorite-chip{background:#403443;border-color:#6a5266;color:#e7d7e2}
 body.dark-theme .birthday-favorites{border-color:#5b4859}
-@media(max-width:760px){
- .birthday-panel{grid-template-columns:1fr;gap:15px;margin-bottom:30px;padding:20px}
- .birthday-count-wrap{padding:14px}
- .birthday-favorites{gap:7px}
- .favorites-label{width:100%}
- .favorite-chip{font-size:9px;padding:7px 9px}
- .birthday-age{margin-left:0}
- .hero{grid-template-columns:1fr;min-height:unset;padding-top:34px;gap:0}
- .hero-copy{order:1}
- .art-stage{order:2;min-height:330px;margin-top:5px}
- .art-disc{width:min(76vw,350px)}
- h1{font-size:clamp(43px,12vw,64px)}
+body.dark-theme .favorite-chip{background:#403443;border-color:#6a5266;color:#e7d7e2}
+body.dark-theme .moments-title{color:#f1e5eb}
+body.dark-theme .section-label,body.dark-theme .section-side{color:#c0a9b9}
+body.dark-theme .moment-link{background:rgba(48,40,50,.88);border-color:#5a4959;color:#eddee5;box-shadow:0 9px 25px rgba(0,0,0,.14)}
+body.dark-theme .moment-link:hover{background:#3a2f3d;border-color:#876477}
+body.dark-theme .moment-text strong{color:#f2e7ed}
+body.dark-theme .moment-text small,body.dark-theme .moment-arrow{color:#bbaab5}
+body.dark-theme .moment-num{background:#493541;color:#e5b2c1}
+body.dark-theme .moment-link:nth-child(2) .moment-num{background:#463c58;color:#cbbdf1}
+body.dark-theme .moment-link:nth-child(3) .moment-num{background:#35483e;color:#b9d2c0}
+body.dark-theme .moment-link:nth-child(4) .moment-num{background:#50442f;color:#e6d0a4}
+body.dark-theme .footer{color:#b9a8b3}
+body.dark-theme .footer b{color:#e5a6b8}
+body.dark-theme .modal{background:rgba(13,10,15,.68)}
+body.dark-theme .modal .panel{background:#2c252e;border-color:#5a4855;color:#eee3e9;box-shadow:0 25px 90px rgba(0,0,0,.42)}
+body.dark-theme .panel h2,body.dark-theme .panel h3{color:#f2e6ec}
+body.dark-theme .kicker{color:#dfa4b6}
+body.dark-theme .subcopy,body.dark-theme .helper{color:#c0afb9}
+body.dark-theme .close{background:#392f3c;border-color:#5a4855;color:#eadce5}
+body.dark-theme .letter-paper{background:#352d38;border-color:#534350;border-left-color:#d08fa3;color:#e5d9e1}
+body.dark-theme .signature{color:#e4a8b9}
+body.dark-theme .wish-quote{background:#333f3b;color:#e1eee7;border-color:#52655d}
+body.dark-theme .gallery-main,body.dark-theme .gallery-empty{background:linear-gradient(145deg,#354548,#463541 65%,#443d36);border-color:#594958}
+body.dark-theme .gallery-empty-inner,body.dark-theme .gallery-empty p{color:#d0c0cb}
+body.dark-theme .gallery-empty-mark{border-color:#a7768a;color:#e3a6b7}
+body.dark-theme .gallery-caption{color:#d9cad3}
+body.dark-theme .gallery-control{background:#392f3c;border-color:#594958;color:#e6d8e1}
+body.dark-theme .thumb{background:#3a303b}
+body.dark-theme .thumb.active{border-color:#d89caf}
+body.dark-theme .editor-tabs{background:#342b37;border-color:#514150}
+body.dark-theme .editor-tab{color:#c3b2bd}
+body.dark-theme .editor-tab.active{background:#514050;color:#f5eaf0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+body.dark-theme .field label{color:#e0d1da}
+body.dark-theme .field input,body.dark-theme .field textarea,body.dark-theme .photo-edit input,body.dark-theme .direct-audio-row input{background:#302832;border-color:#574657;color:#f2e8ed}
+body.dark-theme .field input::placeholder,body.dark-theme .field textarea::placeholder,body.dark-theme .direct-audio-row input::placeholder{color:#a996a3}
+body.dark-theme .photo-edit{background:#302832;border-color:#574657}
+body.dark-theme .photo-edit-preview{background:linear-gradient(145deg,#354548,#463541);color:#e3a6b7}
+body.dark-theme .editor-bottom{background:rgba(44,37,46,.97);border-color:#574657}
+body.dark-theme .personal-player-details{background:#352d38;border-color:#534350}
+body.dark-theme .personal-player-details>summary{color:#e6d8e1}
+body.dark-theme .queue-heading{border-color:#524451}
+body.dark-theme .queue-heading h3{color:#f2e6ec}
+body.dark-theme .queue-eyebrow,body.dark-theme .queue-count,body.dark-theme .queue-footnote,body.dark-theme .music-foot{color:#bbaab5}
+body.dark-theme .playlist-row{background:#302832;border-color:#514250}
+body.dark-theme .playlist-row.current{background:#41313e;border-color:#a67489}
+body.dark-theme .playlist-title{color:#f0e4eb}
+body.dark-theme .playlist-kind{color:#bbaab5}
+body.dark-theme .playlist-index{background:#493541;color:#e7b4c2}
+body.dark-theme .remove-track{background:#493541;color:#e7b4c2}
+body.dark-theme .playlist-empty{background:#392f3c;color:#d1c1cb}
+body.dark-theme .music-add{background:#302832;border-color:#746076}
+body.dark-theme .music-add>summary{color:#eadde5}
+body.dark-theme .music-add>summary:after{color:#e5a6b8}
+body.dark-theme .audio-import{background:#373041;border-color:#645475}
+body.dark-theme .audio-import-icon{background:#514766;color:#e4d8fb}
+body.dark-theme .audio-import strong,body.dark-theme .direct-audio>label{color:#f0e5ed}
+body.dark-theme .audio-import small,body.dark-theme .direct-audio>small{color:#c0b2c3}
+body.dark-theme .utility-item{background:#302832;border-color:#514250}
+body.dark-theme .utility-item strong{color:#f2e6ec}
+body.dark-theme .utility-item small{color:#bbaab5}
+body.dark-theme .utility-icon{background:#493541;color:#e5b2c1}
+body.dark-theme .mobile-dock{background:rgba(43,35,45,.96);border-color:#594958;box-shadow:0 9px 28px rgba(0,0,0,.34)}
+body.dark-theme .dock-btn{color:#d7c7d1}
+body.dark-theme .dock-btn:active{background:#493541}
+body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:#f0e5ec}
+@media(max-width:980px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(320px,.88fr);gap:22px;padding:42px 34px}
+ h1{font-size:clamp(48px,5.7vw,68px)}
+ .art-stage{min-height:390px}
+ .moment-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .birthday-panel,.moments,.footer{width:calc(100% - 64px)}
 }
-@media(max-width:430px){
- .birthday-panel{border-radius:21px}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 34px);max-width:560px}
+ .topbar{width:calc(100% - 26px);min-height:66px;gap:7px}
+ .wordmark{gap:8px;min-width:0}
+ .mark{width:34px;height:34px;flex:0 0 34px;border-radius:12px;font-size:16px}
+ .wordmark-copy strong{font-size:9px;letter-spacing:.12em}
+ .wordmark-copy small{display:none}
+ .top-actions{flex:0 0 auto;gap:4px}
+ .top-btn,.top-btn.primary{width:36px;min-width:36px;min-height:39px;padding:0;border-radius:11px;font-size:0;gap:0}
+ .top-btn .ico{font-size:16px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;width:calc(100% - 26px);margin-top:13px;padding:30px 21px 19px;border-radius:25px}
+ .hero-copy{width:100%;max-width:none;text-align:center}
+ .eyebrow{justify-content:center;font-size:8px;letter-spacing:.13em}
+ .eyebrow:before{width:14px;flex:0 0 14px}
+ h1{max-width:100%;margin:19px auto 12px;font-size:clamp(42px,10.2vw,60px);line-height:1.1;letter-spacing:-.05em}
+ .to{justify-content:center;margin:10px auto 13px;font-size:10px}
+ .to strong{font-size:19px}
+ .intro{max-width:43ch;margin-inline:auto;font-size:12px;line-height:1.85}
+ .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:19px}
+ .hero-actions .button{width:100%;min-height:46px;height:auto;padding:10px 8px;border-radius:12px;font-size:10px;white-space:normal}
+ .hero-signoff{justify-content:center;margin-top:18px;text-align:left}
+ .hero-signoff b{font-size:7px}
+ .hero-signoff small{font-size:9px}
+ .art-stage{width:100%;min-height:clamp(250px,70vw,330px);margin-top:6px;overflow:hidden}
+ .art-disc{width:min(76vw,320px)}
+ .cake-art{width:min(90%,300px)}
+ .art-stamp{width:62px;height:62px;top:5%;right:4%;font-size:9px}
+ .stage-note{padding:6px 8px;font-size:6px}
+ .stage-note-top{left:0;top:10%}
+ .stage-note-bottom{right:0;bottom:12%}
+ .charm-card{left:0;top:24%;width:40px;height:54px}
+ .charm-card:before{font-size:21px}
+ .charm-card:after{font-size:5px;bottom:5px}
+ .charm-star{right:0;top:34%;width:41px;height:41px;font-size:21px}
+ .charm-sweet{left:2%;bottom:14%;width:34px;height:34px;font-size:18px;border-radius:11px}
+ .charm-sweet:after{inset:4px;border-radius:8px}
+ .charm-ribbon{right:3%;bottom:12%;font-size:20px}
+ .art-caption{bottom:0;max-width:82%;font-size:10px;white-space:normal;line-height:1.4}
+ .birthday-panel{grid-template-columns:minmax(0,1fr);gap:14px;width:calc(100% - 34px);margin:14px auto 34px;padding:19px 17px 16px;border-radius:21px}
  .birthday-title{font-size:27px}
+ .birthday-subtitle{margin:7px 0 13px;font-size:10px}
+ .birthday-count-wrap{padding:12px}
+ .birthday-countdown{gap:6px}
  .count-unit{padding:10px 3px}
  .count-unit strong{font-size:24px}
- .art-stage{min-height:290px}
- .charm-card{left:0;top:13%}
- .charm-star{right:0}
+ .birthday-favorites{gap:7px;padding-top:12px}
+ .favorites-label{width:100%;font-size:7px}
+ .favorite-chip{padding:6px 8px;font-size:8px}
+ .moments{display:block;width:calc(100% - 34px);margin-bottom:12px;padding-bottom:15px}
+ .moments-head{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:12px}
+ .moments-title{font-size:24px}
+ .section-side{font-size:11px}
+ .moment-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .moment-link{min-height:79px;padding:10px 9px;gap:8px;border-radius:14px}
+ .moment-num{width:25px;height:25px;flex-basis:25px;font-size:12px}
+ .moment-text strong{font-size:10px}
+ .moment-text small{font-size:8px}
+ .moment-arrow{font-size:14px}
+ .footer{display:flex;width:calc(100% - 34px);min-height:0;padding:5px 0 calc(96px + env(safe-area-inset-bottom));font-size:7px}
+ .footer .footer-right{font-size:11px}
+ .mobile-dock{position:fixed;z-index:50;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 20px);max-width:500px;min-height:65px;padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border:1px solid #eadbdd;border-radius:19px;background:rgba(255,252,251,.96);box-shadow:0 9px 28px rgba(73,48,60,.16);backdrop-filter:blur(18px)}
+ .dock-btn{min-width:0;min-height:51px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:12px;background:transparent;color:#77636e;font-size:9px;font-weight:900;line-height:1.2;white-space:nowrap}
+ .dock-btn .ico{font-size:17px;line-height:1}
+ .modal{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100dvh;padding:0;overflow:hidden;background:rgba(43,35,42,.5)}
+ .modal .panel,.modal .panel.wide{position:relative;width:100%;max-width:620px;max-height:min(92dvh,900px);margin:0 auto;padding:27px 17px max(23px,env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid rgba(255,255,255,.9);border-bottom:0;border-radius:22px 22px 0 0;transform:translateY(12px)}
+ .modal.open .panel{transform:translateY(0)}
+ .close{top:12px;right:12px;width:40px;height:40px;border-radius:12px;font-size:22px}
+ .panel h2{max-width:100%;margin-right:43px;font-size:clamp(25px,7vw,32px)}
+ .gallery-layout{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:16px}
+ .gallery-main{width:100%;min-height:0;height:clamp(205px,58vw,300px);aspect-ratio:auto}
+ .thumb-list{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:3px 1px 9px;scroll-snap-type:x mandatory}
+ .thumb{flex:0 0 82px;width:82px;aspect-ratio:1;scroll-snap-align:start}
+ .editor-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .field,.field.full{width:100%;grid-column:auto}
+ .field input,.field textarea{width:100%;min-width:0;min-height:46px;padding:11px 12px;font-size:16px}
+ .photo-editor{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .editor-bottom{position:sticky;z-index:5;bottom:calc(-1 * max(23px,env(safe-area-inset-bottom)));flex-direction:column;align-items:stretch;gap:8px;margin:18px -17px calc(-1 * max(23px,env(safe-area-inset-bottom)));padding:12px 17px max(16px,env(safe-area-inset-bottom))}
+ .editor-bottom .helper{max-width:100%}
+ .editor-bottom .button{width:100%;min-height:47px}
+ .music-room{grid-template-columns:minmax(0,1fr);gap:13px;margin:12px 10px}
+ .listen-artwork{height:130px}
+ .utility-grid{grid-template-columns:1fr}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));font-size:10px}
+}
+@media(max-width:420px){
+ .topbar{width:calc(100% - 20px)}
+ .top-actions{gap:3px}
+ .top-btn,.top-btn.primary{width:32px;min-width:32px;min-height:36px}
+ .wordmark-copy strong{font-size:8px;letter-spacing:.08em}
+ .hero{width:calc(100% - 20px);padding:25px 14px 16px}
+ h1{font-size:clamp(38px,10vw,45px)}
+ .hero-actions .button{font-size:9px;padding-inline:4px}
+ .birthday-panel,.moments,.footer{width:calc(100% - 24px)}
+ .birthday-panel{padding-inline:14px}
+ .birthday-title{font-size:25px}
+ .favorite-chip{font-size:7px}
+ .moment-link{padding:9px 7px;gap:6px}
+ .moment-text strong{font-size:9px}
+ .moment-text small{font-size:7px}
+ .mini-player{right:8px;width:calc(100vw - 16px)}
 }
 @media(prefers-reduced-motion:reduce){
- .reveal-on-scroll,.reveal-on-scroll.is-visible{opacity:1;transform:none;transition:none}
- .art-stage:after{animation:none}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal-on-scroll,.reveal-on-scroll.is-visible{opacity:1;transform:none}
 }
+body.calm-mode .floating-decor,body.calm-mode .anime-charms{display:none}
+body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{animation:none!important}
 </style>
 </head>
 <body>
   <div class="page-bg"></div>
   <div class="floating-decor" aria-hidden="true">
-    <div class="sakura-drift" aria-hidden="true"><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i></div>
+    <div class="sakura-drift" aria-hidden="true"><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i></div>
     <span class="float-star star-one">✧</span><span class="float-star star-two">✦</span>
     <span class="float-star star-three">✳</span><span class="float-star star-four">✧</span>
     <span class="float-orbit orbit-one"></span><span class="float-orbit orbit-two"></span>
   </div>
   <header class="topbar wrap">
     <div class="wordmark">
-      <span class="mark">a.</span>
-      <span class="wordmark-copy"><strong>a little day</strong><small>A SMALL BIRTHDAY EDITION</small></span>
+      <span class="mark" aria-hidden="true">✿</span>
+      <span class="wordmark-copy"><strong>a little day</strong><small>FLOWERS · SUGAR · STARDUST</small></span>
     </div>
     <div class="top-actions">
       <button class="top-btn theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" title="Đổi giao diện"><span class="ico" id="themeIcon">☾</span>Giao diện</button>
@@ -910,23 +1125,33 @@ body.dark-theme .birthday-favorites{border-color:#5b4859}
     </div>
   </header>
 
-  <main class="hero wrap">
+  <main class="hero wrap" aria-label="Thiệp sinh nhật">
     <section class="hero-copy">
-      <div class="eyebrow">A LITTLE CELEBRATION · 01</div>
+      <div class="eyebrow"><span class="eyebrow-spark">✧</span> A LITTLE CELEBRATION · MADE FOR YOU</div>
       <h1 id="headline">Hôm nay là <em>ngày của cậu.</em></h1>
-      <div class="to">một lời chúc gửi đến <strong id="recipient">cậu ♡</strong></div>
+      <div class="to"><span>một ngày thật đặc biệt dành cho</span><strong id="recipient">cậu ♡</strong></div>
       <p class="intro" id="introText">Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.</p>
       <div class="hero-actions">
-        <button class="button button-main" id="openLetter">Đọc lời nhắn <span>↗</span></button>
-        <button class="button button-outline" id="openGallery">Xem album ảnh</button>
+        <button class="button button-main" id="openLetter" type="button"><span>Đọc lời nhắn</span><span aria-hidden="true">↗</span></button>
+        <button class="button button-outline" id="openGallery" type="button"><span aria-hidden="true">▧</span> Xem album</button>
       </div>
-      <div class="tiny-note"><span>✳</span> Một điều ước cho tuổi mới — cậu đã nghĩ ra chưa?</div>
+      <div class="hero-signoff">
+        <span class="signoff-mark">✿</span>
+        <span><b>SUGAR, SAKURA & STARDUST</b><small>Một chiếc thiệp nhỏ, gói bằng thật nhiều thương mến.</small></span>
+      </div>
     </section>
-
-    <section class="art-stage" aria-label="Minh họa bánh sinh nhật">
+    <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
+      <div class="art-halo"></div>
       <div class="art-disc"></div>
-      <div class="anime-charms" aria-hidden="true"><span class="charm charm-card"></span><span class="charm charm-star">✦</span><span class="charm charm-sweet">♡</span><span class="charm charm-ribbon">୨୧</span></div>
-      <div class="art-stamp">a wish<br>for you<br>✳</div>
+      <div class="art-orbit art-orbit-one"></div>
+      <div class="art-orbit art-orbit-two"></div>
+      <div class="anime-charms" aria-hidden="true">
+        <span class="charm charm-card"></span><span class="charm charm-star">✦</span>
+        <span class="charm charm-sweet">♡</span><span class="charm charm-ribbon">୨୧</span>
+      </div>
+      <span class="stage-note stage-note-top"><i>✧</i> A LITTLE MAGIC</span>
+      <span class="stage-note stage-note-bottom"><i>♡</i> MADE WITH LOVE</span>
+      <div class="art-stamp">wish<br>upon<br>a star <b>✦</b></div>
       <span class="art-spark spark-a">✧</span><span class="art-spark spark-b">✦</span>
       <svg class="cake-art" id="cake" viewBox="0 0 440 420" role="button" tabindex="0" aria-label="Chạm bánh để thổi nến">
         <ellipse cx="220" cy="366" rx="155" ry="20" fill="#9a7a79" opacity=".13"/>
@@ -952,9 +1177,9 @@ body.dark-theme .birthday-favorites{border-color:#5b4859}
 
   <section class="birthday-panel wrap reveal-on-scroll" id="birthdayPanel" aria-labelledby="birthdayTitle">
     <div class="birthday-copy">
-      <p class="birthday-kicker"><span>✿</span> A LITTLE BIRTHDAY NOTE</p>
-      <h2 class="birthday-title" id="birthdayTitle">Ngày đặc biệt của cậu</h2>
-      <p class="birthday-subtitle">Một ngày xứng đáng được đánh dấu bằng bánh ngọt, hoa anh đào và thật nhiều ánh sao.</p>
+      <p class="birthday-kicker"><span>✿</span> SAVE THE DATE · A DAY TO CELEBRATE</p>
+      <h2 class="birthday-title" id="birthdayTitle">Ngày đặc biệt của cậu.</h2>
+      <p class="birthday-subtitle">Ngày sinh được giữ lại như một dấu mốc nhỏ — để mỗi năm, niềm vui lại có lý do quay về.</p>
       <div class="birthday-date-line">
         <span class="birthday-calendar" aria-hidden="true">♡</span>
         <span class="birthday-date-text"><small>NGÀY SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
@@ -979,14 +1204,14 @@ body.dark-theme .birthday-favorites{border-color:#5b4859}
 
   <section class="moments wrap reveal-on-scroll">
     <div class="moments-head">
-      <div class="section-label">THE LITTLE THINGS</div>
-      <div class="section-side">chọn một điều để mở ♡</div>
+      <div><div class="section-label">A FEW THINGS TO OPEN</div><h2 class="moments-title">Những điều nhỏ xinh đang chờ.</h2></div>
+      <div class="section-side">chạm vào một ô nhé <span>♡</span></div>
     </div>
     <div class="moment-links">
-      <button class="moment-link" id="navLetter"><span class="moment-num">01</span><span class="moment-text"><strong>Lời nhắn</strong><small>một điều muốn nói</small></span><span class="moment-arrow">↗</span></button>
-      <button class="moment-link" id="navGallery"><span class="moment-num">02</span><span class="moment-text"><strong>Album ảnh</strong><small>những khoảnh khắc</small></span><span class="moment-arrow">↗</span></button>
-      <button class="moment-link" id="navWish"><span class="moment-num">03</span><span class="moment-text"><strong>Lời chúc</strong><small>một điều dành riêng</small></span><span class="moment-arrow">↗</span></button>
-      <button class="moment-link" id="navMusic"><span class="moment-num">04</span><span class="moment-text"><strong>Âm nhạc</strong><small>nghe một chút nhé</small></span><span class="moment-arrow">↗</span></button>
+      <button class="moment-link" id="navLetter" type="button"><span class="moment-num">✉</span><span class="moment-text"><strong>Một lá thư nhỏ</strong><small>những lời muốn gửi</small></span><span class="moment-arrow">↗</span></button>
+      <button class="moment-link" id="navGallery" type="button"><span class="moment-num">▧</span><span class="moment-text"><strong>Album kỷ niệm</strong><small>những điều muốn giữ</small></span><span class="moment-arrow">↗</span></button>
+      <button class="moment-link" id="navWish" type="button"><span class="moment-num">✧</span><span class="moment-text"><strong>Một điều ước</strong><small>gửi đến năm mới</small></span><span class="moment-arrow">↗</span></button>
+      <button class="moment-link" id="navMusic" type="button"><span class="moment-num">♫</span><span class="moment-text"><strong>Góc âm nhạc</strong><small>những giai điệu thân quen</small></span><span class="moment-arrow">↗</span></button>
     </div>
   </section>
 
