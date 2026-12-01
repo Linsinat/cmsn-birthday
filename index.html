@@ -243,16 +243,6 @@ body.dark-theme .widget-orb{background:#352c38;border-color:#685465}
 .editor-bottom{position:sticky;bottom:-34px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px -34px -34px;padding:15px 34px 20px;border-top:1px solid #f0e1e2;background:rgba(255,250,248,.96);backdrop-filter:blur(12px)}
 .editor-bottom .helper{max-width:60%}
 .music-heading{padding-right:45px}
-.spotify-feature{margin-top:20px;padding:17px;border:1px solid #e8dce0;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fbf5f6 100%);box-shadow:0 10px 30px rgba(84,57,72,.06)}
-.spotify-feature-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
-.spotify-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e5eee5;color:#52765b;font-size:22px}
-.spotify-meta{min-width:0;display:flex;flex-direction:column;gap:4px}
-.spotify-meta strong{color:#4e3e48;font-size:12px;line-height:1.4}
-.spotify-meta small{color:#998790;font-size:10px;line-height:1.5}
-.spotify-feature iframe{display:block;width:100%;height:352px;border:0;border-radius:13px;background:#eee}
-.spotify-fallback{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;color:#93838c;font-size:10px;line-height:1.6}
-.spotify-fallback a{color:#6e8e73;font-weight:900;text-decoration:none}
-.spotify-fallback a:hover{text-decoration:underline}
 .personal-player-details{margin-top:13px;border:1px solid #ecdfdf;border-radius:14px;background:#fff}
 .personal-player-details>summary{min-height:48px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#705e69;font-size:11px;font-weight:900;cursor:pointer;list-style:none}
 .personal-player-details>summary::-webkit-details-marker{display:none}
@@ -313,7 +303,6 @@ body.dark-theme .widget-orb{background:#352c38;border-color:#685465}
 .direct-audio-row input{min-width:0;flex:1;padding:10px;border:1px solid #e4dce9;border-radius:9px;background:#fff;font-size:12px}
 .direct-audio>small{display:block;margin-top:7px;color:#9a8fa2;font-size:9px;line-height:1.6}
 .music-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:0 14px 15px}
-.spotify-link{color:#6d8c72;font-size:10px;font-weight:900;text-decoration:none;white-space:nowrap}
 .utility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:21px}
 .utility-item{min-width:0;min-height:67px;padding:11px;display:flex;align-items:center;gap:10px;border:1px solid #eee0e2;border-radius:13px;background:#fff;text-align:left;transition:transform .18s,border-color .18s}
 .utility-item:hover{transform:translateY(-2px);border-color:#dcb9c5}
@@ -472,13 +461,13 @@ body.dark-theme .cake-art > ellipse[fill="#9a7a79"]{fill:#000;opacity:.28}
  .editor-bottom .helper{max-width:100%}
  .editor-bottom .button{width:100%;min-height:47px}
  .music-heading{padding-right:38px}
- .spotify-feature{margin-top:15px;padding:11px;border-radius:15px}
- .spotify-feature-top{gap:9px;margin-bottom:10px}
- .spotify-mark{width:36px;height:36px;flex-basis:36px}
- .spotify-meta strong{font-size:11px}
- .spotify-meta small{font-size:9px}
- .spotify-feature iframe{height:352px;border-radius:10px}
- .spotify-fallback{font-size:9px;line-height:1.5}
+
+
+
+
+
+
+
  .personal-player-details>summary{min-height:46px;padding:12px;font-size:10px}
  .music-room{grid-template-columns:minmax(0,1fr);gap:13px;margin:12px 10px}
  .listen-panel{padding:13px}
@@ -853,7 +842,8 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       signature:'Thương mến, ♡',
       photoUrls:['','','','','',''],
       photoCaptions:['một ngày đáng nhớ','một khoảnh khắc vui','một điều thân thương','những ngày bình thường','một tấm hình muốn giữ','một kỷ niệm nữa'],
-      musicTracks:[]
+      musicTracks:[],
+      musicTracksVersion:1
     };
     let config = structuredClone(DEFAULTS);
     let localPhotos = ['','','','','',''];
@@ -877,7 +867,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         if (!url) return null;
         try {
           const parsed = new URL(url);
-          if (!['http:','https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+          if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
           return {name:String(item.name || 'Bài hát').slice(0,80),url};
         } catch(error) { return null; }
       }).filter(Boolean);
@@ -892,7 +882,12 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         signature:String(data.signature || '').slice(0,80),
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
         photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
-        musicTracks:cleanMusicTracks(data.musicTracks)
+        musicTracks:cleanMusicTracks(
+          Object.prototype.hasOwnProperty.call(input || {},'musicTracksVersion')
+            ? data.musicTracks
+            : DEFAULTS.musicTracks
+        ),
+        musicTracksVersion:1
       };
     }
     function decodeShared() {
