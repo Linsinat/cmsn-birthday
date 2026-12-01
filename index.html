@@ -1105,15 +1105,276 @@ body{font-family:var(--sans)}
   .thumb,.gallery-control,.manager-control{transition:none!important}
 }
 </style>
+
+<style id="mobile-theme-and-motion">
+  :root{
+    color-scheme:light;
+    --paper:#fff9f6;--surface:#fffdfb;--ink:#51434a;--muted:#98858d;
+    --rose-dark:#b96e83;--line:#eadfda;
+  }
+  .wrap{position:relative;z-index:2}
+  .floating-decor{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+  .float-star{position:absolute;display:block;color:#c98b9b;opacity:.5;font-size:18px;animation:floatTwinkle 7s ease-in-out infinite}
+  .star-one{left:7%;top:22%;animation-delay:-1.2s}
+  .star-two{right:8%;top:38%;color:#91b5c3;animation-delay:-3.1s;font-size:14px}
+  .star-three{left:13%;bottom:17%;color:#d2b67c;animation-delay:-4.4s;font-size:13px}
+  .star-four{right:15%;bottom:12%;animation-delay:-2.2s;font-size:21px}
+  .float-orbit{position:absolute;width:9px;height:9px;border:1px solid rgba(190,133,151,.5);border-radius:50%;animation:orbitDrift 12s ease-in-out infinite}
+  .orbit-one{right:18%;top:17%}.orbit-two{left:22%;bottom:28%;width:6px;height:6px;animation-delay:-5s}
+  @keyframes floatTwinkle{0%,100%{opacity:.24;transform:translate3d(0,0,0) rotate(0)}50%{opacity:.78;transform:translate3d(8px,-17px,0) rotate(16deg)}}
+  @keyframes orbitDrift{0%,100%{transform:translateY(0) scale(.85);opacity:.28}50%{transform:translateY(-20px) scale(1.25);opacity:.7}}
+  @keyframes softRise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+  .hero-copy{animation:softRise .72s cubic-bezier(.2,.7,.2,1) both}
+  .art-stage{animation:softRise .9s .08s both}
+  .moment-link{animation:softRise .55s both}
+  .moment-link:nth-child(2){animation-delay:.06s}.moment-link:nth-child(3){animation-delay:.12s}.moment-link:nth-child(4){animation-delay:.18s}
+  .button,.top-btn,.dock-btn,.moment-link,.manager-control,.gallery-control,.thumb{ -webkit-tap-highlight-color:transparent }
+  .button:active,.top-btn:active,.dock-btn:active,.manager-control:active,.gallery-control:active{transform:scale(.97)}
+  .cake-art{transform-origin:50% 72%;transition:filter .3s}
+  .cake-art:hover{filter:drop-shadow(0 22px 22px rgba(169,95,116,.2)) saturate(1.04)}
+  .thumb{border-radius:8px}
+  .playlist-select{min-height:42px}
+  .close{z-index:3;width:40px;height:40px;display:grid;place-items:center}
+  .field input,.field textarea{font-size:16px}
+  .theme-toggle{border-color:#e8ddda}
+  .theme-toggle .ico{font-size:16px}
+  body.dark-theme{
+    color-scheme:dark;
+    --paper:#1b1920;--surface:#26232c;--ink:#f0e8ed;--muted:#b7aab5;
+    --rose-dark:#d49aaa;--rose:#d49aaa;--rose-pale:#45313d;--sky:#a7c7d3;--sky-pale:#2b3941;
+    --line:#403943;
+    background:var(--paper);color:var(--ink)
+  }
+  body.dark-theme .page-bg{background:radial-gradient(ellipse at 88% 7%,rgba(88,121,137,.16),transparent 28%),radial-gradient(ellipse at 8% 52%,rgba(143,83,105,.16),transparent 30%),linear-gradient(180deg,#1b1920 0%,#211d25 100%)}
+  body.dark-theme .topbar{border-color:#3b333d}
+  body.dark-theme .mark,body.dark-theme .top-btn{background:#28242d;border-color:#423943;color:#e8dce4}
+  body.dark-theme .top-btn.primary{background:#bd7c91;border-color:#bd7c91;color:#fff}
+  body.dark-theme .wordmark-copy strong,body.dark-theme .eyebrow,body.dark-theme .moment-text strong{color:#eadce3}
+  body.dark-theme .wordmark-copy small,body.dark-theme .intro,body.dark-theme .to,body.dark-theme .tiny-note,body.dark-theme .section-side,body.dark-theme .section-label{color:#b6a8b2}
+  body.dark-theme h1{color:#f3e9ef}
+  body.dark-theme h1 em,body.dark-theme .to strong{color:#d99bad}
+  body.dark-theme .art-disc{background:linear-gradient(145deg,#34434a 0%,#49313d 52%,#494034 100%)}
+  body.dark-theme .art-stamp{background:rgba(39,34,43,.82);color:#e0a9b8;border-color:#8b6372}
+  body.dark-theme .art-spark{color:#dcacb9}
+  body.dark-theme .moment-links{border-color:#423943}
+  body.dark-theme .moment-link{border-color:#423943;background:rgba(38,35,44,.42)}
+  body.dark-theme .moment-link:hover{background:#302a35}
+  body.dark-theme .moment-text small,body.dark-theme .moment-arrow{color:#b7aab5}
+  body.dark-theme .mobile-dock{background:rgba(39,35,44,.96);border-color:#51434e}
+  body.dark-theme .dock-btn{color:#e6dce3}
+  body.dark-theme .dock-btn .ico{color:#d99bad}
+  body.dark-theme .panel,body.dark-theme .music-library-panel,body.dark-theme .panel.wide.gallery-panel,body.dark-theme .editor-bottom{background:#25222b;color:#eee5eb;border-color:#49404a}
+  body.dark-theme .panel h2,body.dark-theme .album-heading h2,body.dark-theme .music-heading h2,body.dark-theme .queue-heading h3,body.dark-theme .gallery-empty h3{color:#f0e7ed}
+  body.dark-theme .subcopy,body.dark-theme .helper,body.dark-theme .album-heading .subcopy,body.dark-theme .music-heading .subcopy{color:#b9aab5}
+  body.dark-theme .close{background:#342d38;border-color:#51444f;color:#f0e5eb}
+  body.dark-theme .letter-paper{background:#302a34;border-color:#bd8296;color:#e7dce4}
+  body.dark-theme .wish-quote{background:#2e3940;color:#e4e9eb}
+  body.dark-theme .gallery-main{background:#322c34;border-color:#50434a}
+  body.dark-theme .gallery-empty{background:#302a34;border-color:#51434b}
+  body.dark-theme .gallery-empty p,body.dark-theme .gallery-caption,body.dark-theme .gallery-side-heading span,body.dark-theme .gallery-side-heading small,body.dark-theme .gallery-side-note{color:#c7b7c1}
+  body.dark-theme .thumb{background:#302a34;border-color:#51434b}
+  body.dark-theme .thumb.active{background:#46313d;border-color:#d49aaa}
+  body.dark-theme .thumb-caption,body.dark-theme .gallery-position{color:#d0bdc8}
+  body.dark-theme .gallery-tools,body.dark-theme .album-heading,body.dark-theme .music-heading,body.dark-theme .queue-heading{border-color:#49404a}
+  body.dark-theme .editor-tabs{background:#332d37}
+  body.dark-theme .editor-tab{color:#c2b4bf}
+  body.dark-theme .editor-tab.active{background:#4a3d49;color:#fff}
+  body.dark-theme .field label{color:#e1d3dc}
+  body.dark-theme .field input,body.dark-theme .field textarea,body.dark-theme .photo-edit input{background:#302b35;border-color:#554753;color:#f0e8ee}
+  body.dark-theme .photo-edit{background:#2a2630;border-color:#504550}
+  body.dark-theme .photo-edit-preview{background:#39313b;color:#e2b2c0}
+  body.dark-theme .music-add,body.dark-theme .music-add-content{background:#2b2731;border-color:#51434c}
+  body.dark-theme .music-add>summary{color:#e2cbd5}
+  body.dark-theme .music-add>summary small,body.dark-theme .music-foot,body.dark-theme .queue-footnote{color:#b6a6b1}
+  body.dark-theme .listen-panel{background:#302a34;border-color:#574650}
+  body.dark-theme .listen-artwork{background:#49343e;border-color:#694b56}
+  body.dark-theme .manager-title,body.dark-theme .playlist-title,body.dark-theme .queue-heading h3{color:#f0e6ed}
+  body.dark-theme .manager-subtitle,body.dark-theme .manager-status,body.dark-theme .manager-time,body.dark-theme .manager-volume{color:#c0aeb9}
+  body.dark-theme .manager-control{background:#3a303b;border-color:#5c4a57;color:#ecdce4}
+  body.dark-theme .manager-control.primary{background:#bd7c91;border-color:transparent;color:#fff}
+  body.dark-theme .manager-control.utility.active{background:#573b49;color:#f5dce5}
+  body.dark-theme .playlist-row{border-color:#443a45}
+  body.dark-theme .playlist-row.current{background:#3c2d38}
+  body.dark-theme .playlist-kind{background:#403640;color:#d1bec9}
+  body.dark-theme .playlist-empty{background:#302a34;border-color:#594651;color:#c9b7c2}
+  body.dark-theme .audio-import{background:#302a34;border-color:#725363}
+  body.dark-theme .audio-import strong,body.dark-theme .direct-audio>label{color:#ead8e1}
+  body.dark-theme .audio-import small,body.dark-theme .direct-audio>small{color:#bba9b5}
+  body.dark-theme .direct-audio-row input{background:#302a34;border-color:#574650;color:#f0e6ed}
+  body.dark-theme .utility-item{background:#302a34;border-color:#51434b}
+  body.dark-theme .utility-item strong{color:#f0e6ed}
+  body.dark-theme .utility-item small{color:#c1b0bb}
+  body.dark-theme .utility-foot{border-color:#493e49;color:#c1b0bb}
+  body.dark-theme .widget-card{background:linear-gradient(140deg,rgba(46,40,50,.98),rgba(55,40,49,.98));border-color:#654b59;color:#f0e6ed}
+  body.dark-theme .widget-track>strong{color:#f4e7ee}
+  body.dark-theme .widget-track>small,body.dark-theme .widget-brand,body.dark-theme .widget-kicker{color:#c4aeb9}
+  body.dark-theme .widget-timeline span,body.dark-theme .widget-volume span,body.dark-theme .widget-bottomline{color:#bca9b4}
+  body.dark-theme .widget-collapse,body.dark-theme .widget-more{color:#e1cdd8}
+  body.dark-theme .mini-player.music-widget.is-collapsed .widget-orb{background:linear-gradient(145deg,#302a34,#4b3541);border-color:#755568}
+  body.dark-theme .orb-note{background:#2c2730;color:#e5a9bb}
+  body.dark-theme .spotify-link{color:#e0b0bf}
+  body.dark-theme .button-outline{background:#302a34;border-color:#5b4b56;color:#eee4ea}
+  body.dark-theme .button-main{background:#b96f86}
+  body.dark-theme .toast{background:#342d37;color:#f1e6ed;border-color:#65515f}
+  @media(max-width:620px){
+    .wrap{width:calc(100% - 28px)}
+    .topbar{height:64px;gap:7px}
+    .wordmark{gap:6px;min-width:0}
+    .mark{width:29px;height:29px;flex:0 0 auto}
+    .wordmark-copy strong{font-size:8px;letter-spacing:.11em}
+    .top-actions{gap:4px;flex:0 0 auto}
+    .top-btn,.top-btn.primary{width:32px;height:36px;min-width:32px;padding:0;justify-content:center;border-radius:11px;font-size:0;gap:0}
+    .top-btn .ico{font-size:15px}
+    .hero{padding:27px 0 15px}
+    .hero-copy{padding-inline:3px}
+    .eyebrow{font-size:8px;letter-spacing:.15em}
+    h1{font-size:clamp(46px,12.2vw,62px);line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere}
+    .to{gap:6px;font-size:11px;flex-wrap:wrap}
+    .intro{max-width:36ch;font-size:13px;line-height:1.95;overflow-wrap:anywhere}
+    .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+    .hero-actions .button{min-width:0;min-height:47px;padding-inline:9px;font-size:10px;white-space:normal;line-height:1.35}
+    .tiny-note{gap:7px;font-size:9px;line-height:1.6;text-align:left}
+    .art-stage{min-height:270px;margin-top:4px}
+    .art-caption{max-width:80%;white-space:normal;text-align:center}
+    .moments{padding:18px 0 125px}
+    .moments-head{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:13px}
+    .section-label{font-size:9px}
+    .moment-links{gap:9px;border:0}
+    .moment-link,.moment-link:not(:first-child){min-height:76px;padding:12px 10px;border:1px solid #f0dfdf;border-radius:14px;gap:9px}
+    .moment-num{font-size:14px}
+    .moment-text{gap:5px;min-width:0}
+    .moment-text strong{font-size:11px;line-height:1.35}
+    .moment-text small{font-size:9px;line-height:1.45;white-space:normal}
+    .moment-arrow{font-size:14px}
+    .modal{padding:0 8px;align-items:flex-end}
+    .panel,.panel.wide,.music-library-panel,.panel.wide.gallery-panel{
+      width:100%;max-height:92svh;padding:25px 17px max(22px,env(safe-area-inset-bottom));
+      border-radius:22px 22px 0 0;overflow-y:auto;overscroll-behavior:contain
+    }
+    .panel h2,.album-heading h2,.music-heading h2{font-size:clamp(25px,7vw,30px);line-height:1.2;overflow-wrap:anywhere}
+    .kicker{font-size:9px;line-height:1.5;letter-spacing:.14em}
+    .subcopy{font-size:12px;line-height:1.85;overflow-wrap:anywhere}
+    .letter-paper{margin-top:17px;padding:17px 16px;font-size:13px;line-height:1.95;overflow-wrap:anywhere}
+    .signature{font-size:20px}
+    .panel-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:19px}
+    .panel-actions .button{width:100%;min-height:45px}
+    .gallery-panel,.music-library-panel{padding:25px 17px 22px}
+    .album-heading{align-items:flex-start;flex-direction:column;gap:7px;padding:0 34px 16px 0}
+    .album-edition{align-items:flex-start;padding:0}
+    .album-edition small{text-align:left}
+    .gallery-layout{grid-template-columns:1fr;gap:15px;margin:17px 0}
+    .gallery-main{height:clamp(220px,36svh,340px);min-height:210px;padding:10px}
+    .gallery-empty{inset:10px;padding:18px}
+    .gallery-under-image{align-items:flex-start;gap:10px;min-height:0;padding-top:11px}
+    .gallery-caption{font-size:15px;line-height:1.55}
+    .gallery-controls{gap:6px}
+    .gallery-control{width:36px;height:36px;flex:0 0 auto}
+    .thumb-list{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:9px;padding:3px 2px 9px}
+    .thumb{flex:0 0 105px;padding:6px}
+    .thumb-caption{font-size:9px}
+    .gallery-tools{align-items:stretch;flex-direction:column;gap:11px;padding-top:13px}
+    .gallery-tools .button{width:100%;min-height:45px;white-space:normal}
+    .editor-tabs{width:100%;gap:5px}
+    .editor-tab{min-height:40px;flex:1;padding:0 9px;font-size:11px}
+    .editor-grid{grid-template-columns:1fr;gap:16px}
+    .field{gap:8px}
+    .field label{font-size:11px}
+    .field input,.field textarea{padding:13px 12px;font-size:16px;line-height:1.55}
+    .field textarea.letter-input{min-height:165px}
+    .photo-editor{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .photo-edit{padding:7px}
+    .photo-edit input[type=url],.photo-edit input[type=text]{font-size:12px;padding:9px}
+    .editor-bottom{position:sticky;bottom:calc(-1 * max(22px,env(safe-area-inset-bottom)));margin:18px -17px calc(-1 * max(22px,env(safe-area-inset-bottom)));padding:13px 17px max(15px,env(safe-area-inset-bottom));gap:10px}
+    .editor-bottom .button{min-height:44px;white-space:normal}
+    .music-heading{padding:0 34px 16px 0}
+    .music-room{grid-template-columns:1fr;gap:17px;margin:17px 0}
+    .listen-panel{padding:16px 14px}
+    .listen-artwork{height:135px}
+    .sleeve-print{width:112px;height:112px}
+    .manager-disc{width:66px;height:66px}
+    .listen-details{margin-top:15px}
+    .manager-title{font-size:18px;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+    .manager-subtitle{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+    .manager-controls{gap:clamp(6px,3vw,13px);margin-top:15px}
+    .manager-control{width:36px;height:36px}
+    .manager-control.primary{width:45px;height:45px}
+    .manager-volume{margin-top:14px;padding-top:12px}
+    .queue-panel{padding:5px 2px 0}
+    .queue-heading{padding-bottom:12px}
+    .queue-heading h3{font-size:22px}
+    .queue-count{font-size:9px}
+    .music-playlist{max-height:230px;gap:5px;padding:8px 1px}
+    .playlist-row{padding:10px 7px;gap:8px}
+    .playlist-select{gap:8px;min-height:43px}
+    .playlist-title{font-size:11px;line-height:1.4}
+    .playlist-kind{font-size:9px}
+    .playlist-row button.remove-track{width:34px;height:34px}
+    .queue-footnote{margin-top:10px;padding-top:10px;font-size:10px;line-height:1.65}
+    .music-add{margin-top:13px}
+    .music-add>summary{gap:7px 9px;padding:13px 12px;flex-wrap:wrap}
+    .music-add>summary small{width:100%;padding-left:1px;line-height:1.5}
+    .music-add-content{padding:0 11px 13px}
+    .audio-import{padding:12px 10px}
+    .audio-import strong{font-size:11px}
+    .audio-import small{font-size:9px;line-height:1.5}
+    .direct-audio-row{flex-direction:column}
+    .direct-audio-row input{min-height:45px;font-size:14px}
+    .direct-audio-row .button{width:100%;min-height:44px}
+    .music-foot{align-items:flex-start;flex-direction:column;gap:7px;line-height:1.6;font-size:10px}
+    .mini-player.music-widget{right:12px;bottom:max(78px,calc(env(safe-area-inset-bottom) + 72px));width:min(270px,calc(100vw - 24px))}
+    .widget-card{padding:10px 11px 8px;border-radius:14px}
+    .widget-topline{margin-bottom:5px}
+    .widget-brand{font-size:7px}
+    .widget-main{grid-template-columns:47px minmax(0,1fr) 31px;gap:8px;min-height:53px}
+    .record-scene{width:47px;height:47px}
+    .record-disc{width:42px;height:42px}
+    .record-arm,.widget-more{display:none}
+    .widget-track{gap:4px}
+    .widget-track>strong{font-size:13px;line-height:1.3}
+    .widget-track>small{font-size:8px;letter-spacing:.04em}
+    .widget-kicker{font-size:7px;letter-spacing:.1em}
+    .widget-wave{height:10px}
+    .widget-play{width:32px;height:32px}
+    .widget-footer{margin-top:5px}
+    .toast{bottom:145px;max-width:calc(100vw - 30px);font-size:11px;line-height:1.5}
+    .floating-decor{opacity:.55}
+    .float-star{font-size:14px}
+  }
+  @media(max-width:390px){
+    .topbar{gap:4px}
+    .wordmark-copy strong{font-size:7px;letter-spacing:.08em}
+    .top-actions{gap:3px}
+    .top-btn,.top-btn.primary{width:29px;min-width:29px;height:34px}
+    .top-btn .ico{font-size:14px}
+    .moment-link,.moment-link:not(:first-child){padding-inline:8px}
+    .moment-text strong{font-size:10px}
+    .manager-controls{gap:5px}
+    .music-library-panel{padding-inline:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .floating-decor,.moment-link,.hero-copy,.art-stage{animation:none!important}
+    .floating-decor{display:none}
+    .cake-art{transition:none}
+  }
+  body.calm-mode .floating-decor{display:none}
+  body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{animation:none!important}
+</style>
+
 </head>
 <body>
   <div class="page-bg"></div>
+  <div class="floating-decor" aria-hidden="true">
+    <span class="float-star star-one">✧</span><span class="float-star star-two">✦</span>
+    <span class="float-star star-three">✳</span><span class="float-star star-four">✧</span>
+    <span class="float-orbit orbit-one"></span><span class="float-orbit orbit-two"></span>
+  </div>
   <header class="topbar wrap">
     <div class="wordmark">
       <span class="mark">a.</span>
       <span class="wordmark-copy"><strong>a little day</strong><small>A SMALL BIRTHDAY EDITION</small></span>
     </div>
     <div class="top-actions">
+      <button class="top-btn theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" title="Đổi giao diện"><span class="ico" id="themeIcon">☾</span>Giao diện</button>
       <button class="top-btn" id="toolsOpen" aria-label="Mở tiện ích"><span class="ico">✳</span>Tiện ích</button>
       <button class="top-btn" id="musicOpen" aria-label="Mở nhạc"><span class="ico">♫</span>Nhạc</button>
       <button class="top-btn" id="share" aria-label="Chia sẻ thiệp"><span class="ico">↗</span>Chia sẻ</button>
@@ -1286,7 +1547,7 @@ body{font-family:var(--sans)}
     <button class="close" data-close aria-label="Đóng">×</button>
     <p class="kicker">MAKE IT YOURS · SETTINGS</p>
     <h2 id="editorTitle">Tự tay viết chiếc thiệp.</h2>
-    <p class="subcopy">Thay lời nhắn, chọn ảnh và lưu lại. Link chia sẻ sẽ mang theo phần chữ cùng các URL ảnh công khai.</p>
+    <p class="subcopy">Thay lời nhắn, chọn ảnh và nhạc. Link chia sẻ sẽ mang theo phần chữ, URL ảnh công khai và danh sách nhạc dùng đường dẫn công khai.</p>
     <div class="editor-tabs" role="tablist"><button class="editor-tab active" id="tabWords" role="tab" aria-selected="true">Nội dung</button><button class="editor-tab" id="tabPhotos" role="tab" aria-selected="false">Album ảnh</button></div>
     <section class="editor-section active" id="wordsSection">
       <div class="editor-grid">
@@ -1309,7 +1570,7 @@ body{font-family:var(--sans)}
     <header class="music-heading">
       <p class="kicker">THE LITTLE LISTENING ROOM <span>· 04</span></p>
       <h2 id="musicTitle">Bật một bài cậu thích.</h2>
-      <p class="subcopy">Một góc nhạc nho nhỏ, để những giai điệu nối tiếp nhau.</p>
+      <p class="subcopy">Đã có sẵn một bản nhạc riêng của website. Khi gửi link, danh sách nhạc bằng URL công khai cũng sẽ đi cùng thiệp.</p>
     </header>
 
     <div class="music-room">
@@ -1374,13 +1635,13 @@ body{font-family:var(--sans)}
         <div class="direct-audio">
           <label for="directAudioUrl">Hoặc dán đường dẫn audio công khai</label>
           <div class="direct-audio-row"><input id="directAudioUrl" type="url" placeholder="https://.../ten-bai-hat.mp3"><button class="button button-main" id="addDirectAudio" type="button">Thêm bài</button></div>
-          <small>Đường dẫn phải trỏ trực tiếp tới tệp âm thanh. Link Spotify hoặc YouTube không phát trực tiếp trong trình phát này.</small>
+          <small>Dùng URL HTTPS công khai trỏ thẳng tới MP3, M4A, OGG hoặc WAV để người nhận mở link cũng nghe được. Spotify/YouTube không phải URL tệp audio trực tiếp.</small>
         </div>
       </div>
     </details>
 
     <div class="music-foot">
-      <span>Nhạc từ thiết bị chỉ phát trong phiên trình duyệt hiện tại.</span>
+      <span>Nhạc mặc định có sẵn cho mọi người. Link audio công khai sẽ theo link thiệp; tệp chọn từ máy chỉ phát trên thiết bị này.</span>
       <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở Spotify ↗</a>
     </div>
   </section></div>
@@ -1432,6 +1693,18 @@ body{font-family:var(--sans)}
       'Hy vọng năm nay sẽ tặng cậu những bất ngờ xinh xắn mà cậu chẳng cần chờ đợi quá lâu.'
     ];
 
+    function cleanMusicTracks(input) {
+      if (!Array.isArray(input)) return [];
+      return input.slice(0,8).map(item=>{
+        const url = String(item && item.url || '').trim().slice(0,1200);
+        if (!url) return null;
+        try {
+          const parsed = new URL(url);
+          if (!['http:','https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+          return {name:String(item.name || 'Bài hát').slice(0,80),url};
+        } catch(error) { return null; }
+      }).filter(Boolean);
+    }
     function cleanConfig(input) {
       const data = Object.assign({},DEFAULTS,input || {});
       return {
@@ -1441,7 +1714,8 @@ body{font-family:var(--sans)}
         letter:String(data.letter || '').slice(0,4000),
         signature:String(data.signature || '').slice(0,80),
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
-        photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80))
+        photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
+        musicTracks:cleanMusicTracks(data.musicTracks)
       };
     }
     function decodeShared() {
@@ -1702,7 +1976,8 @@ body{font-family:var(--sans)}
         letter:$('editLetter').value.trim(),
         signature:$('editSignature').value.trim(),
         photoUrls:urls,
-        photoCaptions:Array.from(document.querySelectorAll('[data-photo-caption]'),input=>input.value.trim())
+        photoCaptions:Array.from(document.querySelectorAll('[data-photo-caption]'),input=>input.value.trim()),
+        musicTracks:config.musicTracks
       });
       urls.forEach((url,i)=>{if(url) localPhotos[i]=''});
     }
@@ -1762,6 +2037,16 @@ body{font-family:var(--sans)}
       $('motionTitle').textContent = active ? 'Bật chuyển động' : 'Giảm chuyển động';
       $('motionDescription').textContent = active ? 'Khôi phục hiệu ứng trang trí' : 'Bật chế độ xem dịu mắt';
     }
+    function setTheme(mode) {
+      const dark = mode === 'dark';
+      document.body.classList.toggle('dark-theme',dark);
+      $('themeIcon').textContent = dark ? '☼' : '☾';
+      $('themeToggle').setAttribute('aria-label',dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');
+      $('themeToggle').title = dark ? 'Đổi sang giao diện sáng' : 'Đổi sang giao diện tối';
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = dark ? '#1b1920' : '#fff9f6';
+      try { localStorage.setItem('a-little-day-theme',dark?'dark':'light'); } catch(error) {}
+    }
     function downloadLetter() {
       const blob = new Blob([config.letter + '\n\n' + config.signature],{type:'text/plain;charset=utf-8'});
       const objectUrl = URL.createObjectURL(blob);
@@ -1777,7 +2062,8 @@ body{font-family:var(--sans)}
     async function shareCard() {
       const url = shareUrl();
       const localOnly = localPhotos.some((photo,i)=>photo && !config.photoUrls[i]);
-      if(localOnly) notify('Lời nhắn đã sẵn sàng; ảnh tải từ máy chưa đi theo link.');
+      const localMusic = playlist.some(track=>track.kind==='file');
+      if(localOnly || localMusic) notify('Link mang theo lời nhắn, URL ảnh và nhạc công khai. Ảnh/nhạc từ máy chỉ ở thiết bị này.');
       try {
         if(navigator.share) await navigator.share({title:'Một ngày dành cho cậu ♡',text:'Có một chiếc thiệp nhỏ đang chờ cậu mở ra.',url});
         else await copyText(url,'Đã sao chép link thiệp.');
@@ -1790,6 +2076,66 @@ body{font-family:var(--sans)}
     let shuffleEnabled = false;
     let repeatOneEnabled = false;
     audioEngine.volume = 0.78;
+    function createBirthdayThemeUrl() {
+      // A short original instrumental motif, synthesized locally so every visitor has the same default soundtrack.
+      const sampleRate = 22050;
+      const duration = 20;
+      const total = sampleRate * duration;
+      const chordProgression = [
+        [261.63,329.63,392.00],
+        [196.00,246.94,293.66],
+        [220.00,261.63,329.63],
+        [174.61,220.00,261.63]
+      ];
+      const bassNotes = [130.81,98.00,110.00,87.31];
+      const melody = [76,79,81,79,76,74,72,74,76,79,84,83,81,79,76,72,74,76,79,76,74,71,69,71,72,76,79,81,79,76,74,72];
+      const bytes = new ArrayBuffer(44 + total * 2);
+      const view = new DataView(bytes);
+      const write = (offset,value)=>{ for(let i=0;i<value.length;i++) view.setUint8(offset+i,value.charCodeAt(i)); };
+      write(0,'RIFF'); view.setUint32(4,36+total*2,true); write(8,'WAVE');
+      write(12,'fmt '); view.setUint32(16,16,true); view.setUint16(20,1,true);
+      view.setUint16(22,1,true); view.setUint32(24,sampleRate,true); view.setUint32(28,sampleRate*2,true);
+      view.setUint16(32,2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,total*2,true);
+      const midiFrequency = note=>440*Math.pow(2,(note-69)/12);
+      let peak = 0;
+      const samples = new Float32Array(total);
+      for(let i=0;i<total;i++){
+        const t=i/sampleRate;
+        const section=Math.min(3,Math.floor(t/5));
+        const local=t-section*5;
+        const fade=Math.min(1,t/.75,(duration-t)/.9);
+        let pad=0;
+        chordProgression[section].forEach((frequency,index)=>{
+          const phase=2*Math.PI*frequency*t;
+          pad += Math.sin(phase + index*.12)*.027 + Math.sin(phase*2)*.006;
+        });
+        const beat=Math.floor(t/.625);
+        const noteIndex=beat%melody.length;
+        const within=t-beat*.625;
+        const freq=midiFrequency(melody[noteIndex]);
+        const pluckEnv=Math.exp(-within*3.9)*Math.min(1,within*65);
+        const pluck=(Math.sin(2*Math.PI*freq*within)+.22*Math.sin(2*Math.PI*freq*2*within))*pluckEnv*.115;
+        const bassFreq=bassNotes[section];
+        const bass=Math.sin(2*Math.PI*bassFreq*t)*(.018 + .008*Math.sin(2*Math.PI*1.25*t));
+        const shimmer=Math.sin(2*Math.PI*(freq*2.01)*t)*pluckEnv*.012;
+        const value=(pad+bass+pluck+shimmer)*Math.max(0,fade)*.88;
+        samples[i]=value;
+        peak=Math.max(peak,Math.abs(value));
+      }
+      const gain=peak>.82?.82/peak:1;
+      for(let i=0;i<total;i++) view.setInt16(44+i*2,Math.max(-1,Math.min(1,samples[i]*gain))*32767,true);
+      return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+    }
+    function initializePlaylist() {
+      const builtInUrl=createBirthdayThemeUrl();
+      playlist=[{name:'A Little Birthday Waltz',url:builtInUrl,kind:'builtin',objectUrl:true}];
+      config.musicTracks.forEach(track=>playlist.push({name:track.name,url:track.url,kind:'url',objectUrl:false}));
+      currentTrack=0;
+      audioEngine.src=playlist[0].url;
+      audioEngine.load();
+      renderPlaylist();
+      updatePlayer();
+    }
     function clock(value) {
       if (!Number.isFinite(value) || value < 0) return '0:00';
       const mins = Math.floor(value/60);
@@ -1805,7 +2151,7 @@ body{font-family:var(--sans)}
       $('miniPlayer').classList.toggle('is-playing',isPlaying);
       $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
       $('miniTitle').textContent = hasTrack ? track.name : 'Một chút âm nhạc nhé';
-      $('miniSubtitle').textContent = hasTrack ? (track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO TRỰC TIẾP') : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
+      $('miniSubtitle').textContent = hasTrack ? (track.kind === 'builtin' ? 'NHẠC RIÊNG CỦA WEBSITE' : track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO CÔNG KHAI') : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
       $('widgetStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'MỘT GÓC ÂM NHẠC';
       $('togglePlayback').textContent = isPlaying ? 'Ⅱ' : '▶';
       $('togglePlayback').setAttribute('aria-label',isPlaying?'Tạm dừng nhạc':'Phát nhạc');
@@ -1815,7 +2161,7 @@ body{font-family:var(--sans)}
       $('managerStatus').parentElement.classList.toggle('is-playing',isPlaying);
       $('managerTrackTitle').textContent = hasTrack ? track.name : 'Chưa chọn bài nhạc';
       $('managerTrackSubtitle').textContent = hasTrack
-        ? (track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
+        ? (track.kind === 'builtin' ? 'NHẠC GỐC ĐƯỢC TẠO SẴN TRONG WEBSITE' : track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
         : 'Thêm một bài để bắt đầu nghe nhé.';
       $('managerRecord').classList.toggle('playing',isPlaying);
       $('managerPlay').textContent = isPlaying ? 'Ⅱ' : '▶';
@@ -1878,7 +2224,7 @@ body{font-family:var(--sans)}
         title.textContent = track.name;
         const source = document.createElement('small');
         source.className = 'playlist-kind';
-        source.textContent = active && !audioEngine.paused ? 'ĐANG PHÁT' : (track.kind === 'file' ? 'TỪ THIẾT BỊ' : 'ĐƯỜNG DẪN AUDIO');
+        source.textContent = active && !audioEngine.paused ? 'ĐANG PHÁT' : (track.kind === 'builtin' ? 'NHẠC CÓ SẴN' : track.kind === 'file' ? 'CHỈ TRÊN THIẾT BỊ NÀY' : 'URL CÔNG KHAI');
         meta.append(title,source);
         select.append(num,meta);
         select.addEventListener('click',()=>active ? togglePlayback() : selectTrack(index,true));
@@ -1914,6 +2260,7 @@ body{font-family:var(--sans)}
       const wasCurrent = index === currentTrack;
       const shouldResume = wasCurrent && !audioEngine.paused && !audioEngine.ended;
       if (track.objectUrl) URL.revokeObjectURL(track.url);
+      if (track.kind === 'url') config.musicTracks = config.musicTracks.filter(item=>item.url !== track.url);
       playlist.splice(index,1);
       if (!playlist.length) {
         audioEngine.pause();
@@ -1959,7 +2306,7 @@ body{font-family:var(--sans)}
         const name = dot > 0 ? file.name.slice(0,dot) : file.name;
         addTrack(name,url,'file',true);
       });
-      if (audioFiles.length) notify('Đã thêm '+audioFiles.length+' bài nhạc.');
+      if (audioFiles.length) notify('Đã thêm nhạc trên thiết bị này. Muốn người nhận nghe cùng, hãy dùng URL audio công khai.');
       else if (files.length) notify('Không tìm thấy tệp âm thanh hợp lệ.');
       event.target.value = '';
       renderPlaylist();
@@ -1981,6 +2328,8 @@ body{font-family:var(--sans)}
       try { pathName = decodeURIComponent(pathName); } catch(error) {}
       const dot = pathName.lastIndexOf('.');
       const name = dot > 0 ? pathName.slice(0,dot) : (pathName || 'Bài hát từ đường dẫn');
+      if (config.musicTracks.length >= 8) { notify('Thiệp chỉ chia sẻ tối đa 8 đường dẫn nhạc.'); return; }
+      if (!config.musicTracks.some(track=>track.url===value)) config.musicTracks.push({name,url:value});
       addTrack(name,value,'url',false);
       $('directAudioUrl').value = '';
       renderPlaylist();
@@ -2041,7 +2390,10 @@ body{font-family:var(--sans)}
 
     loadState();
     render();
+    initializePlaylist();
     try { setCalmMode(localStorage.getItem('a-little-day-calm-mode')==='1'); } catch(error) { setCalmMode(false); }
+    try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
+    $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
     $('openLetter').addEventListener('click',()=>openModal('letterModal'));
     $('navLetter').addEventListener('click',()=>openModal('letterModal'));
     $('dockLetter').addEventListener('click',()=>openModal('letterModal'));
