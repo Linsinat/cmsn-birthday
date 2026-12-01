@@ -2880,30 +2880,39 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
     });
 
     const teaPartyButton=$('teaPartyButton');
+    const teaPartyStage=$('teaPartyStage');
+    let teaPartyTimer=null;
+    function resetTeaParty(){
+      teaPartyStage.classList.remove('is-partying');
+      teaPartyButton.setAttribute('aria-pressed','false');
+      teaPartyButton.innerHTML='<span>✧</span> Mở tiệc trà bánh <span>♡</span>';
+    }
+    function playTeaParty(duration=2600){
+      window.clearTimeout(teaPartyTimer);
+      teaPartyStage.classList.remove('is-partying');
+      void teaPartyStage.offsetWidth;
+      teaPartyStage.classList.add('is-partying');
+      teaPartyTimer=window.setTimeout(resetTeaParty,duration);
+    }
     teaPartyButton.addEventListener('click',()=>{
-      const stage=$('teaPartyStage');
-      const active=!stage.classList.contains('is-partying');
-      stage.classList.toggle('is-partying',active);
-      teaPartyButton.setAttribute('aria-pressed',String(active));
-      teaPartyButton.innerHTML=active?'<span>✦</span> Tiệc đang diễn ra! <span>♡</span>':'<span>✧</span> Mở tiệc trà bánh <span>♡</span>';
-      if(active){
-        burst(30);
-        notify('Hội chibi mở tiệc rồi! Chọn một món ngọt nhé. 🍓');
-        window.setTimeout(()=>{
-          stage.classList.remove('is-partying');
-          teaPartyButton.setAttribute('aria-pressed','false');
-          teaPartyButton.innerHTML='<span>✧</span> Mở tiệc trà bánh <span>♡</span>';
-        },2800);
-      }
+      const active=!teaPartyStage.classList.contains('is-partying');
+      window.clearTimeout(teaPartyTimer);
+      if(!active){resetTeaParty();return}
+      teaPartyButton.setAttribute('aria-pressed','true');
+      teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
+      playTeaParty(2800);
+      teaPartyButton.setAttribute('aria-pressed','true');
+      teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
+      burst(30);
+      notify('Hội chibi mở tiệc rồi! Chọn một món ngọt nhé. 🍓');
     });
     document.querySelectorAll('.dessert-pick').forEach(button=>{
       button.addEventListener('click',()=>{
         document.querySelectorAll('.dessert-pick').forEach(item=>item.classList.toggle('is-picked',item===button));
         $('sweetMood').textContent=button.dataset.message || 'Một món ngọt bé xinh dành riêng cho cậu!';
-        const stage=$('teaPartyStage');
-        stage.classList.remove('is-partying');
-        void stage.offsetWidth;
-        stage.classList.add('is-partying');
+        playTeaParty(2200);
+        teaPartyButton.setAttribute('aria-pressed','true');
+        teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
         if(!document.body.classList.contains('calm-mode')) burst(10);
       });
     });
