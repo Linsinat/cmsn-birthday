@@ -691,6 +691,52 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
 @media(prefers-reduced-motion:reduce){
   .mini-player .record-disc,.mini-player .widget-wave i{animation:none!important}
 }
+
+
+/* ===== A LITTLE DAY · mobile polish + live audio spectrum ===== */
+.widget-wave{height:15px;gap:3px;align-items:flex-end}
+.widget-wave i{height:3px;min-height:2px;transition:height .08s linear,opacity .08s linear;will-change:height}
+.widget-wave.playing i{animation:none}
+.widget-wave:not(.playing) i{height:3px!important;opacity:.38}
+@media(max-width:700px){
+  .topbar{position:relative;min-height:62px;padding-block:8px}
+  .top-actions{gap:5px}
+  .top-btn,.top-btn.primary{width:36px;min-width:36px;height:40px;border-radius:12px}
+  .hero{padding-top:26px}
+  .hero-actions{gap:8px}
+  .hero-actions .button{min-height:46px;font-size:11px}
+  .mini-player{right:10px;bottom:calc(78px + env(safe-area-inset-bottom));width:min(370px,calc(100vw - 20px))}
+  .widget-card{border-radius:17px;box-shadow:0 10px 32px rgba(64,45,58,.16)}
+  .widget-bottomline{margin-top:6px}
+  .panel{width:min(100%,590px);max-height:calc(100dvh - 24px);padding:25px 19px;border-radius:20px}
+  .panel.wide{width:100%}
+  .panel h2{font-size:clamp(26px,7vw,34px)}
+  .music-library-panel{padding:24px 16px max(22px,env(safe-area-inset-bottom))}
+  .music-heading .subcopy{max-width:42ch}
+  .listen-panel{gap:12px}
+  .gallery-layout{grid-template-columns:1fr;gap:12px}
+  .gallery-main{min-height:0;aspect-ratio:4/3}
+  .gallery-side{display:flex;flex-direction:column;gap:10px}
+  .footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  .topbar{width:calc(100% - 20px)}
+  .top-actions{gap:4px}
+  .top-btn,.top-btn.primary{width:33px;min-width:33px;height:37px}
+  .wordmark-copy strong{font-size:8px;letter-spacing:.07em}
+  .mini-player{right:8px;width:calc(100vw - 16px)}
+  .widget-main{grid-template-columns:44px minmax(0,1fr) 34px 24px;gap:7px}
+  .record-scene{width:44px;height:44px}
+  .record-disc{width:33px;height:33px}
+  .widget-track strong{font-size:13px}
+  .widget-footer{grid-template-columns:minmax(0,1fr) 68px;gap:7px}
+  .widget-volume{gap:4px}
+  .widget-bottomline{font-size:8px}
+  .panel{padding:23px 15px}
+  .close{right:11px;top:11px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.widget-wave i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1422,6 +1468,59 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     const audioEngine = $('audioEngine');
     audioEngine.preload = 'metadata';
     audioEngine.playsInline = true;
+    audioEngine.crossOrigin = 'anonymous';
+
+    // A real frequency meter: bars follow the current song instead of looping at one fixed rhythm.
+    let audioContext = null;
+    let audioAnalyser = null;
+    let audioSourceNode = null;
+    let spectrumFrame = 0;
+    let spectrumBins = null;
+    function prepareSpectrum() {
+      if (audioAnalyser) return true;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      try {
+        audioContext = new AudioContextClass();
+        audioAnalyser = audioContext.createAnalyser();
+        audioAnalyser.fftSize = 64;
+        audioAnalyser.smoothingTimeConstant = 0.78;
+        audioSourceNode = audioContext.createMediaElementSource(audioEngine);
+        audioSourceNode.connect(audioAnalyser);
+        audioAnalyser.connect(audioContext.destination);
+        spectrumBins = new Uint8Array(audioAnalyser.frequencyBinCount);
+        return true;
+      } catch (error) {
+        audioAnalyser = null;
+        return false;
+      }
+    }
+    function stopSpectrum() {
+      if (spectrumFrame) cancelAnimationFrame(spectrumFrame);
+      spectrumFrame = 0;
+      $('miniEqualizer').querySelectorAll('i').forEach(bar=>{bar.style.height='3px';bar.style.opacity='.38'});
+    }
+    async function startSpectrum() {
+      if (!prepareSpectrum()) return;
+      try { if (audioContext.state === 'suspended') await audioContext.resume(); } catch (error) { return; }
+      if (spectrumFrame) cancelAnimationFrame(spectrumFrame);
+      const bars = Array.from($('miniEqualizer').querySelectorAll('i'));
+      const draw = () => {
+        if (audioEngine.paused || !audioAnalyser) { stopSpectrum(); return; }
+        audioAnalyser.getByteFrequencyData(spectrumBins);
+        const usable = Math.max(1,Math.floor(spectrumBins.length * .82));
+        bars.forEach((bar,index)=>{
+          const bin = Math.min(usable-1,Math.floor((index / Math.max(1,bars.length-1)) * (usable-1)));
+          const value = spectrumBins[bin] / 255;
+          const boost = index % 4 === 0 ? 1.12 : 1;
+          const height = 2 + Math.pow(value,0.78) * 13 * boost;
+          bar.style.height = Math.min(15,height).toFixed(1) + 'px';
+          bar.style.opacity = String(.48 + value * .52);
+        });
+        spectrumFrame = requestAnimationFrame(draw);
+      };
+      spectrumFrame = requestAnimationFrame(draw);
+    }
     let playlist = [];
     let currentTrack = -1;
     let shuffleEnabled = false;
@@ -1713,8 +1812,8 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     audioEngine.addEventListener('timeupdate',updatePlayer);
     audioEngine.addEventListener('loadedmetadata',updatePlayer);
     audioEngine.addEventListener('durationchange',updatePlayer);
-    audioEngine.addEventListener('play',()=>{updatePlayer();renderPlaylist()});
-    audioEngine.addEventListener('pause',()=>{updatePlayer();renderPlaylist()});
+    audioEngine.addEventListener('play',()=>{updatePlayer();renderPlaylist();startSpectrum()});
+    audioEngine.addEventListener('pause',()=>{stopSpectrum();updatePlayer();renderPlaylist()});
     audioEngine.addEventListener('ended',()=>{
       if (!playlist.length) { updatePlayer(); renderPlaylist(); return; }
       if (repeatOneEnabled) { selectTrack(currentTrack,true); return; }
