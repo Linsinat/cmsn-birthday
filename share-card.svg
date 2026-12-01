@@ -1,9 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0f3"/><stop offset=".55" stop-color="#fffafa"/><stop offset="1" stop-color="#eaf5fa"/></linearGradient><linearGradient id="cake" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5c5d0"/><stop offset="1" stop-color="#b9d8e9"/></linearGradient></defs>
-<rect width="1200" height="630" rx="0" fill="url(#bg)"/><circle cx="920" cy="300" r="245" fill="#fff" opacity=".58"/><circle cx="920" cy="300" r="215" fill="none" stroke="#e7cbd4" stroke-width="2" stroke-dasharray="7 12"/>
-<g fill="#d99caf" opacity=".8"><path d="M155 120l9 22 22 9-22 9-9 22-9-22-22-9 22-9z"/><path d="M1060 120l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/><circle cx="760" cy="500" r="7"/><circle cx="1080" cy="470" r="6"/></g>
-<text x="115" y="180" fill="#a88d9a" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="7">A LITTLE DAY</text>
-<text x="110" y="305" fill="#5d526b" font-family="Georgia,serif" font-size="92" font-weight="700">A day</text><text x="110" y="405" fill="#cf8298" font-family="Georgia,serif" font-size="104" font-style="italic" font-weight="700">for you.</text>
-<text x="118" y="475" fill="#958b9f" font-family="Arial,sans-serif" font-size="24">Một chiếc thiệp nhỏ, dành riêng cho ngày đặc biệt của cậu.</text>
-<g transform="translate(760 155)"><ellipse cx="160" cy="345" rx="160" ry="20" fill="#e9d8dd" opacity=".6"/><ellipse cx="160" cy="320" rx="165" ry="27" fill="#fff" stroke="#eadde3" stroke-width="4"/><path d="M42 220Q160 195 278 220L265 315Q160 350 55 315Z" fill="#eeb3c2" stroke="#dc9cad" stroke-width="4"/><ellipse cx="160" cy="220" rx="118" ry="26" fill="#fff7f7" stroke="#dc9cad" stroke-width="4"/><path d="M64 160Q160 140 256 160L248 218Q160 245 72 218Z" fill="#bcd9e9" stroke="#9fc2d6" stroke-width="4"/><ellipse cx="160" cy="160" rx="96" ry="22" fill="#f5fbff" stroke="#9fc2d6" stroke-width="4"/><g fill="#f3c36f"><path d="M120 113Q100 88 126 61Q151 89 120 113Z"/><path d="M160 105Q140 80 166 53Q191 81 160 105Z"/><path d="M200 113Q180 88 206 61Q231 89 200 113Z"/></g><g fill="#fff"><rect x="113" y="105" width="13" height="58" rx="6"/><rect x="153" y="97" width="13" height="66" rx="6"/><rect x="193" y="105" width="13" height="58" rx="6"/></g><path d="M160 267C138 245 113 261 123 281Q136 306 160 319Q184 306 197 281C207 261 182 245 160 267Z" fill="#fff5f7"/></g>
-<text x="600" y="590" fill="#b19eae" font-family="Arial,sans-serif" font-size="16" text-anchor="middle" letter-spacing="4">MAKE A WISH ♡</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">A little day — flowers, sugar &amp; stardust</title>
+<desc id="desc">A pastel birthday card with cherry blossoms, a magical star card and a strawberry cream cake.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf6"/><stop offset=".52" stop-color="#fff1f5"/><stop offset="1" stop-color="#eeeafb"/></linearGradient>
+  <linearGradient id="cake" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c7d5"/><stop offset=".58" stop-color="#e7b9d5"/><stop offset="1" stop-color="#c7bce8"/></linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff0e9"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#f3dce9" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#paper)"/>
+<circle cx="1000" cy="315" r="270" fill="url(#glow)"/>
+<circle cx="1000" cy="315" r="229" fill="none" stroke="#d9c8e5" stroke-width="1.5" stroke-dasharray="3 12"/>
+<circle cx="1000" cy="315" r="194" fill="none" stroke="#e9c6d4" stroke-width="1.5"/>
+<g fill="#d89bb3" opacity=".82">
+ <path d="M164 92l9 21 21 9-21 9-9 21-9-21-21-9 21-9z"/>
+ <path d="M540 115l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+ <path d="M1110 100l8 19 19 8-19 8-8 19-8-19-19-8 19-8z"/>
+ <circle cx="590" cy="484" r="5"/><circle cx="1068" cy="505" r="5"/><circle cx="760" cy="112" r="4"/>
+</g>
+<g fill="none" stroke="#d7a7b9" stroke-width="2" opacity=".65">
+ <path d="M91 526c38-50 62-65 104-84"/><path d="M106 489c-4-22 4-33 21-39 6 18-1 31-21 39z"/>
+ <path d="M130 465c-2-22 8-34 27-37 4 19-5 32-27 37z"/>
+</g>
+<g transform="translate(116 154)">
+ <text x="0" y="0" fill="#a77e94" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="7">A LITTLE DAY</text>
+ <path d="M0 26h76" stroke="#d59aaf" stroke-width="2"/>
+ <text x="0" y="142" fill="#554653" font-family="Georgia,serif" font-size="82" font-weight="600">A day</text>
+ <text x="0" y="238" fill="#bd7894" font-family="Georgia,serif" font-size="98" font-style="italic">for you.</text>
+ <text x="4" y="294" fill="#958592" font-family="Arial,sans-serif" font-size="19" letter-spacing="1">flowers · sugar · stardust</text>
+ <text x="4" y="348" fill="#a999a5" font-family="Arial,sans-serif" font-size="17">Một chiếc thiệp nhỏ, dành riêng cho ngày đặc biệt.</text>
+</g>
+<g transform="translate(785 115)">
+ <ellipse cx="215" cy="430" rx="176" ry="20" fill="#92778c" opacity=".13" filter="url(#shadow)"/>
+ <ellipse cx="215" cy="406" rx="168" ry="25" fill="#fff" stroke="#e7dce6" stroke-width="3"/>
+ <path d="M77 278q138-28 276 0l-16 117q-122 43-244 0z" fill="url(#cake)" stroke="#d79eb8" stroke-width="3"/>
+ <ellipse cx="215" cy="279" rx="138" ry="27" fill="#fff6f5" stroke="#dfadbf" stroke-width="3"/>
+ <path d="M78 282q20-35 44-12 25 26 47-1 24-30 47-1 24 29 48-1 25-30 48-1 25 29 41 13l-9 28q-25 15-47-6-22-20-45 4-24 26-47 3-24-22-47 2-23 22-47 2-22-17-35-13z" fill="#fffdfa" stroke="#efd9df" stroke-width="2"/>
+ <path d="M111 185q104-24 208 0l-8 91q-96 31-192 0z" fill="#c7bce8" stroke="#a89acb" stroke-width="3"/>
+ <ellipse cx="215" cy="185" rx="104" ry="23" fill="url(#cream)" stroke="#c9bfe0" stroke-width="3"/>
+ <path d="M111 187q20-23 39-4 20 18 39-1 20-19 39 0 20 19 39 0 19-18 39 0 14 14 24 6l-8 25q-18 12-35-4-20-19-40 1-19 19-38 1-19-19-39 0-19 18-38 1-17-16-28-11z" fill="#fff" stroke="#e5dceb" stroke-width="2"/>
+ <g fill="#fff" stroke="#e6c1d0" stroke-width="2">
+  <path d="M160 126q-13-18 5-35 17 15 5 35-5 7-10 0z"/>
+  <path d="M211 119q-13-18 5-35 17 15 5 35-5 7-10 0z"/>
+  <path d="M262 126q-13-18 5-35 17 15 5 35-5 7-10 0z"/>
+ </g>
+ <g fill="#e8b66c">
+  <path d="M165 97q-18-24 6-47 25 24-6 47z"/>
+  <path d="M216 90q-18-24 6-47 25 24-6 47z"/>
+  <path d="M267 97q-18-24 6-47 25 24-6 47z"/>
+ </g>
+ <g fill="#d78fae"><circle cx="120" cy="320" r="5"/><circle cx="173" cy="350" r="4"/><circle cx="250" cy="346" r="4"/><circle cx="309" cy="316" r="5"/></g>
+ <g transform="translate(25 45) rotate(-12)">
+  <rect width="48" height="68" rx="7" fill="#fffaff" stroke="#cbb9df" stroke-width="2"/>
+  <rect x="5" y="5" width="38" height="58" rx="4" fill="none" stroke="#e5d9f0"/>
+  <path d="M24 18l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#c3aedf"/>
+ </g>
+ <g transform="translate(357 222)">
+  <circle r="27" fill="#fff" stroke="#e6c2d3" stroke-width="2"/>
+  <path d="M0-17l5 12 13 5-13 5-5 12-5-12-13-5 13-5z" fill="#d992ae"/>
+ </g>
+</g>
+<text x="600" y="594" fill="#ad9aa8" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="5">MAKE A WISH · KEEP IT CLOSE</text>
+</svg>
