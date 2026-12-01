@@ -17,14 +17,14 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     :root{
       --paper:#f7f4ef;--surface:#fffdfa;--ink:#302d36;--muted:#827e86;
       --rose:#c7798c;--rose-dark:#a95f74;--rose-pale:#f3e4e6;
       --sky:#9cb9ca;--sky-pale:#e7eff2;--butter:#e6cf9b;--line:#e9e2dc;
       --shadow:0 22px 70px rgba(56,46,52,.10);--sans:"DM Sans",sans-serif;
-      --serif:"Fraunces",Georgia,serif;
+      --serif:"Lora",Georgia,serif;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -397,7 +397,7 @@
     .widget-track{min-width:0;display:flex;flex-direction:column;gap:4px}
     .widget-kicker{display:flex;align-items:center;gap:7px;color:#a28d96;font-size:7px;font-weight:800;letter-spacing:.16em}
     .widget-kicker i{width:4px;height:4px;background:#c7a4b0;box-shadow:none}
-    .widget-track>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#443c47;font:600 15px/1.15 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+    .widget-track>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#443c47;font:600 15px/1.15 "Lora",Georgia,serif;letter-spacing:-.01em}
     .widget-track>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a9097;font-size:7px;font-weight:700;letter-spacing:.11em}
     .widget-wave{height:15px;display:flex;align-items:center;gap:2px;margin-top:1px;opacity:.56}
     .widget-wave i{display:block;width:2px;height:4px;border-radius:3px;background:#bd8799;transform-origin:center}
@@ -471,7 +471,7 @@
   --rose:#e7a8b8;--rose-dark:#bd7188;--rose-pale:#fbeaf0;
   --sky:#b8d7df;--sky-pale:#edf7f7;--butter:#f2dcae;--line:#f0e2df;
   --shadow:0 22px 64px rgba(115,76,91,.10);--sans:"Nunito",sans-serif;
-  --serif:"Fraunces",Georgia,serif;
+  --serif:"Lora",Georgia,serif;
 }
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
@@ -727,6 +727,384 @@ h1 em{color:#bd7188}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
+<style id="album-music-art-direction">
+:root{
+  --sans:"Nunito Sans",sans-serif;
+  --serif:"Lora",Georgia,serif;
+  --ink:#51434a;
+  --muted:#98858d;
+  --rose-dark:#b96e83;
+  --paper:#fff9f6;
+  --line:#eadfda;
+}
+body{font-family:var(--sans)}
+.panel h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.kicker{font-size:9px;letter-spacing:.18em;font-weight:800}
+.subcopy{font-size:12px;line-height:1.85}
+.album-panel,.gallery-panel,.music-library-panel{overflow-y:auto;overscroll-behavior:contain}
+.gallery-panel{
+  width:min(1060px,100%);max-height:min(90svh,850px);
+  padding:34px 38px 27px;background:#fffaf7;border-radius:23px
+}
+.album-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+  padding:0 42px 22px 0;border-bottom:1px solid #ecdfd9
+}
+.album-heading-copy{min-width:0}
+.album-heading h2{margin:0 0 8px;font-size:clamp(28px,3.2vw,39px);line-height:1.2}
+.album-heading .subcopy{margin:0;color:#94828a}
+.album-heading .kicker{margin:0 0 11px}
+.album-heading .kicker span,.music-heading .kicker span{color:#c6a1a9}
+.album-edition{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:5px;padding-bottom:3px}
+.album-edition span{color:#a8667d;font:italic 17px var(--serif)}
+.album-edition small{color:#a9989e;font-size:9px;letter-spacing:.06em}
+.gallery-layout{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.78fr);
+  align-items:start;gap:clamp(24px,3.5vw,46px);margin:26px 0 22px
+}
+.gallery-showcase{min-width:0}
+.gallery-main{
+  position:relative;width:100%;height:clamp(300px,48vh,480px);min-height:280px;
+  aspect-ratio:auto;overflow:hidden;display:grid;place-items:center;padding:17px;
+  background:#f2ece6;border:1px solid #e8ded6;border-radius:5px;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.42)
+}
+.gallery-main img{
+  position:relative;inset:auto;display:block;width:100%;height:100%;
+  max-width:100%;max-height:100%;object-fit:contain;
+  animation:photoIn .28s both;filter:drop-shadow(0 7px 10px rgba(78,58,63,.08))
+}
+.gallery-empty{
+  position:absolute;inset:17px;display:grid;place-items:center;text-align:center;
+  padding:25px;background:#f7f0eb;border:1px solid #e9ded6
+}
+.gallery-empty-inner{max-width:270px;color:#6c5961}
+.gallery-empty-mark{
+  width:54px;height:54px;display:grid;place-items:center;margin:0 auto 17px;
+  border:1px solid #d9b7bd;border-radius:50%;color:#b8798a;font:italic 23px var(--serif)
+}
+.gallery-empty h3{margin:0 0 8px;font:500 23px/1.3 var(--serif);color:#65515a}
+.gallery-empty p{margin:0;color:#95858a;font-size:11px;line-height:1.8}
+.gallery-empty .button{margin-top:18px!important}
+.photo-index{
+  position:absolute;left:28px;top:28px;bottom:auto;padding:6px 9px;
+  background:rgba(255,250,247,.88);border:1px solid rgba(226,211,206,.8);
+  border-radius:2px;color:#8c727c;font-size:8px;letter-spacing:.12em
+}
+.gallery-under-image{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  min-height:68px;padding:14px 2px 0
+}
+.gallery-caption{
+  margin:0;padding:0;color:#65545c;
+  font:italic 17px/1.5 var(--serif);overflow-wrap:anywhere
+}
+.gallery-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.gallery-position{min-width:48px;text-align:center;color:#9a858d;font-size:9px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.gallery-control{
+  width:32px;height:32px;border:1px solid #e7d8d4;border-radius:50%;
+  background:#fffdfb;color:#9d6d7c;font:400 21px/1 var(--sans);
+  display:grid;place-items:center;transition:background .18s,border .18s,transform .18s
+}
+.gallery-control:hover{background:#f8ecee;border-color:#d9b3bc;transform:translateY(-1px)}
+.gallery-control:disabled{opacity:.3;cursor:default;transform:none}
+.gallery-side{display:flex;flex-direction:column;min-width:0;padding-top:2px}
+.gallery-side-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.gallery-side-heading span{font-size:9px;font-weight:900;letter-spacing:.15em;color:#8e737e}
+.gallery-side-heading small{font-size:9px;color:#ad9aa0;font-variant-numeric:tabular-nums}
+.thumb-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  max-height:clamp(280px,46vh,440px);overflow-y:auto;overflow-x:hidden;
+  padding:2px 5px 5px 2px;scrollbar-width:thin;scrollbar-color:#dfc6ca transparent
+}
+.thumb{
+  display:flex;flex-direction:column;gap:7px;min-width:0;aspect-ratio:auto;
+  padding:7px;border:1px solid #e9dfda;border-radius:4px;
+  background:#fffdfb;overflow:hidden;transition:border-color .18s,background .18s
+}
+.thumb img{
+  display:block;width:100%;height:auto;aspect-ratio:1.22/1;object-fit:cover;
+  background:#f0e8e2;border-radius:2px
+}
+.thumb.active{border-color:#c78b99;background:#fff5f5;transform:none}
+.thumb:hover{border-color:#d9b5bd;background:#fffafa}
+.thumb-info{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;min-width:0}
+.thumb-number{color:#b17a88;font:italic 11px var(--serif);flex:0 0 auto}
+.thumb-caption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#83727a;font-size:9px;text-align:right}
+.gallery-side-note{margin:12px 0 0;color:#a18f95;font-size:10px;line-height:1.6}
+.gallery-tools{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  margin-top:5px;padding-top:17px;border-top:1px solid #ecdfd9
+}
+.gallery-tools .helper{display:flex;align-items:flex-start;gap:8px;max-width:610px;font-size:10px;line-height:1.7}
+.gallery-note-mark{color:#bd8290;flex:0 0 auto}
+.gallery-tools .button{min-height:40px;white-space:nowrap;padding-inline:17px}
+.gallery-tools .button span{margin-left:4px}
+
+/* A separate listening room: clear hierarchy, one action at a time. */
+.music-library-panel{
+  width:min(900px,100%);max-height:min(90svh,850px);
+  padding:35px 38px 27px;background:#fffaf7;border-radius:23px
+}
+.music-heading{padding:0 42px 21px 0;border-bottom:1px solid #ecdfd9}
+.music-heading .kicker{margin:0 0 11px}
+.music-heading h2{margin:0 0 8px;font-size:clamp(28px,3vw,37px);line-height:1.2}
+.music-heading .subcopy{margin:0;color:#94828a}
+.music-room{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(270px,.88fr);
+  gap:24px;margin:24px 0 20px;align-items:stretch
+}
+.listen-panel{
+  min-width:0;padding:21px 22px 18px;background:#f7f0ea;
+  border:1px solid #e9ddd5;border-radius:13px
+}
+.listen-artwork{
+  position:relative;width:100%;height:176px;display:grid;place-items:center;
+  overflow:hidden;background:#e9d5d5;border:1px solid #dfc5c5;border-radius:7px
+}
+.listen-artwork:before,.listen-artwork:after{
+  content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.5);border-radius:50%
+}
+.listen-artwork:before{left:-65px;top:-95px}
+.listen-artwork:after{right:-60px;bottom:-120px}
+.sleeve-print{
+  position:relative;width:140px;height:140px;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;padding:12px 10px;
+  background:#f6e9e5;border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 8px 18px rgba(105,68,78,.13);transform:rotate(-3deg)
+}
+.sleeve-overline,.sleeve-caption{position:relative;z-index:2;color:#9d727b;font-size:7px;font-weight:900;letter-spacing:.16em}
+.sleeve-caption{font:italic 10px var(--serif);letter-spacing:.04em}
+.manager-disc{
+  position:relative;width:82px;height:82px;display:grid;place-items:center;border-radius:50%;
+  background:repeating-radial-gradient(circle,#38343a 0 1px,#474149 1.6px 2.5px,#2f2c33 3px 4px);
+  box-shadow:0 4px 8px rgba(49,38,43,.2);color:#f3d1d4
+}
+.manager-disc:after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.manager-disc span{
+  position:relative;z-index:1;width:23px;height:23px;display:grid;place-items:center;
+  border-radius:50%;background:#d7a8b1;color:#fff;font-size:11px
+}
+.listen-artwork.playing .manager-disc{animation:recordSpin 6s linear infinite}
+.listen-details{margin:20px 1px 0;min-width:0}
+.manager-status{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:#a17e86;font-size:8px;font-weight:900;letter-spacing:.15em}
+.manager-status i{width:6px;height:6px;border-radius:50%;background:#b9b0a6}
+.manager-status.is-playing i{background:#8cab96;box-shadow:0 0 0 3px rgba(140,171,150,.14)}
+.manager-title{
+  display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#55434a;font:500 20px/1.35 var(--serif);letter-spacing:-.02em
+}
+.manager-subtitle{display:block;margin-top:5px;color:#9a898d;font-size:9px;letter-spacing:.04em}
+.manager-progress{margin-top:19px}
+.manager-progress>input{display:block;width:100%;height:4px;margin:0;accent-color:#b96e83;cursor:pointer}
+.manager-time{display:flex;justify-content:space-between;margin-top:7px;color:#9b8a90;font-size:9px;font-variant-numeric:tabular-nums}
+.manager-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.manager-control{
+  display:grid;place-items:center;width:35px;height:35px;padding:0;
+  border:1px solid #e5d5d2;border-radius:50%;background:#fffaf7;
+  color:#8c6c77;font:500 17px/1 var(--sans);
+  transition:background .18s,border-color .18s,transform .18s
+}
+.manager-control:hover{background:#f9e6e9;border-color:#d8b4bd;transform:translateY(-1px)}
+.manager-control:disabled{opacity:.32;cursor:default;transform:none}
+.manager-control.primary{width:45px;height:45px;border:0;background:#b96e83;color:#fff;font-size:15px;box-shadow:0 3px 0 #9f596e}
+.manager-control.primary:hover{background:#c27d90}
+.manager-control.utility{width:29px;height:29px;border:0;background:transparent;color:#a28e94;font-size:15px}
+.manager-control.utility.active{background:#f1dfe2;color:#a55f75}
+.manager-volume{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:17px;padding-top:13px;border-top:1px solid #e8dad3;
+  color:#9c898e;font-size:9px
+}
+.manager-volume input{width:105px;height:4px;margin:0;accent-color:#a9c5c6;cursor:pointer}
+.queue-panel{min-width:0;padding:3px 0 0}
+.queue-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding:0 0 13px;border-bottom:1px solid #ecdfd9
+}
+.queue-eyebrow{display:block;margin-bottom:5px;color:#a27d87;font-size:8px;font-weight:900;letter-spacing:.16em}
+.queue-heading h3{margin:0;color:#55434a;font:500 23px/1.25 var(--serif)}
+.queue-count{padding-bottom:3px;color:#a18c92;font-size:8px;letter-spacing:.12em}
+.music-playlist{
+  display:flex;flex-direction:column;gap:2px;max-height:315px;overflow-y:auto;
+  padding:7px 3px 7px 0;scrollbar-width:thin;scrollbar-color:#dfc6ca transparent
+}
+.playlist-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-height:175px;padding:22px;border:1px dashed #e8d8d3;border-radius:8px;
+  background:#fffdfb;color:#8e7a82;text-align:center
+}
+.empty-note{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#f8eceb;color:#b77f8a;font-size:16px}
+.playlist-empty strong{font:500 16px var(--serif);color:#6a565f}
+.playlist-empty small{font-size:10px;color:#a18e94}
+.playlist-row{
+  display:grid;grid-template-columns:32px minmax(0,1fr) 31px;align-items:center;gap:9px;
+  min-width:0;padding:9px 7px;border:0;border-bottom:1px solid #f0e6e1;
+  background:transparent;transition:background .16s
+}
+.playlist-row.current{background:#f9eeed;border-color:transparent;border-radius:7px}
+.playlist-index{
+  display:grid;place-items:center;width:28px;height:28px;
+  color:#ae8290;font:italic 12px var(--serif)
+}
+.playlist-row.current .playlist-index{color:#ad657a}
+.playlist-select{
+  display:flex;align-items:center;gap:10px;min-width:0;padding:0;border:0;background:transparent;text-align:left
+}
+.playlist-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.playlist-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#69565e;font-size:10px;font-weight:800}
+.playlist-kind{color:#a39095;font-size:8px;letter-spacing:.04em}
+.playlist-row.current .playlist-title{color:#a45f75}
+.playlist-row button.remove-track{
+  display:grid;place-items:center;width:27px;height:27px;padding:0;
+  border:1px solid transparent;border-radius:50%;background:transparent;color:#b5a1a4;font-size:15px
+}
+.playlist-row button.remove-track:hover{border-color:#ead5d9;background:#fff8f7;color:#a45f75}
+.queue-footnote{margin:12px 0 0;padding-top:11px;border-top:1px solid #ecdfd9;color:#a18e93;font-size:9px;line-height:1.7}
+.music-add{
+  margin-top:17px;border:1px solid #eadbd6;border-radius:10px;background:#fffdfb;overflow:hidden
+}
+.music-add>summary{
+  display:flex;align-items:center;gap:12px;padding:12px 15px;list-style:none;cursor:pointer
+}
+.music-add>summary::-webkit-details-marker{display:none}
+.music-add>summary:after{content:"＋";margin-left:auto;color:#b77d8c;font-size:17px}
+.music-add[open]>summary:after{content:"−"}
+.add-summary-title{color:#785e68;font-size:10px;font-weight:900}
+.music-add>summary small{color:#a39196;font-size:9px}
+.music-add-content{padding:0 15px 15px;border-top:1px solid #f0e5e0}
+.audio-import{
+  display:flex;align-items:center;gap:12px;margin-top:13px;padding:12px 13px;
+  border:1px dashed #dfc6c8;border-radius:8px;background:#fffafa;cursor:pointer;transition:border .18s,background .18s
+}
+.audio-import:hover{border-color:#c58c9c;background:#fff4f4}
+.audio-import input{display:none}
+.audio-import-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f6e8e8;color:#b56f82;font-size:18px}
+.audio-import span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.audio-import strong{color:#705560;font-size:10px}
+.audio-import small{color:#a18d93;font-size:9px;line-height:1.5}
+.audio-import-arrow{margin-left:auto;color:#bd8795}
+.direct-audio{margin-top:13px}
+.direct-audio>label{display:block;margin-bottom:7px;color:#78616a;font-size:9px;font-weight:900}
+.direct-audio-row{display:flex;gap:8px}
+.direct-audio-row input{
+  flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid #e8d9d5;border-radius:7px;
+  background:#fff;color:#57454c;font:400 11px var(--sans)
+}
+.direct-audio-row .button{min-height:40px;padding:0 15px}
+.direct-audio>small{display:block;margin-top:7px;color:#a08e93;font-size:9px;line-height:1.6}
+.music-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  margin-top:14px;padding-top:13px;border-top:1px solid #ecdfd9;color:#a08e93;font-size:9px
+}
+.spotify-link{margin:0;color:#a76d7e;font-size:9px;font-weight:800;text-decoration:none;white-space:nowrap}
+.spotify-link:hover{text-decoration:underline}
+
+/* Floating player is intentionally quiet; the full controls live in the listening room. */
+.mini-player.music-widget{
+  right:18px;bottom:17px;width:min(304px,calc(100vw - 30px));
+  padding:0;border:0;background:transparent;box-shadow:none;overflow:visible
+}
+.widget-card{
+  padding:9px 12px 8px;border:1px solid #e8d6d7;border-radius:13px;
+  background:rgba(255,251,248,.97);box-shadow:0 9px 28px rgba(88,60,69,.13);
+  backdrop-filter:blur(14px)
+}
+.widget-card:before{width:2px;background:#c58d9a}
+.widget-topline{margin:0 0 3px 2px}
+.widget-brand{font-size:7px;letter-spacing:.15em;color:#a27e88}
+.widget-collapse{width:20px;height:20px;font-size:16px}
+.widget-main{grid-template-columns:43px minmax(0,1fr) 30px 18px;gap:9px;min-height:47px}
+.record-scene{width:43px;height:43px}
+.record-sleeve{inset:2px;border-radius:5px}
+.record-disc{width:37px;height:37px}
+.record-label{width:14px;height:14px;font-size:7px}
+.record-arm{width:11px}
+.record-spark{font-size:8px}
+.widget-track{gap:3px}
+.widget-kicker{font-size:6px;letter-spacing:.12em}
+.widget-track>strong{font:500 13px/1.2 var(--serif);color:#56444b}
+.widget-track>small{font-size:7px;letter-spacing:.07em}
+.widget-wave{height:8px;margin-top:0;opacity:.45}
+.widget-wave i{height:3px}
+.widget-play{width:29px;height:29px;background:#b96e83;font-size:10px;box-shadow:none}
+.widget-more{width:18px;height:27px;font-size:13px}
+.widget-footer{margin:5px 1px 0 2px}
+.widget-timeline{gap:0}
+.widget-timeline span,.widget-volume,.widget-bottomline{display:none}
+.widget-timeline input{height:2px;accent-color:#bb7889}
+.mini-player.music-widget.is-collapsed{width:48px;height:48px}
+.mini-player.music-widget.is-collapsed .widget-orb{
+  width:46px;height:46px;border:1px solid #e2c8cd;
+  background:#fff8f6;box-shadow:0 7px 20px rgba(88,60,69,.15)
+}
+.orb-record{width:32px;height:32px}
+.orb-note{width:15px;height:15px;font-size:8px}
+@media(max-width:850px){
+  .gallery-panel,.music-library-panel{width:min(720px,100%)}
+  .gallery-layout{grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:22px}
+  .music-room{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:18px}
+  .listen-panel{padding:17px}
+  .listen-artwork{height:150px}
+}
+@media(max-width:620px){
+  .gallery-panel,.music-library-panel{padding:27px 19px 22px;border-radius:22px 22px 0 0;max-height:94svh}
+  .album-heading{align-items:flex-start;padding-right:36px;padding-bottom:17px;gap:12px}
+  .album-heading h2,.music-heading h2{font-size:27px}
+  .album-edition{padding-top:26px}
+  .album-edition span{font-size:13px;white-space:nowrap}
+  .album-edition small{font-size:8px;text-align:right}
+  .gallery-layout{grid-template-columns:1fr;gap:16px;margin:17px 0}
+  .gallery-main{height:clamp(230px,39svh,360px);min-height:220px;padding:10px}
+  .gallery-empty{inset:10px}
+  .photo-index{left:18px;top:18px}
+  .gallery-under-image{min-height:53px;padding-top:10px;gap:8px}
+  .gallery-caption{font-size:15px}
+  .gallery-controls{gap:6px}
+  .gallery-control{width:29px;height:29px}
+  .gallery-position{min-width:42px;font-size:8px}
+  .gallery-side-heading{margin-bottom:9px}
+  .thumb-list{
+    display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:9px;
+    padding:2px 2px 8px;scroll-snap-type:x mandatory
+  }
+  .thumb{flex:0 0 112px;scroll-snap-align:start}
+  .thumb img{aspect-ratio:1.2/1}
+  .thumb-number{font-size:10px}
+  .thumb-caption{font-size:8px}
+  .gallery-side-note{display:none}
+  .gallery-tools{align-items:flex-start;flex-direction:column;gap:12px;padding-top:13px}
+  .gallery-tools .button{width:100%;justify-content:center}
+  .music-heading{padding-right:35px;padding-bottom:17px}
+  .music-room{grid-template-columns:1fr;gap:16px;margin:17px 0}
+  .listen-panel{padding:15px}
+  .listen-artwork{height:130px}
+  .sleeve-print{width:110px;height:110px;padding:9px}
+  .manager-disc{width:64px;height:64px}
+  .manager-disc span{width:20px;height:20px}
+  .listen-details{margin-top:14px}
+  .manager-title{font-size:18px}
+  .manager-progress{margin-top:15px}
+  .manager-controls{gap:13px;margin-top:13px}
+  .manager-control{width:33px;height:33px}
+  .manager-control.primary{width:42px;height:42px}
+  .manager-control.utility{width:27px;height:27px}
+  .manager-volume{margin-top:13px;padding-top:11px}
+  .queue-panel{padding-top:1px}
+  .music-playlist{max-height:210px}
+  .queue-footnote{margin-top:8px;padding-top:8px}
+  .music-add{margin-top:13px}
+  .music-add>summary{flex-wrap:wrap;gap:5px 9px;padding:11px 12px}
+  .music-add>summary small{width:100%;padding-left:1px}
+  .music-add-content{padding:0 11px 12px}
+  .music-foot{align-items:flex-start;flex-direction:column;gap:7px}
+  .mini-player.music-widget{right:12px;bottom:max(74px,calc(env(safe-area-inset-bottom) + 68px));width:min(286px,calc(100vw - 24px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .listen-artwork.playing .manager-disc{animation:none!important}
+  .thumb,.gallery-control,.manager-control{transition:none!important}
+}
+</style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -855,19 +1233,44 @@ h1 em{color:#bd7188}
     <div class="panel-actions"><button class="button button-outline" id="copyLetter">Sao chép lời nhắn</button><button class="button button-main" id="editFromLetter">Chỉnh sửa nội dung</button></div>
   </section></div>
 
-  <div class="modal" id="galleryModal" aria-hidden="true"><section class="panel wide" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+  <div class="modal album-modal" id="galleryModal" aria-hidden="true"><section class="panel wide gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
-    <div class="gallery-head"><div><p class="kicker">MEMORY ARCHIVE · 02</p><h2 id="galleryTitle">A few moments, kept.</h2><p class="subcopy">Những tấm hình nhỏ, những ngày mình muốn nhớ.</p></div><div class="gallery-count" id="galleryCount">01 / 06</div></div>
+    <header class="album-heading">
+      <div class="album-heading-copy">
+        <p class="kicker">THE MEMORY BOOK <span>· 02</span></p>
+        <h2 id="galleryTitle">Những ngày mình muốn giữ.</h2>
+        <p class="subcopy">Một vài khoảnh khắc nhỏ, được cất lại thật cẩn thận.</p>
+      </div>
+      <div class="album-edition"><span id="galleryCount">0 tấm ảnh</span><small>một cuốn album nhỏ</small></div>
+    </header>
+
     <div class="gallery-layout">
-      <div class="gallery-main" id="galleryMain"></div>
+      <div class="gallery-showcase">
+        <div class="gallery-main" id="galleryMain" aria-live="polite"></div>
+        <div class="gallery-under-image">
+          <p class="gallery-caption" id="galleryCaption">Một góc nhỏ cho những điều đáng nhớ.</p>
+          <div class="gallery-controls">
+            <button class="gallery-control" id="prevPhoto" type="button" aria-label="Ảnh trước">‹</button>
+            <span class="gallery-position" id="galleryPosition">01 / 00</span>
+            <button class="gallery-control" id="nextPhoto" type="button" aria-label="Ảnh tiếp theo">›</button>
+          </div>
+        </div>
+      </div>
+
       <aside class="gallery-side">
-        <p class="gallery-side-label">BỘ SƯU TẬP KỶ NIỆM</p>
-        <div class="thumb-list" id="thumbList"></div>
-        <div class="gallery-caption" id="galleryCaption">Một góc nhỏ cho những điều đáng nhớ.</div>
-        <div class="gallery-controls"><button class="gallery-control" id="prevPhoto" aria-label="Ảnh trước">←</button><button class="gallery-control" id="nextPhoto" aria-label="Ảnh tiếp theo">→</button></div>
+        <div class="gallery-side-heading">
+          <span>NHỮNG TRANG ẢNH</span>
+          <small id="gallerySideCount">0 / 6</small>
+        </div>
+        <div class="thumb-list" id="thumbList" aria-label="Chọn ảnh trong album"></div>
+        <p class="gallery-side-note">Chọn một tấm ảnh để xem lớn hơn.</p>
       </aside>
     </div>
-    <div class="gallery-tools"><span class="helper">Ảnh chọn từ máy chỉ được lưu trên thiết bị này. Dùng URL ảnh công khai để người nhận cũng xem được.</span><button class="button button-main" id="editPhotos">Thêm / đổi ảnh ✎</button></div>
+
+    <footer class="gallery-tools">
+      <span class="helper"><span class="gallery-note-mark">✳</span> Ảnh tải từ máy chỉ hiển thị trên thiết bị này; dùng URL công khai để gửi kèm trong link thiệp.</span>
+      <button class="button button-main" id="editPhotos" type="button">Sắp xếp album <span>↗</span></button>
+    </footer>
   </section></div>
 
   <div class="modal" id="wishModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
@@ -901,39 +1304,66 @@ h1 em{color:#bd7188}
     <div class="editor-bottom"><span class="helper" id="editorStatus">Nội dung lưu trên thiết bị này.</span><button class="button button-main" id="saveEdit">Lưu thay đổi</button></div>
   </section></div>
 
-  <div class="modal" id="musicModal" aria-hidden="true"><section class="panel music-library-panel" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
+  <div class="modal music-modal" id="musicModal" aria-hidden="true"><section class="panel music-library-panel" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
-    <p class="kicker">YOUR LITTLE SOUND LIBRARY · 04</p>
-    <h2 id="musicTitle">Một chút nhạc cho ngày vui.</h2>
-    <p class="subcopy">Gom những bài hát cậu muốn nghe vào cùng một nơi. Bài đang phát sẽ tự chuyển khi kết thúc.</p>
+    <header class="music-heading">
+      <p class="kicker">THE LITTLE LISTENING ROOM <span>· 04</span></p>
+      <h2 id="musicTitle">Bật một bài cậu thích.</h2>
+      <p class="subcopy">Một góc nhạc nho nhỏ, để những giai điệu nối tiếp nhau.</p>
+    </header>
 
-    <div class="music-now-card">
-      <div class="manager-record" id="managerRecord" aria-hidden="true"><div class="manager-disc"><span>♡</span></div></div>
-      <div class="manager-main">
-        <span class="manager-state" id="managerStatus">CHƯA CÓ BÀI HÁT</span>
-        <strong class="manager-title" id="managerTrackTitle">Chưa chọn bài nhạc</strong>
-        <small class="manager-subtitle" id="managerTrackSubtitle">Thêm một bài để bắt đầu nghe nhé.</small>
-        <div class="manager-controls">
-          <button class="manager-control" id="managerPrevious" type="button" aria-label="Bài trước" title="Bài trước">|◀</button>
-          <button class="manager-control primary" id="managerPlay" type="button" aria-label="Phát nhạc" title="Phát / tạm dừng">▶</button>
-          <button class="manager-control" id="managerNext" type="button" aria-label="Bài tiếp theo" title="Bài tiếp theo">▶|</button>
-          <button class="manager-control spaced" id="managerShuffle" type="button" aria-label="Phát ngẫu nhiên" aria-pressed="false" title="Phát ngẫu nhiên">⤨</button>
-          <button class="manager-control" id="managerRepeat" type="button" aria-label="Lặp lại một bài" aria-pressed="false" title="Lặp lại một bài">↻</button>
+    <div class="music-room">
+      <section class="listen-panel" aria-label="Trình phát nhạc">
+        <div class="listen-artwork" id="managerRecord" aria-hidden="true">
+          <div class="sleeve-print">
+            <span class="sleeve-overline">A LITTLE DAY · SIDE A</span>
+            <div class="manager-disc"><span>♡</span></div>
+            <span class="sleeve-caption">songs to keep</span>
+          </div>
         </div>
+
+        <div class="listen-details">
+          <span class="manager-status"><i></i><span id="managerStatus">CHƯA CÓ BÀI HÁT</span></span>
+          <strong class="manager-title" id="managerTrackTitle">Chưa chọn bài nhạc</strong>
+          <small class="manager-subtitle" id="managerTrackSubtitle">Thêm một bài để bắt đầu nghe nhé.</small>
+        </div>
+
         <div class="manager-progress">
-          <span id="managerCurrentTime">0:00</span>
           <input id="managerSeek" type="range" min="0" max="100" value="0" aria-label="Vị trí phát nhạc">
-          <span id="managerDuration">0:00</span>
+          <div class="manager-time">
+            <span id="managerCurrentTime">0:00</span>
+            <span id="managerDuration">0:00</span>
+          </div>
         </div>
-        <label class="manager-volume"><span>Âm lượng</span><input id="managerVolume" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Âm lượng"></label>
-      </div>
+
+        <div class="manager-controls">
+          <button class="manager-control utility" id="managerShuffle" type="button" aria-label="Phát ngẫu nhiên" aria-pressed="false" title="Phát ngẫu nhiên">⤨</button>
+          <button class="manager-control" id="managerPrevious" type="button" aria-label="Bài trước" title="Bài trước">‹</button>
+          <button class="manager-control primary" id="managerPlay" type="button" aria-label="Phát nhạc" title="Phát / tạm dừng">▶</button>
+          <button class="manager-control" id="managerNext" type="button" aria-label="Bài tiếp theo" title="Bài tiếp theo">›</button>
+          <button class="manager-control utility" id="managerRepeat" type="button" aria-label="Lặp lại một bài" aria-pressed="false" title="Lặp lại một bài">↻</button>
+        </div>
+
+        <label class="manager-volume">
+          <span>Âm lượng</span>
+          <input id="managerVolume" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Âm lượng">
+        </label>
+      </section>
+
+      <aside class="queue-panel">
+        <div class="queue-heading">
+          <div><span class="queue-eyebrow">YOUR QUEUE</span><h3>Tiếp theo</h3></div>
+          <span class="queue-count" id="playlistCount">0 BÀI</span>
+        </div>
+        <div class="music-playlist" id="musicPlaylist">
+          <div class="playlist-empty"><span class="empty-note">♫</span><strong>Chưa có bài nào ở đây.</strong><small>Thêm vài giai điệu cậu thích nhé.</small></div>
+        </div>
+        <p class="queue-footnote">Bài tiếp theo sẽ tự phát khi bài hiện tại kết thúc.</p>
+      </aside>
     </div>
 
-    <div class="playlist-heading"><strong>Danh sách phát</strong><span id="playlistCount">0 BÀI HÁT</span></div>
-    <div class="music-playlist" id="musicPlaylist"><div class="playlist-empty">Danh sách đang trống. Thêm nhạc ở mục bên dưới nhé.</div></div>
-
     <details class="music-add">
-      <summary>Thêm bài hát vào danh sách</summary>
+      <summary><span class="add-summary-title">Thêm nhạc vào danh sách</span><small>từ thiết bị hoặc đường dẫn audio</small></summary>
       <div class="music-add-content">
         <label class="audio-import" for="musicFiles">
           <span class="audio-import-icon">＋</span>
@@ -943,14 +1373,16 @@ h1 em{color:#bd7188}
         </label>
         <div class="direct-audio">
           <label for="directAudioUrl">Hoặc dán đường dẫn audio công khai</label>
-          <div class="direct-audio-row"><input id="directAudioUrl" type="url" placeholder="https://.../ten-bai-hat.mp3"><button class="button button-main" id="addDirectAudio" type="button">Thêm</button></div>
+          <div class="direct-audio-row"><input id="directAudioUrl" type="url" placeholder="https://.../ten-bai-hat.mp3"><button class="button button-main" id="addDirectAudio" type="button">Thêm bài</button></div>
           <small>Đường dẫn phải trỏ trực tiếp tới tệp âm thanh. Link Spotify hoặc YouTube không phát trực tiếp trong trình phát này.</small>
         </div>
       </div>
     </details>
 
-    <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở danh sách nhạc DANGRANGTO trên Spotify ↗</a>
-    <p class="helper">Nhạc chọn từ thiết bị chỉ phát trong phiên trình duyệt hiện tại và không đi theo link chia sẻ. Muốn người nhận nghe được, hãy dùng URL audio công khai mà cậu có quyền chia sẻ.</p>
+    <div class="music-foot">
+      <span>Nhạc từ thiết bị chỉ phát trong phiên trình duyệt hiện tại.</span>
+      <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở Spotify ↗</a>
+    </div>
   </section></div>
   <div class="modal" id="toolsModal" aria-hidden="true"><section class="panel utility-panel" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
@@ -1097,63 +1529,90 @@ h1 em{color:#bd7188}
       const thumbs = $('thumbList');
       main.replaceChildren();
       thumbs.replaceChildren();
-      const count = totalImages();
+
       const valid = Array.from({length:6},(_,i)=>i).filter(i=>currentImage(i));
-      if (!valid.length) {
+      const count = valid.length;
+      $('galleryCount').textContent = count + (count === 1 ? ' tấm ảnh' : ' tấm ảnh');
+      $('gallerySideCount').textContent = count + ' / 6';
+
+      if (!count) {
         const empty = document.createElement('div');
         empty.className = 'gallery-empty';
         const inner = document.createElement('div');
         inner.className = 'gallery-empty-inner';
         const mark = document.createElement('div');
         mark.className = 'gallery-empty-mark';
-        mark.textContent = '✳';
+        mark.textContent = '♡';
         const heading = document.createElement('h3');
-        heading.textContent = 'A place for your moments';
+        heading.textContent = 'Trang đầu tiên còn trống.';
         const description = document.createElement('p');
-        description.textContent = 'Album đang để trống. Thêm vài tấm ảnh để biến nơi này thành bộ sưu tập riêng của hai người.';
+        description.textContent = 'Thêm vài tấm ảnh để biến cuốn album này thành một nơi lưu giữ kỷ niệm.';
         const add = document.createElement('button');
         add.className = 'button button-main';
-        add.style.marginTop = '17px';
+        add.type = 'button';
         add.textContent = 'Thêm ảnh đầu tiên';
         add.addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('photos');openModal('editorModal')});
         inner.append(mark,heading,description,add);
         empty.append(inner);
         main.append(empty);
-        $('galleryCaption').textContent = 'Một nơi nhỏ để giữ lại những điều đáng nhớ.';
-        $('galleryCount').textContent = 'NO PHOTOS YET';
+        $('galleryCaption').textContent = 'Mỗi tấm ảnh là một điều đáng nhớ.';
+        $('galleryPosition').textContent = '00 / 00';
         $('prevPhoto').disabled = true;
         $('nextPhoto').disabled = true;
-      } else {
-        if (!valid.includes(activePhoto)) activePhoto = valid[0];
-        const src = currentImage(activePhoto);
-        const image = document.createElement('img');
-        image.src = src;
-        image.alt = 'Kỷ niệm ' + (activePhoto+1);
-        image.onerror = ()=>{main.replaceChildren();main.textContent='Không thể tải ảnh này.'};
-        main.append(image);
-        const index = document.createElement('div');
-        index.className = 'photo-index';
-        index.textContent = String(valid.indexOf(activePhoto)+1).padStart(2,'0') + ' / ' + String(count).padStart(2,'0');
-        main.append(index);
-        $('galleryCaption').textContent = config.photoCaptions[activePhoto] || 'Một khoảnh khắc đáng nhớ';
-        $('galleryCount').textContent = String(count).padStart(2,'0') + ' PHOTOS';
-        $('prevPhoto').disabled = valid.length < 2;
-        $('nextPhoto').disabled = valid.length < 2;
+        return;
       }
-      for (let i=0;i<6;i++) {
-        const src = currentImage(i);
-        if (!src) continue;
+
+      if (!valid.includes(activePhoto)) activePhoto = valid[0];
+      const activePosition = valid.indexOf(activePhoto);
+      const src = currentImage(activePhoto);
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = config.photoCaptions[activePhoto] || ('Kỷ niệm ' + (activePhoto+1));
+      image.onerror = ()=>{
+        main.replaceChildren();
+        const error = document.createElement('div');
+        error.className = 'gallery-empty';
+        error.textContent = 'Không thể tải ảnh này. Hãy kiểm tra lại đường dẫn ảnh nhé.';
+        main.append(error);
+      };
+      main.append(image);
+
+      const index = document.createElement('div');
+      index.className = 'photo-index';
+      index.textContent = 'PHOTO ' + String(activePosition+1).padStart(2,'0');
+      main.append(index);
+
+      $('galleryCaption').textContent = config.photoCaptions[activePhoto] || 'Một khoảnh khắc đáng nhớ.';
+      $('galleryPosition').textContent = String(activePosition+1).padStart(2,'0') + ' / ' + String(count).padStart(2,'0');
+      $('prevPhoto').disabled = count < 2;
+      $('nextPhoto').disabled = count < 2;
+
+      valid.forEach((photoIndex,position)=>{
         const btn = document.createElement('button');
-        btn.className = 'thumb' + (i===activePhoto?' active':'');
+        btn.className = 'thumb' + (photoIndex===activePhoto?' active':'');
         btn.type = 'button';
-        btn.setAttribute('aria-label','Mở ảnh ' + (i+1));
+        btn.setAttribute('aria-label','Mở ảnh ' + (position+1) + ': ' + (config.photoCaptions[photoIndex] || 'Kỷ niệm'));
+        btn.setAttribute('aria-pressed',String(photoIndex===activePhoto));
+
         const thumbImg = document.createElement('img');
-        thumbImg.src = src;
+        thumbImg.src = currentImage(photoIndex);
         thumbImg.alt = '';
-        btn.append(thumbImg);
-        btn.addEventListener('click',()=>{activePhoto=i;renderGallery()});
+        thumbImg.loading = 'lazy';
+
+        const info = document.createElement('span');
+        info.className = 'thumb-info';
+        const number = document.createElement('span');
+        number.className = 'thumb-number';
+        number.textContent = String(position+1).padStart(2,'0');
+        const caption = document.createElement('span');
+        caption.className = 'thumb-caption';
+        caption.textContent = config.photoCaptions[photoIndex] || 'Kỷ niệm';
+
+        info.append(number,caption);
+        btn.append(thumbImg,info);
+        btn.addEventListener('click',()=>{activePhoto=photoIndex;renderGallery()});
         thumbs.append(btn);
-      }
+      });
     }
     function movePhoto(direction) {
       const valid = Array.from({length:6},(_,i)=>i).filter(i=>currentImage(i));
@@ -1353,9 +1812,10 @@ h1 em{color:#bd7188}
       $('miniEqualizer').classList.toggle('playing',isPlaying);
 
       $('managerStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'CHƯA CÓ BÀI HÁT';
+      $('managerStatus').parentElement.classList.toggle('is-playing',isPlaying);
       $('managerTrackTitle').textContent = hasTrack ? track.name : 'Chưa chọn bài nhạc';
       $('managerTrackSubtitle').textContent = hasTrack
-        ? (track.kind === 'file' ? 'TỆP ÂM THANH TRÊN THIẾT BỊ' : 'ĐƯỜNG DẪN AUDIO TRỰC TIẾP')
+        ? (track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
         : 'Thêm một bài để bắt đầu nghe nhé.';
       $('managerRecord').classList.toggle('playing',isPlaying);
       $('managerPlay').textContent = isPlaying ? 'Ⅱ' : '▶';
@@ -1382,14 +1842,23 @@ h1 em{color:#bd7188}
     function renderPlaylist() {
       const list = $('musicPlaylist');
       list.replaceChildren();
-      $('playlistCount').textContent = playlist.length + ' BÀI HÁT';
+      $('playlistCount').textContent = playlist.length + (playlist.length === 1 ? ' BÀI' : ' BÀI');
+
       if (!playlist.length) {
         const empty = document.createElement('div');
         empty.className = 'playlist-empty';
-        empty.textContent = 'Danh sách đang trống. Thêm nhạc từ thiết bị hoặc bằng đường dẫn audio công khai nhé.';
+        const icon = document.createElement('span');
+        icon.className = 'empty-note';
+        icon.textContent = '♫';
+        const title = document.createElement('strong');
+        title.textContent = 'Chưa có bài nào ở đây.';
+        const hint = document.createElement('small');
+        hint.textContent = 'Thêm vài giai điệu cậu thích nhé.';
+        empty.append(icon,title,hint);
         list.append(empty);
         return;
       }
+
       playlist.forEach((track,index)=>{
         const active = index === currentTrack;
         const row = document.createElement('div');
@@ -1397,23 +1866,31 @@ h1 em{color:#bd7188}
         const num = document.createElement('span');
         num.className = 'playlist-index';
         num.textContent = active && !audioEngine.paused ? '♫' : String(index+1).padStart(2,'0');
+
+        const select = document.createElement('button');
+        select.type = 'button';
+        select.className = 'playlist-select';
+        select.setAttribute('aria-label',(active && !audioEngine.paused?'Đang phát ':'Phát ') + track.name);
+        const meta = document.createElement('span');
+        meta.className = 'playlist-meta';
         const title = document.createElement('span');
         title.className = 'playlist-title';
         title.textContent = track.name;
-        const kind = document.createElement('span');
-        kind.className = 'playlist-kind';
-        kind.textContent = track.kind === 'file' ? 'THIẾT BỊ' : 'URL';
-        const play = document.createElement('button');
-        play.type = 'button';
-        play.textContent = active && !audioEngine.paused ? 'Ⅱ' : '▶';
-        play.setAttribute('aria-label',(active?'Tạm dừng ':'Phát ') + track.name);
-        play.addEventListener('click',()=>active ? togglePlayback() : selectTrack(index,true));
+        const source = document.createElement('small');
+        source.className = 'playlist-kind';
+        source.textContent = active && !audioEngine.paused ? 'ĐANG PHÁT' : (track.kind === 'file' ? 'TỪ THIẾT BỊ' : 'ĐƯỜNG DẪN AUDIO');
+        meta.append(title,source);
+        select.append(num,meta);
+        select.addEventListener('click',()=>active ? togglePlayback() : selectTrack(index,true));
+
         const remove = document.createElement('button');
         remove.type = 'button';
+        remove.className = 'remove-track';
         remove.textContent = '×';
         remove.setAttribute('aria-label','Xóa '+track.name);
         remove.addEventListener('click',()=>removeTrack(index));
-        row.append(num,title,kind,play,remove);
+
+        row.append(select,remove);
         list.append(row);
       });
     }
