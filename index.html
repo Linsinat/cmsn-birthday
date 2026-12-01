@@ -1561,7 +1561,7 @@ body.calm-mode .tea-friend{animation:none!important}
       .widget-wave.playing i{animation:none!important}
     }
   </style>
-  <style id="editorial-responsive-redesign-v12">
+  <style id="editorial-motion-clarity-v13">
 :root{--paper:#fbf8f6;--surface:#fffdfc;--surface-2:#f7eff2;--ink:#453943;--muted:#81737d;--rose:#d995ae;--rose-deep:#ad6c86;--lilac:#b8addb;--line:#eadfe4;--shadow:0 20px 58px rgba(83,57,75,.09)}
 html{overflow-x:clip}body{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--ink);background:var(--paper)}
 .wrap{width:min(1160px,calc(100% - 48px))}
@@ -1652,7 +1652,70 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
  .moment-text strong{font-size:9px}.moment-text small{font-size:7px}.footer{width:calc(100% - 22px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
+
+/* One focal point, one motion source per object, and a calmer reading order. */
+html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!important}
+.hero-copy,.art-stage{animation:none!important}
+.art-stage{min-height:clamp(300px,36vw,420px)!important;overflow:hidden!important;border-radius:24px;background:radial-gradient(ellipse at 50% 58%,#fff 0%,#fbf4f8 49%,#f4eff7 100%)!important}
+.hero-sweet-orbit,.art-halo,.art-orbit,.anime-charms,.stage-note,.art-stamp,.art-spark,.idol-sticker,.hero-pudding,.hero-cupcake,.art-caption{display:none!important}
+.art-disc{width:min(78%,370px)!important;aspect-ratio:1;border:1px solid rgba(223,203,218,.72)!important;background:linear-gradient(145deg,#fff8fb 0%,#f4eff9 68%,#fff8ef 100%)!important;box-shadow:0 18px 45px rgba(113,81,106,.07)!important;opacity:1!important}
+.art-disc:before{inset:7%;border:1px solid rgba(209,185,204,.42)!important}.art-disc:after{display:none!important;animation:none!important}
+.cake-art{width:min(86%,350px)!important;max-width:350px!important;height:auto!important;transform:none!important;animation:none!important;filter:drop-shadow(0 15px 17px rgba(91,65,77,.12))!important;transition:filter .2s ease!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cake-art:hover{filter:drop-shadow(0 18px 20px rgba(91,65,77,.16))!important}.cake-art:focus-visible{outline:3px solid rgba(189,135,173,.75);outline-offset:7px;border-radius:18px}
+.cake-art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:cakeCandleFlicker 2.1s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(245,194,112,.36))}
+.cake-art .flame-two{animation-delay:-.7s}.cake-art .flame-three{animation-delay:-1.25s}
+.cake-art.candles-off .flame{opacity:0!important;animation:none!important;filter:none!important}
+@keyframes cakeCandleFlicker{0%,100%{transform:scale(.98,.98) rotate(-.5deg);opacity:.88}50%{transform:scale(1.02,1.04) rotate(.5deg);opacity:1}}
+.magical-sticker{width:clamp(70px,8vw,88px)!important;left:2%!important;bottom:4%!important;transform:none!important;translate:none!important;rotate:none!important;animation:none!important}
+.magical-sticker img{display:block;width:100%;height:auto}.magical-sticker .sticker-spark{opacity:0!important;animation:none!important}
+.magical-sticker.is-cheering{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1)!important}
+.magical-sticker.is-cheering .sticker-spark{opacity:1!important;animation:mascotSpark .62s ease-out 1!important}
+@keyframes mascotTapPop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-5px) scale(1.045)}72%{transform:translateY(0) scale(.99)}}
+@keyframes mascotSpark{0%{opacity:0;transform:scale(.65) rotate(0)}45%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:0;transform:scale(.88) rotate(16deg)}}
+.chibi-bubble{font-size:10px;line-height:1.45}
+.favorite-mascot,.idol-stage-chibi,.tea-friend{animation:none!important;transform:none!important}.tea-friend img{display:block;width:100%;height:auto}
+.tea-party-stage{min-height:245px!important;overflow:hidden;border-radius:20px!important;border:1px solid #eadde7!important;background:linear-gradient(145deg,#fffafc 0%,#f4effa 58%,#fff5ec 100%)!important;box-shadow:none!important}
+.tea-party-backdrop,.tea-spark,.tea-petal,.tea-party-sign{display:none!important}
+.tea-friend{position:absolute;bottom:15px!important;width:clamp(66px,9.4vw,94px)!important;max-width:22%;display:flex;align-items:flex-end;justify-content:center;padding:0;background:transparent;border:0;filter:drop-shadow(0 7px 8px rgba(109,73,104,.10))!important;transform-origin:50% 100%}
+.tea-friend-sakura{left:3%!important}.tea-friend-pudding{left:27%!important}.tea-friend-idol{left:51%!important;right:auto!important}.tea-friend-bunny{left:75%!important;right:auto!important}
+.tea-speech{max-width:150px!important;font-size:10px!important;line-height:1.35!important;box-shadow:0 5px 16px rgba(93,66,89,.08)!important}
+.tea-friend.is-talking .tea-speech{opacity:1;transform:translate(-50%,0) scale(1)}
+.tea-party-stage.is-partying .tea-friend{animation:teaFriendHop .72s cubic-bezier(.2,.75,.3,1) 1 both!important}
+@keyframes teaFriendHop{0%,100%{transform:translateY(0)}42%{transform:translateY(-8px)}76%{transform:translateY(-2px)}}
+.tea-party-stage.is-partying .tea-party-button{background:#faeaf1;border-color:#dfaec4}
+.park-head-stamp,.favorite-worlds .sweet-bar{display:none!important}.world-card{box-shadow:0 9px 24px rgba(92,64,88,.055)!important}
+@media(max-width:760px){
+ .art-stage{min-height:clamp(255px,72vw,310px)!important;margin-top:12px!important}.cake-art{width:min(86%,280px)!important;max-width:280px!important}.magical-sticker{width:68px!important;left:1px!important;bottom:4px!important}
+ .birthday-panel.wrap{gap:14px!important}.birthday-subtitle{font-size:12px!important;line-height:1.6!important}.birthday-kicker{font-size:9px!important}
+ .birthday-date-text small{font-size:8px!important}.birthday-date-text strong{font-size:13px!important}.birthday-edit{font-size:10px!important}
+ .countdown-caption{font-size:9px!important}.count-unit strong{font-size:24px!important}.count-unit small{font-size:9px!important}
+ .favorites-label{font-size:8px!important}.favorite-chip{font-size:10px!important;padding:6px 9px!important}
+ .moment-text strong{font-size:11px!important}.moment-text small{font-size:9px!important}.hero-actions .button{font-size:11px!important}
+ .world-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;min-height:0!important;padding:17px!important}
+ .world-card h3{font-size:22px!important;line-height:1.25!important}.world-description{font-size:12px!important;line-height:1.65!important}
+ .world-kicker{font-size:9px!important}.world-footnote b{font-size:11px!important}.world-footnote small{font-size:9px!important}
+ .magic-display,.idol-stage{min-height:205px!important}.magic-flip{width:128px!important;height:174px!important}.magic-card-front img{width:96px!important;height:116px!important}
+ .idol-stage-chibi{width:132px!important;max-height:172px!important}.idol-mic-charm{width:64px!important;height:62px!important}
+ .tea-party-stage{min-height:225px!important}.tea-friend{width:clamp(62px,17vw,78px)!important;bottom:12px!important}
+ .tea-friend-sakura{left:2%!important}.tea-friend-pudding{left:27%!important}.tea-friend-idol{left:51%!important}.tea-friend-bunny{left:75%!important}
+ .tea-speech{max-width:125px!important;font-size:9px!important}.dessert-play{padding:13px!important;gap:12px!important}
+ .dessert-play-copy>b{font-size:13px!important;line-height:1.5!important}.dessert-picks{gap:6px!important}.dessert-pick{min-height:58px!important}.dessert-pick small{font-size:8px!important}.footer{font-size:9px!important}
+}
+@media(max-width:420px){
+ .art-stage{min-height:252px!important}.cake-art{width:min(87%,260px)!important}.magical-sticker{width:62px!important}
+ .hero h1{font-size:clamp(35px,9.4vw,42px)!important}.eyebrow{font-size:9px!important;letter-spacing:.07em!important}
+ .intro{font-size:12.5px!important}.hero-actions .button{font-size:11px!important;padding-inline:7px!important}
+ .birthday-title{font-size:24px!important}.birthday-date-line{gap:8px!important}.birthday-edit{min-height:33px!important;padding-inline:9px!important}
+ .favorite-chip{font-size:9px!important;padding:6px 8px!important}.tea-party-stage{min-height:212px!important}
+ .tea-friend{width:clamp(58px,17vw,68px)!important}.tea-speech{max-width:112px!important;font-size:8px!important}
+ .world-card h3{font-size:20px!important}.world-description{font-size:11.5px!important}
+}
+.confetti{position:fixed;z-index:1200;display:block;width:6px;height:10px;border-radius:2px;pointer-events:none;opacity:1;will-change:transform,opacity;animation:birthdayConfettiDrift 1.25s cubic-bezier(.16,.7,.25,1) forwards}
+@keyframes birthdayConfettiDrift{to{transform:translate3d(var(--x),var(--y),0) rotate(var(--r));opacity:0}}
+body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
 </head>
 <body>
   <div class="page-bg"></div>
@@ -1694,20 +1757,8 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
       
     </section>
     <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
-      <div class="art-halo"></div>
-      <img class="hero-sweet-orbit" src="./assets/illustrations/sakura-sweet-orbit-v8.svg" alt="" aria-hidden="true" width="620" height="620" decoding="async">
       <div class="art-disc"></div>
-      <div class="art-orbit art-orbit-one"></div>
-      <div class="art-orbit art-orbit-two"></div>
-      <div class="anime-charms" aria-hidden="true">
-        <span class="charm charm-card"></span><span class="charm charm-star">✦</span>
-        <span class="charm charm-sweet">♡</span><span class="charm charm-ribbon">୨୧</span>
-      </div>
-      <span class="stage-note stage-note-top"><i>✧</i> A LITTLE MAGIC</span>
-      <span class="stage-note stage-note-bottom"><i>♡</i> MADE WITH LOVE</span>
-      <div class="art-stamp">wish<br>upon<br>a star <b>✦</b></div>
-      <span class="art-spark spark-a">✧</span><span class="art-spark spark-b">✦</span>
-      <svg class="cake-art" id="cake" viewBox="0 0 440 420" role="button" tabindex="0" aria-label="Chạm bánh để thổi nến">
+      <svg class="cake-art" id="cake" viewBox="0 0 440 420" role="button" tabindex="0" aria-label="Chạm bánh để thổi nến" aria-pressed="false">
         <ellipse cx="220" cy="366" rx="155" ry="20" fill="#9a7a79" opacity=".13"/>
         <ellipse cx="220" cy="338" rx="159" ry="29" fill="#fffdfa" stroke="#d8cfc6" stroke-width="3"/>
         <path d="M76 244 Q220 217 364 244 L351 329 Q220 370 89 329Z" fill="#c7798c" stroke="#aa687b" stroke-width="3"/>
@@ -1719,9 +1770,9 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
         <g fill="#d9a5a3"><circle cx="143" cy="257" r="4"/><circle cx="184" cy="267" r="3"/><circle cx="253" cy="267" r="3"/><circle cx="299" cy="257" r="4"/></g>
         <g fill="#fff"><circle cx="166" cy="185" r="3"/><circle cx="274" cy="183" r="3"/></g>
         <rect x="171" y="115" width="13" height="48" rx="6" fill="#d6a1a7"/><rect x="214" y="105" width="13" height="58" rx="6" fill="#a6c2ce"/><rect x="256" y="115" width="13" height="48" rx="6" fill="#e5cc96"/>
-        <g class="flame"><path d="M177 111 C155 86 187 70 178 48 C208 76 202 99 177 111Z" fill="#e8bd72"/><path d="M180 104 C169 89 184 79 181 67 C197 84 190 98 180 104Z" fill="#fff2d0"/></g>
-        <g class="flame"><path d="M220 101 C198 76 230 60 221 38 C251 66 245 89 220 101Z" fill="#e8bd72"/><path d="M223 94 C212 79 227 69 224 57 C240 74 233 88 223 94Z" fill="#fff2d0"/></g>
-        <g class="flame"><path d="M262 111 C240 86 272 70 263 48 C293 76 287 99 262 111Z" fill="#e8bd72"/><path d="M265 104 C254 89 269 79 266 67 C282 84 275 98 265 104Z" fill="#fff2d0"/></g>
+        <g class="flame flame-one"><path d="M177 111 C155 86 187 70 178 48 C208 76 202 99 177 111Z" fill="#e8bd72"/><path d="M180 104 C169 89 184 79 181 67 C197 84 190 98 180 104Z" fill="#fff2d0"/></g>
+        <g class="flame flame-two"><path d="M220 101 C198 76 230 60 221 38 C251 66 245 89 220 101Z" fill="#e8bd72"/><path d="M223 94 C212 79 227 69 224 57 C240 74 233 88 223 94Z" fill="#fff2d0"/></g>
+        <g class="flame flame-three"><path d="M262 111 C240 86 272 70 263 48 C293 76 287 99 262 111Z" fill="#e8bd72"/><path d="M265 104 C254 89 269 79 266 67 C282 84 275 98 265 104Z" fill="#fff2d0"/></g>
         <path d="M220 297 C200 276 174 290 184 312 Q195 334 220 348 Q245 334 256 312 C266 290 240 276 220 297Z" fill="#f8eeeb" opacity=".92"/>
         <g fill="#fffdfa" opacity=".85"><path d="M95 302l7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/><path d="M344 298l5 9 9 5-9 5-5 9-5-9-9-5 9-5z"/></g>
       </svg>
@@ -1730,21 +1781,7 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
         <span class="chibi-bubble">Cậu sẽ có một ngày thật tuyệt! <b>♡</b></span>
         <span class="sticker-spark sticker-spark-one">✦</span><span class="sticker-spark sticker-spark-two">✧</span>
       </button>
-      <div class="chibi-sticker idol-sticker" aria-hidden="true">
-        <img src="./assets/mascots/chibi-idol-star.svg" alt="Cô bé idol chibi hai đầu với tóc tím hồng và đôi mắt sao" width="165" height="193" loading="eager" decoding="async">
-        <span class="idol-caption">shine bright!</span>
-        <span class="sticker-spark sticker-spark-three">✧</span>
-      </div>
-      <button class="hero-tiny-mascot hero-pudding" id="puddingMascot" type="button" aria-label="Chạm vào mèo pudding">
-        <img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="100" height="96" decoding="async">
-        <span class="tiny-mascot-note">pudding time ♡</span>
-      </button>
-      <button class="hero-tiny-mascot hero-cupcake" id="cupcakeMascot" type="button" aria-label="Chạm vào thỏ cupcake">
-        <img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="105" height="105" decoding="async">
-        <span class="tiny-mascot-note">sweet bunny ✧</span>
-      </button>
-      <div class="art-caption">make a wish, keep it close.</div>
-    </section>
+      </section>
   </main>
 
   <section class="birthday-panel reveal-on-scroll wrap" id="birthdayPanel" aria-labelledby="birthdayTitle">
@@ -1793,15 +1830,10 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
       <div><p class="section-label">A LITTLE ANIME TEA PARTY · 03</p><h2 id="sweetAnimeTitle">Tiệm bánh của những người bạn chibi.</h2><p class="park-subtitle">Một góc nhỏ để Sakura, cô nàng idol và hội thú bông cùng mở tiệc.</p></div>
       <span class="park-head-stamp">♡ SWEET DAY ♡</span>
     </header>
-    <div class="tea-party-stage" id="teaPartyStage">
-      <img class="tea-party-backdrop" src="./assets/illustrations/sweet-anime-tea-party-v7.svg" alt="Minh họa bánh kem nhiều tầng, macaron, dâu tây và tách trà trong khu vườn pastel" width="1000" height="430" loading="lazy" decoding="async">
-      <span class="tea-spark tea-spark-a">✦</span><span class="tea-spark tea-spark-b">✧</span><span class="tea-spark tea-spark-c">✿</span>
-      <span class="tea-petal tea-petal-a"></span><span class="tea-petal tea-petal-b"></span><span class="tea-petal tea-petal-c"></span><span class="tea-petal tea-petal-d"></span>
-      <button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Cô bé phép thuật gửi cậu một lời chúc lấp lánh! ✧" aria-label="Chạm vào cô bé phép thuật"><img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async"><span class="tea-speech">Tớ bắt được một lá bài rồi! ✧</span></button>
+    <div class="tea-party-stage" id="teaPartyStage"><button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Cô bé phép thuật gửi cậu một lời chúc lấp lánh! ✧" aria-label="Chạm vào cô bé phép thuật"><img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async"><span class="tea-speech">Tớ bắt được một lá bài rồi! ✧</span></button>
       <button class="tea-friend tea-friend-pudding" type="button" data-tea-message="Mèo pudding chia cho cậu một chiếc bánh ngọt! 🍮" aria-label="Chạm vào mèo pudding"><img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="120" height="115" loading="lazy" decoding="async"><span class="tea-speech">Pudding của tớ đâu? ♡</span></button>
       <button class="tea-friend tea-friend-idol" type="button" data-tea-message="Một lời cổ vũ từ sân khấu ngôi sao! ★" aria-label="Chạm vào chibi idol"><img src="./assets/mascots/chibi-idol-star.svg" alt="" width="140" height="165" loading="lazy" decoding="async"><span class="tea-speech">Let’s shine! ✦</span></button>
       <button class="tea-friend tea-friend-bunny" type="button" data-tea-message="Thỏ cupcake mời cậu một chiếc bánh bé xinh! 🧁" aria-label="Chạm vào thỏ cupcake"><img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="125" height="125" loading="lazy" decoding="async"><span class="tea-speech">Mời cậu một chiếc bánh!</span></button>
-      <div class="tea-party-sign">WELCOME TO THE SWEET LITTLE PARTY <span>୨୧</span></div>
       <button class="tea-party-button" id="teaPartyButton" type="button" aria-pressed="false"><span>✧</span> Mở tiệc trà bánh <span>♡</span></button>
     </div>
     <div class="dessert-play">
@@ -2558,19 +2590,21 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
       } catch(error) {notify('Không đọc được ảnh này. Hãy thử ảnh khác.')}
     }
     function burst(amount) {
-      if (document.body.classList.contains('calm-mode') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const colors = ['#e5a4c1','#b9a5dc','#f1d58c','#fffdfa'];
-      for (let i=0;i<amount;i++) {
-        const piece = document.createElement('i');
-        piece.className = 'confetti';
-        piece.style.left = (45+Math.random()*10)+'vw';
-        piece.style.top = (42+Math.random()*10)+'vh';
-        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
-        piece.style.setProperty('--x',(Math.random()*420-210)+'px');
-        piece.style.setProperty('--y',(Math.random()*-320-50)+'px');
-        piece.style.setProperty('--r',(Math.random()*500-250)+'deg');
+      if(document.body.classList.contains('calm-mode') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors=['#e5a4c1','#b9a5dc','#f1d58c','#fffdfa'];
+      const count=Math.max(0,Math.min(14,Math.floor(Number(amount)||0)));
+      const spread=Math.min(120,Math.max(60,window.innerWidth*.28));
+      for(let i=0;i<count;i++){
+        const piece=document.createElement('i');
+        piece.className='confetti';
+        piece.style.left=(50+(Math.random()*12-6))+'vw';
+        piece.style.top=(45+Math.random()*8)+'vh';
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+        piece.style.setProperty('--x',(Math.random()*spread*2-spread)+'px');
+        piece.style.setProperty('--y',(Math.random()*-220-55)+'px');
+        piece.style.setProperty('--r',(Math.random()*300-150)+'deg');
         document.body.append(piece);
-        setTimeout(()=>piece.remove(),1500);
+        window.setTimeout(()=>piece.remove(),1350);
       }
     }
     async function copyText(value,success) {
@@ -3041,8 +3075,11 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
     });
     function toggleCandles(){
       candlesOn=!candlesOn;
-      document.querySelectorAll('.flame').forEach(flame=>flame.style.opacity=candlesOn?'1':'0');
-      if(!candlesOn){burst(38);notify('Ước một điều thật đẹp nhé!')}
+      const cake=$('cake');
+      cake.classList.toggle('candles-off',!candlesOn);
+      cake.setAttribute('aria-pressed',String(!candlesOn));
+      cake.setAttribute('aria-label',candlesOn?'Chạm bánh để thổi nến':'Chạm bánh để thắp nến');
+      if(!candlesOn){burst(12);notify('Ước một điều thật đẹp nhé!');}
       else notify('Nến sáng trở lại rồi.');
     }
     $('mascotCheer').addEventListener('click',()=>{
@@ -3061,17 +3098,13 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
       window.setTimeout(()=>element.classList.remove('is-bopping'),720);
       if(message)notify(message);
       if(!document.body.classList.contains('calm-mode'))burst(8);
-    }
-    $('puddingMascot').addEventListener('click',()=>bounceMascot($('puddingMascot'),'Mèo pudding gửi cậu một chiếc bánh ngọt! 🍮'));
-    $('cupcakeMascot').addEventListener('click',()=>bounceMascot($('cupcakeMascot'),'Thỏ cupcake chúc cậu một ngày thật xinh! 🧁'));
-    document.querySelectorAll('.tea-friend').forEach(friend=>{
+    }document.querySelectorAll('.tea-friend').forEach(friend=>{
       friend.addEventListener('click',()=>{
-        friend.classList.remove('is-bopping','is-talking');
-        void friend.offsetWidth;
-        friend.classList.add('is-bopping','is-talking');
-        window.setTimeout(()=>friend.classList.remove('is-bopping','is-talking'),1150);
+        document.querySelectorAll('.tea-friend.is-talking').forEach(item=>item.classList.remove('is-talking'));
+        friend.classList.add('is-talking');
+        playTeaParty(1600);
         notify(friend.dataset.teaMessage || 'Một người bạn chibi gửi cậu lời chúc! ♡');
-        if(!document.body.classList.contains('calm-mode'))burst(8);
+        if(!document.body.classList.contains('calm-mode'))burst(4);
       });
     });
 
@@ -3121,37 +3154,34 @@ body.dark-theme .moment-link{background:#302733;border-color:#554453}body.dark-t
     const teaPartyStage=$('teaPartyStage');
     let teaPartyTimer=null;
     function resetTeaParty(){
+      window.clearTimeout(teaPartyTimer);
+      teaPartyTimer=null;
       teaPartyStage.classList.remove('is-partying');
+      document.querySelectorAll('.tea-friend.is-talking').forEach(friend=>friend.classList.remove('is-talking'));
       teaPartyButton.setAttribute('aria-pressed','false');
       teaPartyButton.innerHTML='<span>✧</span> Mở tiệc trà bánh <span>♡</span>';
     }
-    function playTeaParty(duration=2600){
+    function playTeaParty(duration=1900){
       window.clearTimeout(teaPartyTimer);
       teaPartyStage.classList.remove('is-partying');
       void teaPartyStage.offsetWidth;
       teaPartyStage.classList.add('is-partying');
+      teaPartyButton.setAttribute('aria-pressed','true');
+      teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
       teaPartyTimer=window.setTimeout(resetTeaParty,duration);
     }
     teaPartyButton.addEventListener('click',()=>{
-      const active=!teaPartyStage.classList.contains('is-partying');
-      window.clearTimeout(teaPartyTimer);
-      if(!active){resetTeaParty();return}
-      teaPartyButton.setAttribute('aria-pressed','true');
-      teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
-      playTeaParty(2800);
-      teaPartyButton.setAttribute('aria-pressed','true');
-      teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
-      burst(30);
+      if(teaPartyStage.classList.contains('is-partying')){resetTeaParty();return;}
+      playTeaParty(2100);
+      if(!document.body.classList.contains('calm-mode'))burst(8);
       notify('Hội chibi mở tiệc rồi! Chọn một món ngọt nhé. 🍓');
     });
     document.querySelectorAll('.dessert-pick').forEach(button=>{
       button.addEventListener('click',()=>{
         document.querySelectorAll('.dessert-pick').forEach(item=>item.classList.toggle('is-picked',item===button));
         $('sweetMood').textContent=button.dataset.message || 'Một món ngọt bé xinh dành riêng cho cậu!';
-        playTeaParty(2200);
-        teaPartyButton.setAttribute('aria-pressed','true');
-        teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
-        if(!document.body.classList.contains('calm-mode')) burst(10);
+        playTeaParty(1600);
+        if(!document.body.classList.contains('calm-mode'))burst(4);
       });
     });
 
