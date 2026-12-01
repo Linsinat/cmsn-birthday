@@ -6,9 +6,9 @@
  <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5f4"/><stop offset="1" stop-color="#f2c9d4"/></linearGradient>
 </defs>
 <style>
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes blink{0%,45%,49%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
-@keyframes glint{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes glint{0%,100%{opacity:.72}50%{opacity:1}}
 .bunny{transform-origin:95px 155px;animation:bob 3.2s ease-in-out infinite}.lid{transform-origin:center;animation:blink 4.5s infinite}.glint{animation:glint 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.bunny,.lid,.glint{animation:none!important}}
 </style>

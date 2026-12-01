@@ -9,9 +9,9 @@
  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <style>
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
-@keyframes hair{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
-@keyframes star{0%,100%{transform:scale(.9) rotate(-8deg);opacity:.8}50%{transform:scale(1.12) rotate(8deg);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes hair{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.6deg)}}
+@keyframes star{0%,100%{transform:scale(.96) rotate(-4deg);opacity:.78}50%{transform:scale(1.08) rotate(4deg);opacity:1}}
 @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
 .float{transform-origin:120px 250px;animation:bob 3.8s ease-in-out infinite}.backhair{transform-origin:120px 100px;animation:hair 5s ease-in-out infinite}.twinkle{transform-box:fill-box;transform-origin:center;animation:star 2.5s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 5s infinite}
 @media(prefers-reduced-motion:reduce){.float,.backhair,.twinkle,.eyes{animation:none!important}}
