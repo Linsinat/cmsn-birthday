@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">Bữa tiệc trà bánh ngọt trong khu vườn hoa anh đào</title>
+<desc id="desc">Một chiếc bánh kem nhiều tầng, macaron, dâu tây, tách trà và những cánh hoa phép thuật trên nền pastel.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8fc"/><stop offset=".5" stop-color="#f4eefe"/><stop offset="1" stop-color="#fff0e5"/></linearGradient>
+ <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdfb"/><stop offset="1" stop-color="#f7dce8"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8c9df"/><stop offset="1" stop-color="#d98eae"/></linearGradient>
+ <linearGradient id="lav" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee8fc"/><stop offset="1" stop-color="#c7b8e8"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7a7"/><stop offset="1" stop-color="#d9ae62"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<style>
+@keyframes sparkle{0%,100%{opacity:.4;transform:scale(.8) rotate(-12deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
+@keyframes petal{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(12deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}45%{opacity:.75}100%{opacity:0;transform:translateY(-18px)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:sparkle 3s ease-in-out infinite}
+.petal{transform-box:fill-box;transform-origin:center;animation:petal 4.2s ease-in-out infinite}
+.steam{animation:steam 2.3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.spark,.petal,.steam{animation:none!important}}
+</style>
+<rect x="3" y="3" width="994" height="424" rx="35" fill="url(#sky)" stroke="#edd9e8" stroke-width="3"/>
+<ellipse cx="500" cy="355" rx="372" ry="43" fill="#a98ba9" opacity=".13" filter="url(#shadow)"/>
+<path d="M52 340Q500 266 948 340V390Q500 442 52 390Z" fill="#f6e7ee" opacity=".9"/>
+<path d="M75 342Q500 292 925 342" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
+<!-- sakura cloud arch -->
+<path d="M160 314V146Q160 54 252 54H748Q840 54 840 146V314" fill="none" stroke="#e8d6ee" stroke-width="17" opacity=".75"/>
+<path d="M177 311V148Q177 72 253 72H747Q823 72 823 148V311" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
+<!-- tiered cake -->
+<g>
+ <ellipse cx="503" cy="344" rx="198" ry="22" fill="#fff" stroke="#e7d5e2" stroke-width="3"/>
+ <path d="M342 242Q503 216 664 242L648 326Q503 361 358 326Z" fill="url(#pink)" stroke="#ca8da9" stroke-width="3"/>
+ <ellipse cx="503" cy="242" rx="161" ry="27" fill="#fff8fa" stroke="#e9cdda" stroke-width="3"/>
+ <path d="M343 245Q367 220 389 245Q412 273 437 245Q462 219 487 245Q511 273 536 245Q560 219 585 245Q610 270 635 245Q655 230 663 245Q656 278 632 278Q608 299 585 277Q560 255 537 279Q511 304 486 279Q462 255 437 279Q412 303 389 279Q361 275 343 245Z" fill="#fff" stroke="#eddbe5" stroke-width="2"/>
+ <path d="M390 160Q503 141 616 160L606 241Q503 267 400 241Z" fill="url(#lav)" stroke="#b7a5d9" stroke-width="3"/>
+ <ellipse cx="503" cy="160" rx="113" ry="21" fill="#fffafc" stroke="#d8c6e8" stroke-width="3"/>
+ <path d="M390 162Q407 142 426 162Q445 184 465 162Q484 143 503 162Q523 183 543 162Q564 143 582 162Q601 180 616 162Q614 189 594 189Q575 207 555 188Q532 169 513 190Q491 211 470 189Q449 169 430 190Q407 201 396 183Z" fill="#fff" stroke="#e8ddeb" stroke-width="2"/>
+ <path d="M438 100Q503 86 568 100L562 159Q503 175 444 159Z" fill="url(#cake)" stroke="#dfc1d7" stroke-width="3"/>
+ <ellipse cx="503" cy="100" rx="65" ry="16" fill="#fff" stroke="#ead8e7" stroke-width="2.5"/>
+ <path d="M442 101Q452 84 465 101Q478 117 491 101Q504 83 518 101Q531 117 544 101Q559 84 565 101Q560 120 546 120Q532 136 517 121Q502 106 489 121Q475 135 460 120Q447 118 442 101Z" fill="#fff" stroke="#ead8e7" stroke-width="2"/>
+ <path d="M503 72Q489 57 483 66Q479 79 503 89Q527 79 523 66Q517 57 503 72Z" fill="#e89fbd" stroke="#c87c9f" stroke-width="2"/>
+ <path d="M502 67Q497 45 510 37" fill="none" stroke="#8eaa85" stroke-width="4" stroke-linecap="round"/>
+ <path d="M509 44Q527 35 535 43Q526 56 510 51Z" fill="#9cbf9b"/>
+ <g fill="#e6aac3"><circle cx="408" cy="256" r="5"/><circle cx="458" cy="270" r="4"/><circle cx="548" cy="269" r="4"/><circle cx="602" cy="254" r="5"/></g>
+ <g fill="#c8b8e5"><circle cx="457" cy="174" r="4"/><circle cx="548" cy="174" r="4"/></g>
+ <g fill="#f2d58b"><path d="M503 200l6 11 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z"/></g>
+</g>
+<!-- tea cup -->
+<g>
+ <ellipse cx="786" cy="326" rx="88" ry="14" fill="#c7a8c4" opacity=".18"/>
+ <path d="M722 245Q789 258 856 245L843 316Q789 340 735 316Z" fill="#fff8fc" stroke="#d8bdd9" stroke-width="4"/>
+ <path d="M850 260Q908 243 904 283Q898 316 845 304" fill="none" stroke="#d8bdd9" stroke-width="12"/>
+ <path d="M737 255Q789 266 841 255" fill="none" stroke="#f0c3d8" stroke-width="6"/>
+ <path d="M758 280q28-21 56 0q-28 23-56 0Z" fill="#edb7d0" opacity=".8"/>
+ <path d="M769 229q-13-17 0-31M789 226q-12-18 2-34M808 229q-8-15 6-25" fill="none" stroke="#c5a5c9" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+ <path d="M769 300q20 15 40 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- macarons -->
+<g>
+ <ellipse cx="213" cy="319" rx="51" ry="10" fill="#b69bb1" opacity=".15"/>
+ <rect x="172" y="272" width="83" height="27" rx="13" fill="#eab4d0" stroke="#c889aa" stroke-width="3"/>
+ <rect x="168" y="291" width="91" height="27" rx="13" fill="#fff1f6" stroke="#e2bdd0" stroke-width="3"/>
+ <path d="M172 291q42 13 83 0" fill="none" stroke="#fff" stroke-width="4"/>
+ <rect x="174" y="245" width="79" height="27" rx="13" fill="#c9b9e8" stroke="#a695cd" stroke-width="3"/>
+ <path d="M179 266q34 10 69 0" fill="none" stroke="#efeaff" stroke-width="4"/>
+</g>
+<!-- strawberry -->
+<g>
+ <path d="M885 185Q924 170 949 201Q959 241 913 277Q868 244 879 205Z" fill="#e98da5" stroke="#c96e89" stroke-width="3"/>
+ <path d="M912 189Q898 168 886 177Q899 197 914 196Q924 173 943 178Q941 195 917 199" fill="#8fb48e" stroke="#759a79" stroke-width="2"/>
+ <g fill="#ffe8ad"><ellipse cx="897" cy="214" rx="3" ry="5"/><ellipse cx="925" cy="218" rx="3" ry="5"/><ellipse cx="910" cy="239" rx="3" ry="5"/><ellipse cx="936" cy="240" rx="3" ry="5"/><ellipse cx="887" cy="238" rx="3" ry="5"/></g>
+</g>
+<!-- tiny cookies -->
+<g fill="#edc98d" stroke="#d5a969" stroke-width="2">
+ <circle cx="285" cy="337" r="22"/><circle cx="718" cy="342" r="18"/>
+</g>
+<g fill="#a9778e"><circle cx="278" cy="331" r="3"/><circle cx="291" cy="345" r="3"/><circle cx="284" cy="347" r="2.5"/><circle cx="713" cy="339" r="3"/><circle cx="723" cy="347" r="2.5"/></g>
+<!-- floating magic sparkles and petals -->
+<g class="spark" fill="#d7b15f"><path d="M280 95l7 14 15 3-11 10 3 15-14-7-14 7 3-15-11-10 15-3Z"/><path d="M730 104l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2Z"/></g>
+<g class="petal" fill="#e9a9c4"><path d="M324 150Q305 127 325 116Q344 121 335 146Q360 132 369 150Q365 171 338 158Q350 183 329 190Q308 184 321 159Q298 174 289 155Q295 135 324 150Z"/><path d="M678 192Q660 169 680 158Q699 163 690 188Q715 174 724 192Q720 213 693 200Q705 225 684 232Q663 226 676 201Q653 216 644 197Q650 177 678 192Z"/></g>
+<g class="spark" fill="#fff"><path d="M122 135l5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/><path d="M836 126l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><circle cx="380" cy="62" r="4"/><circle cx="623" cy="69" r="3"/></g>
+</svg>
