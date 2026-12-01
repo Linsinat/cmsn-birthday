@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" role="img" aria-labelledby="t d">
+<title id="t">Micro sân khấu ánh sao</title><desc id="d">Một chiếc micro hồng trên sân khấu nhỏ với trái tim và những ngôi sao lấp lánh.</desc>
+<defs>
+ <linearGradient id="mic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9ea"/><stop offset=".55" stop-color="#d995bd"/><stop offset="1" stop-color="#9c80c2"/></linearGradient>
+ <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7e7fa"/><stop offset="1" stop-color="#d8c9ef"/></linearGradient>
+</defs>
+<style>
+@keyframes pulse{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.star{transform-origin:center;animation:pulse 2s ease-in-out infinite}.micro{transform-origin:100px 92px;animation:sway 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.star,.micro{animation:none!important}}
+</style>
+<ellipse cx="100" cy="168" rx="69" ry="10" fill="#987aa9" opacity=".13"/>
+<path d="M25 144Q100 120 175 144v16q-75 24-150 0Z" fill="url(#stage)" stroke="#c0a9d7" stroke-width="2"/>
+<path d="M48 147l-11-44M152 147l11-44" stroke="#e7b9d5" stroke-width="3" opacity=".7"/>
+<g class="micro">
+ <path d="M99 105l-28 45" stroke="#bd91b9" stroke-width="9" stroke-linecap="round"/>
+ <rect x="82" y="40" width="39" height="75" rx="19" transform="rotate(28 101 77)" fill="url(#mic)" stroke="#a875a6" stroke-width="3"/>
+ <path d="M88 55q12-8 27 4M84 65q14-7 30 5M82 76q14-6 29 5" stroke="#fff5fb" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ <path d="M72 145q-7 13 5 17q12 3 18-11" fill="none" stroke="#a77ba9" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M100 123q-12-17-25-6q-12 14 25 40q37-26 25-40q-13-11-25 6Z" fill="#f4c5dc" stroke="#c987b4" stroke-width="2"/>
+<g class="star" fill="#f2d17d" stroke="#c69c53" stroke-width="1.5">
+ <path d="M44 34l5 11 12 2-9 8 2 12-10-6-11 6 3-12-9-8 12-2Z"/>
+ <path d="M153 53l4 8 9 2-7 6 2 9-8-4-8 4 2-9-7-6 9-2Z"/>
+ <path d="M145 119l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>
+</g>
+<g fill="#fff"><circle cx="69" cy="25" r="3"/><circle cx="133" cy="28" r="2.5"/><circle cx="29" cy="112" r="2.5"/></g>
+</svg>
