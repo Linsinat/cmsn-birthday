@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" role="img" aria-labelledby="t d">
+<title id="t">Thẻ phép thuật hoa sao</title><desc id="d">Một tấm thẻ trang trí nguyên bản với hoa anh đào, ngôi sao và đôi cánh nhỏ.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaff"/><stop offset=".55" stop-color="#f4eafa"/><stop offset="1" stop-color="#fbe5ef"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset="1" stop-color="#d4a653"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes pulse{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.13)}}
+.card{transform-origin:90px 110px;animation:float 4.2s ease-in-out infinite}.star{transform-origin:90px 103px;animation:pulse 2.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.card,.star{animation:none!important}}
+</style>
+<g class="card" filter="url(#glow)">
+ <rect x="22" y="13" width="136" height="194" rx="19" fill="#bfa9d6" opacity=".22"/>
+ <rect x="27" y="9" width="126" height="194" rx="17" fill="url(#paper)" stroke="#c9acd8" stroke-width="2.4"/>
+ <rect x="35" y="17" width="110" height="178" rx="12" fill="none" stroke="#e2c7df" stroke-width="1.6"/>
+ <path d="M90 26v12M90 164v15M43 105h12M125 105h12" stroke="#d4ad72" stroke-width="2" stroke-linecap="round"/>
+ <g fill="#e6aac4" opacity=".94">
+  <path d="M50 47q-10-12 1-17q10 2 4 14q11-9 15 0q-1 11-15 7q9 10 0 15q-12-2-7-15q-10 8-15-1q2-10 17-3Z"/>
+  <path d="M130 154q-8-10 1-15q9 2 4 12q10-7 13 1q-1 9-13 6q8 9 0 13q-10-2-6-13q-9 7-13-1q2-9 14-3Z"/>
+ </g>
+ <g class="star" fill="url(#gold)" stroke="#c99d55" stroke-width="2" stroke-linejoin="round">
+  <path d="M90 58l11 23 25 4-18 17 4 25-22-12-22 12 4-25-18-17 25-4Z"/>
+ </g>
+ <path d="M62 139q28-15 56 0M67 150q23-10 46 0" fill="none" stroke="#c5acd8" stroke-width="2" stroke-linecap="round"/>
+ <g fill="#fff" opacity=".95"><circle cx="51" cy="81" r="2.8"/><circle cx="128" cy="69" r="2.8"/><circle cx="116" cy="176" r="2"/></g>
+ <path d="M90 26l4 7-4 7-4-7Z" fill="#d6b16d"/>
+</g>
+</svg>
