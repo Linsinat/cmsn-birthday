@@ -17,7 +17,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   
 
 
@@ -793,6 +793,100 @@ body.calm-mode .art-stage:before{animation:none}
 }
 </style>
 
+<style id="birthday-sakura-redesign">
+:root{
+  --candy-rose:#e9a9bd;--candy-pink:#f8e3eb;--candy-lilac:#d9d1f0;
+  --candy-cream:#fff7ed;--candy-ink:#594553;--candy-gold:#d9b66f;
+}
+body{font-family:"Quicksand",var(--sans)}
+.topbar{border-bottom-color:rgba(222,190,204,.55)}
+.wordmark .mark{border-radius:15px 15px 15px 5px;background:linear-gradient(145deg,#fff,#fff2f7);box-shadow:0 8px 22px rgba(205,140,166,.15)}
+.hero{gap:clamp(26px,4vw,56px);padding-top:48px}
+.hero-copy{max-width:590px}
+.eyebrow{letter-spacing:.2em}
+h1{font-size:clamp(48px,5.8vw,76px);line-height:1.08}
+.button,.moment-link,.top-btn{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s,border-color .24s,background .24s}
+.button-main{background:linear-gradient(135deg,#c77f99,#b86e8d);box-shadow:0 4px 0 #9f5e79,0 10px 24px rgba(184,110,141,.12)}
+.button-main:hover{background:linear-gradient(135deg,#d28da6,#c17a98);box-shadow:0 5px 0 #9f5e79,0 14px 28px rgba(184,110,141,.2)}
+.art-stage{min-height:450px}
+.art-disc{background:radial-gradient(circle at 32% 25%,#fff 0 8%,transparent 8.5%),linear-gradient(145deg,#f6e8ef,#ece7f7 54%,#fff1dd)}
+.art-stage:after{content:"";position:absolute;inset:9% 4%;border:1px solid rgba(212,164,188,.22);border-radius:50%;pointer-events:none;animation:orbitPulse 7s ease-in-out infinite}
+@keyframes orbitPulse{50%{transform:scale(1.035);opacity:.5}}
+.anime-charms .charm-card{background:linear-gradient(145deg,#fffaff,#e8e1f8);border-color:#d7c5e9}
+.charm-card:before{content:"✧";color:#a88ac8}
+.charm-star{background:radial-gradient(circle,#fff 0 20%,#f6c9dc 21% 52%,rgba(255,255,255,.3) 53%);box-shadow:0 0 28px rgba(230,161,190,.32)}
+.charm-sweet{background:linear-gradient(145deg,#fffaf4,#ffe8e8);color:#c7839a}
+.charm-ribbon{color:#bd8caf;text-shadow:0 5px 14px rgba(189,140,175,.22)}
+.birthday-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);gap:22px;margin:4px auto 42px;padding:clamp(22px,3vw,34px);overflow:hidden;border:1px solid rgba(230,204,214,.85);border-radius:26px;background:linear-gradient(120deg,rgba(255,253,251,.96),rgba(255,246,249,.94) 55%,rgba(246,242,255,.94));box-shadow:0 18px 48px rgba(100,70,90,.075)}
+.birthday-panel:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-90px;top:-150px;border-radius:50%;background:rgba(236,204,225,.35);filter:blur(5px)}
+.birthday-copy{min-width:0}
+.birthday-kicker{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:#b27b94;font-size:9px;font-weight:900;letter-spacing:.18em}
+.birthday-kicker span{font-size:15px}
+.birthday-title{margin:0;color:#5c4857;font:600 clamp(25px,3vw,35px)/1.2 var(--serif);letter-spacing:-.025em}
+.birthday-subtitle{margin:9px 0 16px;color:#97858f;font-size:12px;line-height:1.7}
+.birthday-date-line{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.birthday-calendar{width:48px;height:48px;display:grid;place-items:center;border:1px solid #ead0dc;border-radius:15px;background:linear-gradient(145deg,#fff,#fff0f5);color:#bd7895;font-size:23px;box-shadow:0 7px 18px rgba(195,133,159,.12)}
+.birthday-date-text{display:flex;flex-direction:column;gap:3px}
+.birthday-date-text small{color:#ad96a1;font-size:9px;font-weight:800;letter-spacing:.13em}
+.birthday-date-text strong{color:#705868;font:600 17px var(--serif)}
+.birthday-age{margin-left:auto;padding:7px 11px;border:1px solid #eadce9;border-radius:999px;background:rgba(255,255,255,.7);color:#95779d;font-size:10px;font-weight:800}
+.birthday-count-wrap{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px;border:1px solid rgba(232,211,223,.9);border-radius:20px;background:rgba(255,255,255,.66)}
+.countdown-caption{margin:0 0 12px;color:#a17e91;font-size:9px;font-weight:900;letter-spacing:.16em;text-align:center}
+.birthday-countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.count-unit{min-width:0;padding:12px 6px;border:1px solid #f0e1e8;border-radius:14px;background:linear-gradient(160deg,#fff,#fff7fa);text-align:center}
+.count-unit strong{display:block;color:#9f6c88;font:600 clamp(22px,3vw,30px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.count-unit small{display:block;margin-top:5px;color:#b49ca9;font-size:8px;font-weight:900;letter-spacing:.12em}
+.birthday-favorites{grid-column:1/-1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(228,204,216,.75)}
+.favorites-label{margin-right:3px;color:#a68d9b;font-size:9px;font-weight:900;letter-spacing:.14em}
+.favorite-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #eee0e7;border-radius:999px;background:rgba(255,255,255,.74);color:#806c7b;font-size:10px;font-weight:700}
+.favorite-chip span{font-size:14px}
+.favorite-chip.sakura span{color:#d58ca8}.favorite-chip.idol span{color:#c99c53}.favorite-chip.sweets span{color:#c9859a}
+.birthday-panel.is-unset .birthday-count-wrap{background:rgba(255,255,255,.45)}
+.birthday-panel.is-unset .count-unit strong{font-size:19px}
+.moments{padding-top:4px}
+.moments-head{margin-bottom:18px}
+.moment-link{border-radius:19px;background:rgba(255,253,252,.9)}
+.moment-link:hover{box-shadow:0 13px 28px rgba(160,111,139,.12)}
+.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+body.dark-theme .birthday-panel{background:linear-gradient(120deg,rgba(48,39,51,.97),rgba(58,42,58,.96) 55%,rgba(43,41,62,.96));border-color:#655063;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+body.dark-theme .birthday-title,body.dark-theme .birthday-date-text strong{color:#f1e3ec}
+body.dark-theme .birthday-subtitle,body.dark-theme .birthday-date-text small{color:#c5afbd}
+body.dark-theme .birthday-calendar{background:#493542;border-color:#765669;color:#f1bfd2}
+body.dark-theme .birthday-age{background:#403443;border-color:#6c566c;color:#e0c1dc}
+body.dark-theme .birthday-count-wrap{background:rgba(36,30,40,.45);border-color:#695368}
+body.dark-theme .count-unit{background:#403443;border-color:#6a5266}
+body.dark-theme .count-unit strong{color:#efbad0}
+body.dark-theme .count-unit small,body.dark-theme .countdown-caption,body.dark-theme .favorites-label{color:#c5a8bc}
+body.dark-theme .favorite-chip{background:#403443;border-color:#6a5266;color:#e7d7e2}
+body.dark-theme .birthday-favorites{border-color:#5b4859}
+@media(max-width:760px){
+ .birthday-panel{grid-template-columns:1fr;gap:15px;margin-bottom:30px;padding:20px}
+ .birthday-count-wrap{padding:14px}
+ .birthday-favorites{gap:7px}
+ .favorites-label{width:100%}
+ .favorite-chip{font-size:9px;padding:7px 9px}
+ .birthday-age{margin-left:0}
+ .hero{grid-template-columns:1fr;min-height:unset;padding-top:34px;gap:0}
+ .hero-copy{order:1}
+ .art-stage{order:2;min-height:330px;margin-top:5px}
+ .art-disc{width:min(76vw,350px)}
+ h1{font-size:clamp(43px,12vw,64px)}
+}
+@media(max-width:430px){
+ .birthday-panel{border-radius:21px}
+ .birthday-title{font-size:27px}
+ .count-unit{padding:10px 3px}
+ .count-unit strong{font-size:24px}
+ .art-stage{min-height:290px}
+ .charm-card{left:0;top:13%}
+ .charm-star{right:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal-on-scroll,.reveal-on-scroll.is-visible{opacity:1;transform:none;transition:none}
+ .art-stage:after{animation:none}
+}
+</style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -856,7 +950,34 @@ body.calm-mode .art-stage:before{animation:none}
     </section>
   </main>
 
-  <section class="moments wrap">
+  <section class="birthday-panel wrap reveal-on-scroll" id="birthdayPanel" aria-labelledby="birthdayTitle">
+    <div class="birthday-copy">
+      <p class="birthday-kicker"><span>✿</span> A LITTLE BIRTHDAY NOTE</p>
+      <h2 class="birthday-title" id="birthdayTitle">Ngày đặc biệt của cậu</h2>
+      <p class="birthday-subtitle">Một ngày xứng đáng được đánh dấu bằng bánh ngọt, hoa anh đào và thật nhiều ánh sao.</p>
+      <div class="birthday-date-line">
+        <span class="birthday-calendar" aria-hidden="true">♡</span>
+        <span class="birthday-date-text"><small>NGÀY SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
+        <span class="birthday-age" id="birthdayAge" hidden></span>
+      </div>
+    </div>
+    <div class="birthday-count-wrap">
+      <p class="countdown-caption" id="countdownCaption">ĐẾM NGƯỢC ĐẾN NGÀY ĐẶC BIỆT</p>
+      <div class="birthday-countdown" id="birthdayCountdown" aria-live="polite">
+        <div class="count-unit"><strong id="countDays">—</strong><small>NGÀY</small></div>
+        <div class="count-unit"><strong id="countHours">—</strong><small>GIỜ</small></div>
+        <div class="count-unit"><strong id="countMinutes">—</strong><small>PHÚT</small></div>
+      </div>
+    </div>
+    <div class="birthday-favorites" aria-label="Những điều cậu ấy yêu thích">
+      <span class="favorites-label">A FEW FAVORITE THINGS</span>
+      <span class="favorite-chip sakura"><span>✿</span> Sakura · Thủ lĩnh thẻ bài</span>
+      <span class="favorite-chip idol"><span>✦</span> Ai Hoshino · Oshi no Ko</span>
+      <span class="favorite-chip sweets"><span>♡</span> Tiệm bánh & đồ ngọt</span>
+    </div>
+  </section>
+
+  <section class="moments wrap reveal-on-scroll">
     <div class="moments-head">
       <div class="section-label">THE LITTLE THINGS</div>
       <div class="section-side">chọn một điều để mở ♡</div>
@@ -987,6 +1108,7 @@ body.calm-mode .art-stage:before{animation:none}
     <section class="editor-section active" id="wordsSection">
       <div class="editor-grid">
         <div class="field"><label for="editRecipient">Tên người nhận</label><input id="editRecipient" maxlength="40" placeholder="Tên hoặc biệt danh"></div>
+        <div class="field"><label for="editBirthday">Ngày / tháng / năm sinh</label><input id="editBirthday" type="date" max="2100-12-31" aria-describedby="birthdayHelp"><span class="helper" id="birthdayHelp">Ngày này được dùng để hiển thị ngày sinh và đếm ngược; sẽ đi kèm link thiệp khi chia sẻ.</span></div>
         <div class="field"><label for="editHeadline">Tiêu đề chính</label><textarea id="editHeadline" rows="2" maxlength="90" placeholder="Mỗi dòng là một hàng tiêu đề."></textarea></div>
         <div class="field full"><label for="editIntro">Lời mở đầu trên trang</label><textarea id="editIntro" maxlength="450" placeholder="Viết vài dòng mở đầu..."></textarea></div>
         <div class="field full"><label for="editLetter">Lời nhắn riêng</label><textarea class="letter-input" id="editLetter" maxlength="4000" placeholder="Viết điều cậu thực sự muốn nói. Xuống dòng để chia đoạn."></textarea><span class="helper">Đây là nội dung hiện ra khi người nhận mở thư. Không có mẫu bắt buộc — cứ viết theo giọng của cậu.</span></div>
@@ -1113,6 +1235,7 @@ body.calm-mode .art-stage:before{animation:none}
       intro:'Mong hôm nay sẽ có thật nhiều điều dịu dàng tìm đến cậu — một ngày vui, vài bất ngờ nhỏ và những khoảnh khắc đáng nhớ.',
       letter:'Chúc mừng sinh nhật cậu.\n\nTớ mong hôm nay sẽ là một ngày thật vui, có những điều bất ngờ nho nhỏ và những người cậu quý ở bên.\n\nBước sang tuổi mới, mong cậu có thêm nhiều cơ hội để làm điều mình thích, đủ can đảm thử những điều mới và đủ kiên nhẫn với những ngày chưa thật suôn sẻ. Đừng quên dành cho bản thân một chút dịu dàng nữa nhé.\n\nCảm ơn vì đã là cậu. Chúc cậu một tuổi mới thật đáng nhớ. ♡',
       signature:'Thương mến, ♡',
+      birthday:'',
       photoUrls:['','','','','',''],
       photoCaptions:['một ngày đáng nhớ','một khoảnh khắc vui','một điều thân thương','những ngày bình thường','một tấm hình muốn giữ','một kỷ niệm nữa'],
       musicTracks:[
@@ -1158,6 +1281,13 @@ body.calm-mode .art-stage:before{animation:none}
         intro:String(data.intro || '').slice(0,450),
         letter:String(data.letter || '').slice(0,4000),
         signature:String(data.signature || '').slice(0,80),
+        birthday:(()=>{
+          const value=String(data.birthday || '');
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+          const [year,month,day]=value.split('-').map(Number);
+          const check=new Date(year,month-1,day);
+          return check.getFullYear()===year && check.getMonth()===month-1 && check.getDate()===day ? value : '';
+        })(),
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
         photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
         musicTracks:cleanMusicTracks(
@@ -1246,7 +1376,47 @@ body.calm-mode .art-stage:before{animation:none}
       $('letterBody').textContent = config.letter;
       $('signature').textContent = config.signature;
       document.title = config.recipient ? 'Một ngày dành cho ' + config.recipient + ' ♡' : 'A little day';
+      renderBirthday();
       renderGallery();
+    }
+    function renderBirthday() {
+      const panel=$('birthdayPanel');
+      const dateText=$('birthdayDateText');
+      const ageLabel=$('birthdayAge');
+      const caption=$('countdownCaption');
+      const birthday=String(config.birthday || '');
+      if(!birthday){
+        panel.classList.add('is-unset');
+        dateText.textContent='Đang chờ ngày sinh';
+        ageLabel.hidden=true;
+        caption.textContent='ĐIỀN NGÀY SINH ĐỂ MỞ ĐẾM NGƯỢC';
+        $('countDays').textContent='—';
+        $('countHours').textContent='—';
+        $('countMinutes').textContent='—';
+        return;
+      }
+      const [year,month,day]=birthday.split('-').map(Number);
+      const birth=new Date(year,month-1,day);
+      if(birth.getFullYear()!==year || birth.getMonth()!==month-1 || birth.getDate()!==day) return;
+      panel.classList.remove('is-unset');
+      dateText.textContent=new Intl.DateTimeFormat('vi-VN',{day:'numeric',month:'long',year:'numeric'}).format(birth);
+      const now=new Date();
+      let age=now.getFullYear()-year;
+      const hadBirthday=now.getMonth()+1>month || (now.getMonth()+1===month && now.getDate()>=day);
+      if(!hadBirthday) age--;
+      if(age>=0 && age<130){ageLabel.hidden=false;ageLabel.textContent='Tuổi '+age}
+      else ageLabel.hidden=true;
+      const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      let next=new Date(now.getFullYear(),month-1,day);
+      if(next<today) next=new Date(now.getFullYear()+1,month-1,day);
+      const diff=Math.max(0,next.getTime()-now.getTime());
+      const days=Math.floor(diff/86400000);
+      const hours=Math.floor((diff%86400000)/3600000);
+      const minutes=Math.floor((diff%3600000)/60000);
+      $('countDays').textContent=String(days).padStart(2,'0');
+      $('countHours').textContent=String(hours).padStart(2,'0');
+      $('countMinutes').textContent=String(minutes).padStart(2,'0');
+      caption.textContent=days===0 && hours===0 && minutes===0 ? 'HÔM NAY LÀ NGÀY ĐẶC BIỆT ♡' : 'CÒN LẠI ĐẾN SINH NHẬT';
     }
     function renderGallery() {
       const main = $('galleryMain');
@@ -1357,6 +1527,7 @@ body.calm-mode .art-stage:before{animation:none}
     }
     function fillEditor() {
       $('editRecipient').value = config.recipient;
+      $('editBirthday').value = config.birthday || '';
       $('editHeadline').value = config.headline;
       $('editIntro').value = config.intro;
       $('editLetter').value = config.letter;
@@ -1425,6 +1596,7 @@ body.calm-mode .art-stage:before{animation:none}
         intro:$('editIntro').value.trim(),
         letter:$('editLetter').value.trim(),
         signature:$('editSignature').value.trim(),
+        birthday:$('editBirthday').value,
         photoUrls:urls,
         photoCaptions:Array.from(document.querySelectorAll('[data-photo-caption]'),input=>input.value.trim()),
         musicTracks:config.musicTracks,
@@ -1901,7 +2073,22 @@ body.calm-mode .art-stage:before{animation:none}
 
     loadState();
     render();
+    setInterval(renderBirthday,60000);
     initializePlaylist();
+
+    // Reveal secondary sections as they enter the viewport; keep content visible if unsupported.
+    const revealItems=document.querySelectorAll('.reveal-on-scroll');
+    if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const revealObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },{threshold:.12});
+      revealItems.forEach(item=>revealObserver.observe(item));
+    }else revealItems.forEach(item=>item.classList.add('is-visible'));
     try { setCalmMode(localStorage.getItem('a-little-day-calm-mode')==='1'); } catch(error) { setCalmMode(false); }
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
