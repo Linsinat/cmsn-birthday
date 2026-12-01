@@ -1328,6 +1328,8 @@ h1 em{color:#bd7188}
     const audioEngine = $('audioEngine');
     let playlist = [];
     let currentTrack = -1;
+    let shuffleEnabled = false;
+    let repeatOneEnabled = false;
     audioEngine.volume = 0.78;
     function clock(value) {
       if (!Number.isFinite(value) || value < 0) return '0:00';
