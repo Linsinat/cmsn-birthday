@@ -1446,6 +1446,102 @@ body.dark-theme .dessert-pick:hover,body.dark-theme .dessert-pick.is-picked{back
 body.calm-mode .tea-friend,body.calm-mode .tea-spark,body.calm-mode .tea-petal{animation:none!important}
 body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important}
 </style>
+<style id="kawaii-visual-priority-v8">
+/* Image-led anime opening: give the custom chibi and dessert art visual priority. */
+.art-stage{isolation:isolate}
+.hero-sweet-orbit{position:absolute;z-index:1;width:min(118%,570px);height:auto;max-width:none;aspect-ratio:1;object-fit:contain;pointer-events:none;opacity:.76;filter:drop-shadow(0 7px 15px rgba(188,132,172,.12));animation:heroOrbitFloat 15s ease-in-out infinite}
+.art-disc{z-index:0;opacity:.88}
+.cake-art{z-index:3;width:min(86%,390px);filter:drop-shadow(0 24px 23px rgba(91,65,77,.18))}
+.art-stamp{z-index:5}
+.magical-sticker{z-index:8;width:clamp(106px,12vw,146px);left:-2%;bottom:0}
+.idol-sticker{z-index:8;width:clamp(94px,10vw,124px);right:-1%;bottom:0}
+.hero-tiny-mascot{position:absolute;z-index:7;width:clamp(70px,8vw,96px);padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 11px rgba(111,77,104,.16));-webkit-tap-highlight-color:transparent}
+.hero-tiny-mascot img{display:block;width:100%;height:auto;pointer-events:none}
+.hero-pudding{left:2%;top:9%;animation:tinyFloat 4.4s ease-in-out infinite}
+.hero-cupcake{right:4%;top:12%;animation:tinyFloat 5s -1.3s ease-in-out infinite}
+.tiny-mascot-note{position:absolute;left:50%;top:-14px;transform:translate(-50%,6px) rotate(-4deg);padding:5px 7px;border:1px solid #ead5e5;border-radius:999px;background:rgba(255,252,255,.95);color:#9c7896;font:italic 8px var(--serif);white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s}
+.hero-tiny-mascot:hover .tiny-mascot-note,.hero-tiny-mascot:focus-visible .tiny-mascot-note,.hero-tiny-mascot.is-bopping .tiny-mascot-note{opacity:1;transform:translate(-50%,0) rotate(-4deg)}
+.hero-tiny-mascot.is-bopping{animation:mascotPop .65s cubic-bezier(.2,.8,.3,1)}
+.hero-tiny-mascot:focus-visible{outline:2px solid #c58ab0;outline-offset:4px;border-radius:22px}
+.tea-friend{border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tea-friend:focus-visible{outline:2px solid #bd87ad;outline-offset:4px;border-radius:20px}
+.tea-friend:hover .tea-speech,.tea-friend:focus-visible .tea-speech,.tea-friend.is-talking .tea-speech{opacity:1;transform:translate(-50%,0) scale(1)}
+.tea-friend.is-bopping{animation:mascotPop .65s cubic-bezier(.2,.8,.3,1)}
+.tea-party-stage{min-height:380px}
+.tea-party-backdrop{object-position:center 54%}
+.tea-friend-sakura{width:clamp(120px,15vw,170px);left:2%;bottom:12px}
+.tea-friend-pudding{width:clamp(88px,11vw,126px);left:24%;bottom:8px}
+.tea-friend-idol{width:clamp(110px,14vw,158px);right:20%;bottom:12px}
+.tea-friend-bunny{width:clamp(104px,13vw,148px);right:2%;bottom:7px}
+.tea-party-stage.is-partying .tea-friend{animation:partyBounce .78s cubic-bezier(.3,.7,.3,1) 3}
+.world-card{min-height:360px;grid-template-columns:minmax(0,.82fr) minmax(170px,1.18fr);padding:25px 22px}
+.magic-display,.idol-stage{min-height:292px}
+.magic-flip{width:150px;height:202px}
+.magic-card-front img{width:120px;height:148px}
+.idol-stage-chibi{width:clamp(130px,15vw,175px);max-height:224px}
+.idol-mic-charm{width:105px;height:100px}
+.sweet-bar{min-height:112px;padding:14px 24px}
+.sweet-bar>img{width:94px;height:94px;flex-basis:94px}
+.sweet-copy>b{font-size:18px}
+.sweet-treats span{width:39px;height:39px;font-size:20px}
+.dessert-pick{width:59px;min-height:64px}
+.dessert-pick>span{font-size:24px}
+.dessert-pick small{font-size:8px}
+@keyframes heroOrbitFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes tinyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes mascotPop{0%,100%{transform:translateY(0) scale(1) rotate(0)}32%{transform:translateY(-13px) scale(1.13) rotate(-8deg)}68%{transform:translateY(-4px) scale(1.06) rotate(7deg)}}
+body.dark-theme .tiny-mascot-note{background:#433346;border-color:#785d74;color:#f0d4e8}
+@media(max-width:760px){
+ .hero-sweet-orbit{width:min(112%,390px);opacity:.7}
+ .cake-art{width:min(82%,285px)}
+ .magical-sticker{width:78px;left:0;bottom:5px}
+ .idol-sticker{width:73px;right:0;bottom:5px}
+ .hero-pudding{left:1%;top:6%;width:64px}
+ .hero-cupcake{right:1%;top:7%;width:66px}
+ .tiny-mascot-note{font-size:6px;top:-11px;padding:4px 5px}
+ .tea-party-stage{min-height:300px}
+ .tea-friend-sakura{left:0;width:clamp(82px,21vw,120px);bottom:10px}
+ .tea-friend-pudding{left:24%;width:clamp(64px,17vw,92px);bottom:6px}
+ .tea-friend-idol{right:19%;width:clamp(80px,20vw,114px);bottom:10px}
+ .tea-friend-bunny{right:0;width:clamp(73px,18vw,103px);bottom:5px}
+ .world-card{min-height:300px;grid-template-columns:minmax(0,.92fr) minmax(145px,1.08fr);padding:18px 15px}
+ .magic-display,.idol-stage{min-height:255px}
+ .magic-flip{width:120px;height:164px}
+ .magic-card-front img{width:94px;height:116px}
+ .idol-stage-chibi{width:clamp(110px,34vw,145px)}
+ .idol-mic-charm{width:78px;height:76px}
+ .sweet-bar{min-height:90px}
+ .sweet-bar>img{width:66px;height:66px;flex-basis:66px}
+ .sweet-copy>b{font-size:13px}
+ .sweet-treats span{width:26px;height:26px;font-size:14px}
+ .dessert-pick{width:calc(25% - 5px);min-height:57px}
+ .dessert-pick>span{font-size:20px}
+}
+@media(max-width:460px){
+ .hero-sweet-orbit{width:112%}
+ .hero-pudding{width:54px;left:0;top:7%}
+ .hero-cupcake{width:56px;right:0;top:8%}
+ .magical-sticker{width:64px;left:-3px;bottom:5px}
+ .idol-sticker{width:61px;right:-3px;bottom:5px}
+ .tea-party-stage{min-height:255px}
+ .tea-friend-sakura{width:78px;left:0}
+ .tea-friend-pudding{width:58px;left:23%}
+ .tea-friend-idol{width:73px;right:18%}
+ .tea-friend-bunny{width:66px;right:0}
+ .world-card{grid-template-columns:minmax(0,1fr) 116px;padding:15px 11px}
+ .magic-display,.idol-stage{min-height:222px}
+ .magic-flip{width:104px;height:145px}
+ .magic-card-front img{width:80px;height:99px}
+ .idol-stage-chibi{width:105px}
+ .idol-mic-charm{width:61px;height:60px}
+ .sweet-bar>img{width:53px;height:53px;flex-basis:53px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-sweet-orbit,.hero-tiny-mascot,.tea-friend{animation:none!important}
+}
+body.calm-mode .hero-sweet-orbit,body.calm-mode .hero-tiny-mascot{animation:none!important}
+body.calm-mode .tea-friend{animation:none!important}
+</style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -1486,6 +1582,7 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
     </section>
     <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
       <div class="art-halo"></div>
+      <img class="hero-sweet-orbit" src="./assets/illustrations/sakura-sweet-orbit-v8.svg" alt="" aria-hidden="true" width="620" height="620" decoding="async">
       <div class="art-disc"></div>
       <div class="art-orbit art-orbit-one"></div>
       <div class="art-orbit art-orbit-two"></div>
@@ -1525,6 +1622,14 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
         <span class="idol-caption">shine bright!</span>
         <span class="sticker-spark sticker-spark-three">✧</span>
       </div>
+      <button class="hero-tiny-mascot hero-pudding" id="puddingMascot" type="button" aria-label="Chạm vào mèo pudding">
+        <img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="100" height="96" decoding="async">
+        <span class="tiny-mascot-note">pudding time ♡</span>
+      </button>
+      <button class="hero-tiny-mascot hero-cupcake" id="cupcakeMascot" type="button" aria-label="Chạm vào thỏ cupcake">
+        <img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="105" height="105" decoding="async">
+        <span class="tiny-mascot-note">sweet bunny ✧</span>
+      </button>
       <div class="art-caption">make a wish, keep it close.</div>
     </section>
   </main>
@@ -1536,7 +1641,7 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
       <p class="birthday-subtitle">Ngày sinh được giữ lại như một dấu mốc nhỏ — để mỗi năm, niềm vui lại có lý do quay về.</p>
       <div class="birthday-date-line">
         <span class="birthday-calendar" aria-hidden="true">♡</span>
-        <span class="birthday-date-text"><small>NGÀY SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
+        <span class="birthday-date-text"><small>NGÀY / THÁNG / NĂM SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
         <span class="birthday-age" id="birthdayAge" hidden></span>
         <button class="birthday-edit" id="birthdayEditButton" type="button">＋ Đặt ngày sinh</button>
       </div>
@@ -1555,6 +1660,33 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
       <span class="favorite-chip sakura"><span>✿</span> Sakura · Thủ lĩnh thẻ bài</span>
       <span class="favorite-chip idol"><span>✦</span> Ai Hoshino · Oshi no Ko</span>
       <span class="favorite-chip sweets"><span>♡</span> Tiệm bánh & đồ ngọt</span>
+    </div>
+  </section>
+
+  <section class="sweet-anime-park wrap reveal-on-scroll" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
+    <header class="park-heading">
+      <div><p class="section-label">A LITTLE ANIME TEA PARTY · 03</p><h2 id="sweetAnimeTitle">Tiệm bánh của những người bạn chibi.</h2><p class="park-subtitle">Một góc nhỏ để Sakura, cô nàng idol và hội thú bông cùng mở tiệc.</p></div>
+      <span class="park-head-stamp">♡ SWEET DAY ♡</span>
+    </header>
+    <div class="tea-party-stage" id="teaPartyStage">
+      <img class="tea-party-backdrop" src="./assets/illustrations/sweet-anime-tea-party-v7.svg" alt="Minh họa bánh kem nhiều tầng, macaron, dâu tây và tách trà trong khu vườn pastel" width="1000" height="430" loading="lazy" decoding="async">
+      <span class="tea-spark tea-spark-a">✦</span><span class="tea-spark tea-spark-b">✧</span><span class="tea-spark tea-spark-c">✿</span>
+      <span class="tea-petal tea-petal-a"></span><span class="tea-petal tea-petal-b"></span><span class="tea-petal tea-petal-c"></span><span class="tea-petal tea-petal-d"></span>
+      <button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Cô bé phép thuật gửi cậu một lời chúc lấp lánh! ✧" aria-label="Chạm vào cô bé phép thuật"><img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async"><span class="tea-speech">Tớ bắt được một lá bài rồi! ✧</span></button>
+      <button class="tea-friend tea-friend-pudding" type="button" data-tea-message="Mèo pudding chia cho cậu một chiếc bánh ngọt! 🍮" aria-label="Chạm vào mèo pudding"><img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="120" height="115" loading="lazy" decoding="async"><span class="tea-speech">Pudding của tớ đâu? ♡</span></button>
+      <button class="tea-friend tea-friend-idol" type="button" data-tea-message="Một lời cổ vũ từ sân khấu ngôi sao! ★" aria-label="Chạm vào chibi idol"><img src="./assets/mascots/chibi-idol-star.svg" alt="" width="140" height="165" loading="lazy" decoding="async"><span class="tea-speech">Let’s shine! ✦</span></button>
+      <button class="tea-friend tea-friend-bunny" type="button" data-tea-message="Thỏ cupcake mời cậu một chiếc bánh bé xinh! 🧁" aria-label="Chạm vào thỏ cupcake"><img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="125" height="125" loading="lazy" decoding="async"><span class="tea-speech">Mời cậu một chiếc bánh!</span></button>
+      <div class="tea-party-sign">WELCOME TO THE SWEET LITTLE PARTY <span>୨୧</span></div>
+      <button class="tea-party-button" id="teaPartyButton" type="button" aria-pressed="false"><span>✧</span> Mở tiệc trà bánh <span>♡</span></button>
+    </div>
+    <div class="dessert-play">
+      <div class="dessert-play-copy"><span class="dessert-eyebrow">PICK A LITTLE TREAT</span><b id="sweetMood" aria-live="polite">Chọn một món ngọt để hội chibi gửi cậu lời chúc nhé!</b></div>
+      <div class="dessert-picks" aria-label="Chọn món ngọt">
+        <button class="dessert-pick" type="button" data-dessert="🍓" data-message="Một chiếc dâu tây ngọt ngào — mong ngày của cậu luôn mọng đầy niềm vui!"><span>🍓</span><small>Dâu tây</small></button>
+        <button class="dessert-pick" type="button" data-dessert="🧁" data-message="Cupcake bé xinh dành cho một ngày thật đáng yêu."><span>🧁</span><small>Cupcake</small></button>
+        <button class="dessert-pick" type="button" data-dessert="🍮" data-message="Một cốc pudding mềm mịn, gửi cậu chút dịu dàng."><span>🍮</span><small>Pudding</small></button>
+        <button class="dessert-pick" type="button" data-dessert="🍰" data-message="Thêm một lát bánh kem, thêm một điều ước thành hiện thực."><span>🍰</span><small>Bánh kem</small></button>
+      </div>
     </div>
   </section>
 
@@ -1604,33 +1736,6 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
       <img src="./assets/mascots/cupcake-bunny-v6.svg" alt="Thỏ chibi trong chiếc bánh cupcake" width="112" height="112" loading="lazy" decoding="async">
       <div class="sweet-copy"><span class="world-kicker sweet-kicker">A TINY PASTRY CORNER</span><b>Một góc nhỏ dành cho tín đồ đồ ngọt.</b><small>Bánh kem mềm, dâu tây, pudding và những chiếc cupcake xinh xắn.</small></div>
       <div class="sweet-treats" aria-label="Món ngọt yêu thích"><span>🍓</span><span>🧁</span><span>🍮</span><span>🍰</span></div>
-    </div>
-  </section>
-
-  <section class="sweet-anime-park wrap reveal-on-scroll" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
-    <header class="park-heading">
-      <div><p class="section-label">A LITTLE ANIME TEA PARTY · 03</p><h2 id="sweetAnimeTitle">Tiệm bánh của những người bạn chibi.</h2><p class="park-subtitle">Một góc nhỏ để Sakura, cô nàng idol và hội thú bông cùng mở tiệc.</p></div>
-      <span class="park-head-stamp">♡ SWEET DAY ♡</span>
-    </header>
-    <div class="tea-party-stage" id="teaPartyStage">
-      <img class="tea-party-backdrop" src="./assets/illustrations/sweet-anime-tea-party-v7.svg" alt="Minh họa bánh kem nhiều tầng, macaron, dâu tây và tách trà trong khu vườn pastel" width="1000" height="430" loading="lazy" decoding="async">
-      <span class="tea-spark tea-spark-a">✦</span><span class="tea-spark tea-spark-b">✧</span><span class="tea-spark tea-spark-c">✿</span>
-      <span class="tea-petal tea-petal-a"></span><span class="tea-petal tea-petal-b"></span><span class="tea-petal tea-petal-c"></span><span class="tea-petal tea-petal-d"></span>
-      <div class="tea-friend tea-friend-sakura"><img src="./assets/mascots/chibi-magical-girl.svg" alt="Chibi cô bé phép thuật" width="150" height="175" loading="lazy" decoding="async"><span class="tea-speech">Tớ bắt được một lá bài rồi! ✧</span></div>
-      <div class="tea-friend tea-friend-pudding"><img src="./assets/mascots/chibi-pudding-cat.svg" alt="Mèo chibi trong cốc pudding" width="120" height="115" loading="lazy" decoding="async"><span class="tea-speech">Pudding của tớ đâu? ♡</span></div>
-      <div class="tea-friend tea-friend-idol"><img src="./assets/mascots/chibi-idol-star.svg" alt="Chibi idol ngôi sao" width="140" height="165" loading="lazy" decoding="async"><span class="tea-speech">Let’s shine! ✦</span></div>
-      <div class="tea-friend tea-friend-bunny"><img src="./assets/mascots/cupcake-bunny-v6.svg" alt="Thỏ chibi bánh cupcake" width="125" height="125" loading="lazy" decoding="async"><span class="tea-speech">Mời cậu một chiếc bánh!</span></div>
-      <div class="tea-party-sign">WELCOME TO THE SWEET LITTLE PARTY <span>୨୧</span></div>
-      <button class="tea-party-button" id="teaPartyButton" type="button" aria-pressed="false"><span>✧</span> Mở tiệc trà bánh <span>♡</span></button>
-    </div>
-    <div class="dessert-play">
-      <div class="dessert-play-copy"><span class="dessert-eyebrow">PICK A LITTLE TREAT</span><b id="sweetMood" aria-live="polite">Chọn một món ngọt để hội chibi gửi cậu lời chúc nhé!</b></div>
-      <div class="dessert-picks" aria-label="Chọn món ngọt">
-        <button class="dessert-pick" type="button" data-dessert="🍓" data-message="Một chiếc dâu tây ngọt ngào — mong ngày của cậu luôn mọng đầy niềm vui!"><span>🍓</span><small>Dâu tây</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🧁" data-message="Cupcake bé xinh dành cho một ngày thật đáng yêu."><span>🧁</span><small>Cupcake</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🍮" data-message="Một cốc pudding mềm mịn, gửi cậu chút dịu dàng."><span>🍮</span><small>Pudding</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🍰" data-message="Thêm một lát bánh kem, thêm một điều ước thành hiện thực."><span>🍰</span><small>Bánh kem</small></button>
-      </div>
     </div>
   </section>
 
@@ -2837,6 +2942,27 @@ body.calm-mode .tea-party-stage.is-partying .tea-friend{animation:none!important
       burst(22);
       notify('Phép màu nhỏ dành riêng cho cậu! ✨');
     });
+    function bounceMascot(element,message){
+      element.classList.remove('is-bopping');
+      void element.offsetWidth;
+      element.classList.add('is-bopping');
+      window.setTimeout(()=>element.classList.remove('is-bopping'),720);
+      if(message)notify(message);
+      if(!document.body.classList.contains('calm-mode'))burst(8);
+    }
+    $('puddingMascot').addEventListener('click',()=>bounceMascot($('puddingMascot'),'Mèo pudding gửi cậu một chiếc bánh ngọt! 🍮'));
+    $('cupcakeMascot').addEventListener('click',()=>bounceMascot($('cupcakeMascot'),'Thỏ cupcake chúc cậu một ngày thật xinh! 🧁'));
+    document.querySelectorAll('.tea-friend').forEach(friend=>{
+      friend.addEventListener('click',()=>{
+        friend.classList.remove('is-bopping','is-talking');
+        void friend.offsetWidth;
+        friend.classList.add('is-bopping','is-talking');
+        window.setTimeout(()=>friend.classList.remove('is-bopping','is-talking'),1150);
+        notify(friend.dataset.teaMessage || 'Một người bạn chibi gửi cậu lời chúc! ♡');
+        if(!document.body.classList.contains('calm-mode'))burst(8);
+      });
+    });
+
     $('birthdayEditButton').addEventListener('click',()=>{
       fillEditor();
       switchEditorTab('words');
