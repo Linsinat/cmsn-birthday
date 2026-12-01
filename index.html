@@ -297,6 +297,21 @@ body.dark-theme .letter-paper,body.dark-theme .field input,body.dark-theme .fiel
 body.dark-theme .spotify-feature{background:#352d38;border-color:#534350}
 body.dark-theme .personal-player-details{background:#352d38;border-color:#534350}
 body.dark-theme .wish-quote{background:#333f3b;color:#e1eee7;border-color:#52655d}
+/* Dark theme illustration pass: keep the cake scene coherent with the page palette. */
+body.dark-theme .art-disc{
+  background:
+    radial-gradient(circle at 35% 25%,rgba(255,255,255,.10) 0 9%,transparent 9.5%),
+    linear-gradient(145deg,#39494d 0%,#493541 52%,#464137 100%);
+  box-shadow:inset 0 0 0 1px rgba(224,205,218,.18),0 25px 60px rgba(0,0,0,.22);
+}
+body.dark-theme .art-disc:before{border-color:rgba(232,215,225,.28)}
+body.dark-theme .art-disc:after{border-color:rgba(220,169,190,.30)}
+body.dark-theme .cake-art > path[fill="#c7798c"]{fill:#885267;stroke:#c58da2}
+body.dark-theme .cake-art > path[fill="#a9c4d1"]{fill:#526d7a;stroke:#8caebb}
+body.dark-theme .cake-art > ellipse[fill="#f7e9e8"]{fill:#58454f;stroke:#bd8d9c}
+body.dark-theme .cake-art > ellipse[fill="#fffdfa"]{fill:#d8cbd1;stroke:#8c7785}
+body.dark-theme .cake-art > path[fill="#f8eeeb"]{fill:#e1cbd4}
+body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#c58b9c}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-11px) rotate(10deg)}}
@@ -681,31 +696,11 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     <header class="music-heading">
       <p class="kicker">THE LITTLE LISTENING ROOM <span>· 04</span></p>
       <h2 id="musicTitle">Bật một bài cậu thích.</h2>
-      <p class="subcopy">Ba ca khúc Dangrangto trong album chính thức. Bấm Play một lần; Spotify sẽ phát tiếp các bài trong album.</p>
+      <p class="subcopy">Chọn các MP3 cậu có sẵn để nghe ngay. Danh sách sẽ tự chuyển sang bài kế tiếp khi bài hiện tại kết thúc.</p>
     </header>
 
 
-    <div class="spotify-feature">
-      <div class="spotify-feature-top">
-        <span class="spotify-mark" aria-hidden="true">♫</span>
-        <span class="spotify-meta">
-          <strong>để dành cho em · Dangrangto, DONAL</strong>
-          <small>Mini-EP chính thức · 3 ca khúc · Spotify</small>
-        </span>
-      </div>
-      <iframe
-        title="Trình phát album để dành cho em của Dangrangto và DONAL trên Spotify"
-        src="https://open.spotify.com/embed/album/3mrqTdaFHJQVN4lQp5D6pw?utm_source=generator&theme=0"
-        width="100%" height="352" frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"></iframe>
-      <div class="spotify-fallback">
-        <span>Trình phát dùng nguồn chính thức; tự chuyển bài theo thứ tự album.</span>
-        <a href="https://open.spotify.com/album/3mrqTdaFHJQVN4lQp5D6pw" target="_blank" rel="noopener noreferrer">Mở album trên Spotify ↗</a>
-      </div>
-    </div>
-    <details class="personal-player-details">
-      <summary>Phát thêm nhạc riêng từ thiết bị hoặc đường dẫn audio</summary>
+    <div class="personal-player-details">
     <div class="music-room">
       <section class="listen-panel" aria-label="Trình phát nhạc">
         <div class="listen-artwork" id="managerRecord" aria-hidden="true">
@@ -756,7 +751,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       </aside>
     </div>
 
-    <details class="music-add">
+    <details class="music-add" open>
       <summary><span class="add-summary-title">Thêm nhạc vào danh sách</span><small>từ thiết bị hoặc đường dẫn audio</small></summary>
       <div class="music-add-content">
         <label class="audio-import" for="musicFiles">
@@ -774,11 +769,10 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     </details>
 
     <div class="music-foot">
-      <span>Nhạc mặc định có sẵn cho mọi người. Link audio công khai sẽ theo link thiệp; tệp chọn từ máy chỉ phát trên thiết bị này.</span>
-      <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở Spotify ↗</a>
+      <span>MP3 chọn từ thiết bị chỉ phát trên thiết bị này. Muốn người nhận nghe cùng, cần nguồn audio được phép chia sẻ công khai.</span>
     </div>
 
-    </details>
+    </div>
   </section></div>
   <div class="modal" id="toolsModal" aria-hidden="true"><section class="panel utility-panel" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
