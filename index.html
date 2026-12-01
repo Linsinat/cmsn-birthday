@@ -209,6 +209,8 @@
     .mini-eq.playing i{animation:miniBeat 620ms ease-in-out infinite alternate;animation-delay:calc(var(--i)*-67ms)}
     .mini-control{width:31px;height:31px;flex:0 0 auto;border:0;border-radius:50%;display:grid;place-items:center;background:#7669c7;color:#fff;font-size:12px}
     .mini-control:hover{background:#6558b7}
+    .mini-skip{background:#eeedfb;color:#6c64a8;font-size:20px}
+    .mini-skip:hover{background:#e2e0f7;color:#504b8c}
     .mini-more{width:27px;height:27px;background:#eeedfb;color:#6c64a8;font-size:10px;letter-spacing:-2px}
     .mini-more:hover{background:#e2e0f7;color:#504b8c}
     .mini-progress{position:absolute;left:12px;right:12px;bottom:6px;height:7px;display:flex;align-items:center;gap:6px}
@@ -440,7 +442,9 @@
     <div class="mini-cover">♫</div>
     <div class="mini-information"><strong id="miniTitle">Chưa chọn bài nhạc</strong><small id="miniSubtitle">DANGRANGTO · YOUR SOUNDTRACK</small></div>
     <div class="mini-eq" id="miniEqualizer" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
+    <button class="mini-control mini-skip" id="previousTrack" type="button" aria-label="Bài trước">‹</button>
     <button class="mini-control" id="togglePlayback" type="button" aria-label="Phát nhạc">▶</button>
+    <button class="mini-control mini-skip" id="followingTrack" type="button" aria-label="Bài tiếp theo">›</button>
     <button class="mini-control mini-more" id="miniManage" type="button" aria-label="Quản lý nhạc">•••</button>
     <div class="mini-progress"><span id="miniCurrentTime">0:00</span><input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Vị trí phát nhạc"><span id="miniDuration">0:00</span></div>
   </section>
@@ -526,6 +530,7 @@
       <button class="utility-item" id="toolCopyLink"><span class="utility-icon">↗</span><span><strong>Sao chép link thiệp</strong><small>Gửi phiên bản đã chỉnh sửa</small></span><b>→</b></button>
       <button class="utility-item" id="toolDownloadLetter"><span class="utility-icon">↓</span><span><strong>Tải lời nhắn</strong><small>Lưu thành tệp văn bản .txt</small></span><b>→</b></button>
       <button class="utility-item" id="toolOpenAlbum"><span class="utility-icon">▧</span><span><strong>Mở album ảnh</strong><small>Xem và chuyển từng khoảnh khắc</small></span><b>→</b></button>
+      <button class="utility-item" id="toolOpenMusic"><span class="utility-icon">♫</span><span><strong>Quản lý nhạc</strong><small>Thêm bài và điều khiển phát</small></span><b>→</b></button>
       <button class="utility-item" id="toolEditPhotos"><span class="utility-icon">＋</span><span><strong>Quản lý ảnh</strong><small>Thêm, xóa, đặt chú thích</small></span><b>→</b></button>
       <button class="utility-item" id="toolNewWish"><span class="utility-icon">✳</span><span><strong>Nhận lời chúc khác</strong><small>Đổi câu chúc ngẫu nhiên</small></span><b>→</b></button>
       <button class="utility-item" id="toolMotion"><span class="utility-icon">◌</span><span><strong id="motionTitle">Giảm chuyển động</strong><small id="motionDescription">Bật chế độ xem dịu mắt</small></span><b>→</b></button>
@@ -1032,6 +1037,8 @@
       notify('Đã thêm đường dẫn audio.');
     });
     $('togglePlayback').addEventListener('click',togglePlayback);
+    $('previousTrack').addEventListener('click',()=>nextTrack(-1));
+    $('followingTrack').addEventListener('click',()=>nextTrack(1));
     $('miniManage').addEventListener('click',()=>openModal('musicModal'));
     $('seekBar').addEventListener('input',()=>{
       if (Number.isFinite(audioEngine.duration)) audioEngine.currentTime = (Number($('seekBar').value)/100)*audioEngine.duration;
@@ -1064,6 +1071,7 @@
     $('toolCopyLink').addEventListener('click',()=>copyText(shareUrl(),'Đã sao chép link thiệp.'));
     $('toolDownloadLetter').addEventListener('click',downloadLetter);
     $('toolOpenAlbum').addEventListener('click',()=>{closeModal();activePhoto=0;renderGallery();openModal('galleryModal')});
+    $('toolOpenMusic').addEventListener('click',()=>openModal('musicModal'));
     $('toolEditPhotos').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('photos');openModal('editorModal')});
     $('toolNewWish').addEventListener('click',()=>{
       closeModal();
