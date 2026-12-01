@@ -1104,6 +1104,83 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
 body.calm-mode .floating-decor,body.calm-mode .anime-charms{display:none}
 body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{animation:none!important}
 </style>
+<style id="kawaii-mascot-animation-layer">
+/* Original chibi stickers: soft idle motion, animated eyes and tiny magical accents. */
+.chibi-sticker{
+  position:absolute;z-index:7;display:block;width:clamp(84px,10vw,124px);
+  padding:0;border:0;background:transparent;cursor:pointer;
+  filter:drop-shadow(0 11px 13px rgba(96,66,91,.18));
+  -webkit-tap-highlight-color:transparent;
+}
+.chibi-sticker img{display:block;width:100%;height:auto;object-fit:contain;user-select:none;pointer-events:none}
+.magical-sticker{
+  left:0;bottom:4px;
+  animation:chibiHover 4.6s ease-in-out infinite;
+  transform-origin:50% 90%;
+}
+.magical-sticker img{transition:filter .25s}
+.magical-sticker:hover img{filter:drop-shadow(0 0 12px rgba(239,181,211,.6))}
+.chibi-bubble{
+  position:absolute;left:-12px;top:-34px;width:max-content;max-width:190px;
+  padding:8px 11px;border:1px solid #e8cbd9;border-radius:13px 13px 13px 4px;
+  background:rgba(255,253,255,.96);color:#8d6882;
+  font:600 10px/1.45 var(--sans);text-align:center;
+  box-shadow:0 7px 19px rgba(114,77,103,.11);
+  opacity:0;transform:translateY(7px) scale(.96);transform-origin:left bottom;
+  transition:opacity .2s,transform .2s;pointer-events:none;
+}
+.chibi-bubble b{color:#d58ca8;font-size:13px}
+.magical-sticker:hover .chibi-bubble,.magical-sticker:focus-visible .chibi-bubble,.magical-sticker.is-cheering .chibi-bubble{opacity:1;transform:translateY(0) scale(1)}
+.magical-sticker:focus-visible{outline:2px solid #c58ab0;outline-offset:5px;border-radius:22px}
+.idol-sticker{
+  right:0;bottom:0;width:clamp(76px,9vw,112px);
+  animation:chibiHover 4.1s -1.5s ease-in-out infinite;
+}
+.idol-caption{
+  position:absolute;right:-7px;top:6px;padding:5px 7px;
+  border:1px solid #ead8eb;border-radius:999px;background:#fff9ff;
+  color:#a17eb1;font:italic 9px var(--serif);white-space:nowrap;
+  transform:rotate(7deg);box-shadow:0 5px 12px rgba(113,83,139,.1);
+}
+.sticker-spark{position:absolute;z-index:2;color:#d7a9d0;text-shadow:0 0 9px #fff;font-size:18px;pointer-events:none}
+.sticker-spark-one{right:-4px;top:28%;animation:stickerTwinkle 2.1s ease-in-out infinite}
+.sticker-spark-two{left:4px;top:14%;font-size:13px;animation:stickerTwinkle 2.7s -1s ease-in-out infinite}
+.sticker-spark-three{right:5px;top:35%;color:#e3bb70;animation:stickerTwinkle 2.4s -.6s ease-in-out infinite}
+.favorite-mascot{
+  width:58px;height:55px;flex:0 0 58px;object-fit:contain;
+  margin:-7px 2px -9px -6px;
+  filter:drop-shadow(0 5px 6px rgba(142,102,118,.12));
+  animation:puddingBounce 3.2s ease-in-out infinite;
+}
+.chibi-sticker.is-cheering{animation:chibiCheer .7s cubic-bezier(.2,.8,.3,1)}
+.chibi-sticker.is-cheering .sticker-spark{animation:stickerBurst .65s ease-out 2}
+@keyframes chibiHover{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -11px;rotate:2deg}}
+@keyframes chibiCheer{0%,100%{transform:rotate(0) scale(1)}18%{transform:rotate(-10deg) scale(1.1)}38%{transform:rotate(9deg) scale(1.08)}58%{transform:rotate(-6deg) scale(1.06)}78%{transform:rotate(4deg) scale(1.03)}}
+@keyframes stickerTwinkle{0%,100%{opacity:.45;scale:.8;rotate:-10deg}50%{opacity:1;scale:1.25;rotate:12deg}}
+@keyframes stickerBurst{0%{opacity:0;scale:.3;rotate:0}45%{opacity:1;scale:1.5;rotate:30deg}100%{opacity:0;scale:.5;rotate:65deg}}
+@keyframes puddingBounce{0%,100%{translate:0 0}50%{translate:0 -5px}}
+body.dark-theme .chibi-bubble{background:rgba(53,43,59,.97);border-color:#74566d;color:#f0dce9}
+body.dark-theme .idol-caption{background:#443449;border-color:#725873;color:#e8c9ec}
+body.calm-mode .chibi-sticker,body.calm-mode .favorite-mascot{animation:none!important}
+@media(max-width:760px){
+ .magical-sticker{left:0;bottom:8px;width:76px}
+ .idol-sticker{right:0;bottom:9px;width:70px}
+ .chibi-bubble{left:-2px;top:-31px;max-width:145px;padding:6px 8px;font-size:8px}
+ .idol-caption{right:-9px;top:2px;font-size:8px;padding:4px 6px}
+ .sticker-spark{font-size:14px}
+ .favorite-mascot{width:48px;height:46px;flex-basis:48px}
+}
+@media(max-width:420px){
+ .magical-sticker{left:-5px;bottom:8px;width:65px}
+ .idol-sticker{right:-4px;bottom:8px;width:62px}
+ .chibi-bubble{left:0;top:-30px;max-width:120px;font-size:7px}
+ .favorite-mascot{width:42px;height:41px;flex-basis:42px}
+ .birthday-favorites{column-gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chibi-sticker,.favorite-mascot,.sticker-spark{animation:none!important}
+}
+</style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -1173,6 +1250,16 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         <path d="M220 297 C200 276 174 290 184 312 Q195 334 220 348 Q245 334 256 312 C266 290 240 276 220 297Z" fill="#f8eeeb" opacity=".92"/>
         <g fill="#fffdfa" opacity=".85"><path d="M95 302l7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/><path d="M344 298l5 9 9 5-9 5-5 9-5-9-9-5 9-5z"/></g>
       </svg>
+      <button class="chibi-sticker magical-sticker" id="mascotCheer" type="button" aria-label="Chạm vào cô bé phép thuật để nhận một lời cổ vũ" title="Chạm thử nhé!">
+        <img src="./assets/mascots/chibi-magical-girl.svg" alt="Cô bé chibi phép thuật tóc hồng, cầm quyền trượng ngôi sao" width="120" height="140" decoding="async">
+        <span class="chibi-bubble">Cậu sẽ có một ngày thật tuyệt! <b>♡</b></span>
+        <span class="sticker-spark sticker-spark-one">✦</span><span class="sticker-spark sticker-spark-two">✧</span>
+      </button>
+      <div class="chibi-sticker idol-sticker" aria-hidden="true">
+        <img src="./assets/mascots/chibi-idol-star.svg" alt="" width="110" height="128" loading="eager" decoding="async">
+        <span class="idol-caption">shine bright!</span>
+        <span class="sticker-spark sticker-spark-three">✧</span>
+      </div>
       <div class="art-caption">make a wish, keep it close.</div>
     </section>
   </main>
@@ -1197,6 +1284,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       </div>
     </div>
     <div class="birthday-favorites" aria-label="Những điều cậu ấy yêu thích">
+      <img class="favorite-mascot" src="./assets/mascots/chibi-pudding-cat.svg" alt="Mèo chibi ngồi trong cốc pudding dâu" width="72" height="68" loading="lazy" decoding="async">
       <span class="favorites-label">A FEW FAVORITE THINGS</span>
       <span class="favorite-chip sakura"><span>✿</span> Sakura · Thủ lĩnh thẻ bài</span>
       <span class="favorite-chip idol"><span>✦</span> Ai Hoshino · Oshi no Ko</span>
@@ -2395,6 +2483,15 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       if(!candlesOn){burst(38);notify('Ước một điều thật đẹp nhé!')}
       else notify('Nến sáng trở lại rồi.');
     }
+    $('mascotCheer').addEventListener('click',()=>{
+      const mascot=$('mascotCheer');
+      mascot.classList.remove('is-cheering');
+      void mascot.offsetWidth;
+      mascot.classList.add('is-cheering');
+      window.setTimeout(()=>mascot.classList.remove('is-cheering'),760);
+      burst(22);
+      notify('Phép màu nhỏ dành riêng cho cậu! ✨');
+    });
     $('cake').addEventListener('click',toggleCandles);
     $('cake').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCandles()}});
     document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',closeModal));
