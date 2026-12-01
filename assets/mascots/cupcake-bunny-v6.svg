@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" role="img" aria-labelledby="t d">
+<title id="t">Thỏ bánh cupcake</title><desc id="d">Một chú thỏ kem bé xíu ngồi trong chiếc bánh cupcake dâu tây.</desc>
+<defs>
+ <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6fb"/><stop offset="1" stop-color="#efc6df"/></linearGradient>
+ <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5a8"/><stop offset="1" stop-color="#e7b66d"/></linearGradient>
+ <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5f4"/><stop offset="1" stop-color="#f2c9d4"/></linearGradient>
+</defs>
+<style>
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
+@keyframes glint{0%,100%{opacity:.5}50%{opacity:1}}
+.bunny{transform-origin:95px 155px;animation:bob 3.2s ease-in-out infinite}.lid{transform-origin:center;animation:blink 4.5s infinite}.glint{animation:glint 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bunny,.lid,.glint{animation:none!important}}
+</style>
+<ellipse cx="95" cy="171" rx="62" ry="8" fill="#a77b96" opacity=".12"/>
+<g class="bunny">
+ <path d="M43 104Q95 87 147 104L137 161Q95 177 53 161Z" fill="url(#cream)" stroke="#d6a4c7" stroke-width="3"/>
+ <path d="M51 109Q95 122 139 109" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+ <path d="M54 96Q49 65 72 57Q95 48 118 57Q141 65 136 96Q116 113 95 108Q74 113 54 96Z" fill="url(#cake)" stroke="#d5a256" stroke-width="3"/>
+ <path d="M58 91Q95 105 132 91" fill="none" stroke="#fff5d4" stroke-width="5" stroke-linecap="round"/>
+ <path d="M63 87Q48 36 69 29Q87 26 84 84Z" fill="url(#ear)" stroke="#d5b1bc" stroke-width="3"/>
+ <path d="M127 87Q142 36 121 29Q103 26 106 84Z" fill="url(#ear)" stroke="#d5b1bc" stroke-width="3"/>
+ <path d="M70 75Q68 42 74 41Q82 48 79 79M120 79Q117 48 125 41Q131 42 128 75" fill="none" stroke="#e8a7bd" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="95" cy="111" rx="42" ry="37" fill="#fff7ef" stroke="#e2c5b7" stroke-width="2.5"/>
+ <ellipse cx="79" cy="112" rx="5" ry="7" fill="#6d536b"/><ellipse cx="111" cy="112" rx="5" ry="7" fill="#6d536b"/>
+ <g class="lid" fill="#efb8ce"><path d="M73 112q6-11 12 0q-6 10-12 0Z"/><path d="M105 112q6-11 12 0q-6 10-12 0Z"/></g>
+ <path d="M91 125q4 5 8 0" fill="none" stroke="#b97d8b" stroke-width="2.2" stroke-linecap="round"/>
+ <g fill="#efabbc" opacity=".7"><ellipse cx="64" cy="124" rx="7" ry="4"/><ellipse cx="126" cy="124" rx="7" ry="4"/></g>
+ <path d="M80 145q15 7 30 0" fill="none" stroke="#e0b6cc" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M95 68q-11-12-20-2q-7 12 20 24q27-12 20-24q-9-10-20 2Z" fill="#ed9eba" stroke="#c87d9d" stroke-width="2"/>
+</g>
+<g class="glint" fill="#fff"><path d="M25 73l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><path d="M159 53l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+<path d="M145 145q10-14 19-4q4 9-13 17q-17-8-13-17q5-10 7 4Z" fill="#e6a0b6"/>
+</svg>
