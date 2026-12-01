@@ -337,6 +337,133 @@
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     }
+  
+    /* Custom record-player widget */
+    .mini-player.music-widget{
+      position:fixed;z-index:24;right:24px;bottom:22px;width:min(348px,calc(100vw - 36px));
+      display:block;padding:0;border:0;border-radius:0;background:transparent;color:#3e3943;
+      box-shadow:none;backdrop-filter:none;overflow:visible;isolation:isolate
+    }
+    .mini-player.music-widget,.mini-player.music-widget *{box-sizing:border-box}
+    .mini-player.music-widget.has-track{display:block}
+    .widget-card{
+      position:relative;padding:13px 15px 10px;border:1px solid rgba(200,173,181,.62);
+      border-radius:17px 17px 15px 15px;
+      background:
+        radial-gradient(circle at 94% 0%,rgba(211,231,237,.65),transparent 35%),
+        linear-gradient(140deg,rgba(255,253,250,.98),rgba(250,241,239,.97));
+      box-shadow:0 17px 48px rgba(78,58,69,.16),0 3px 9px rgba(78,58,69,.06);
+      transition:opacity .22s ease,transform .22s ease,box-shadow .22s ease;
+      overflow:hidden
+    }
+    .widget-card:before{
+      content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:linear-gradient(180deg,#c98599,#d9c1c9 58%,#a8c4d0)
+    }
+    .widget-topline{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px 3px}
+    .widget-brand{display:flex;align-items:center;gap:7px;color:#9a7884;font-size:8px;font-weight:800;letter-spacing:.17em}
+    .widget-brand i,.widget-kicker i{width:5px;height:5px;border-radius:50%;background:#b8cfc5;box-shadow:0 0 0 3px rgba(184,207,197,.2)}
+    .widget-collapse,.widget-more{
+      display:grid;place-items:center;border:0;background:transparent;color:#96868f;
+      transition:background .18s,color .18s;cursor:pointer
+    }
+    .widget-collapse{width:23px;height:23px;border-radius:50%;font-size:19px;line-height:1}
+    .widget-collapse:hover,.widget-more:hover{background:#f0e5e7;color:#9f6277}
+    .widget-main{display:grid;grid-template-columns:66px minmax(0,1fr) 36px 22px;align-items:center;gap:10px;min-height:69px}
+    .record-scene{position:relative;width:66px;height:66px;display:grid;place-items:center}
+    .record-sleeve{
+      position:absolute;inset:3px;border-radius:8px;transform:rotate(-8deg);
+      background:linear-gradient(145deg,#d6e5e8,#f1dfe3 65%,#eadccf);
+      box-shadow:0 4px 9px rgba(94,76,84,.13)
+    }
+    .record-sleeve:before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.7);border-radius:5px}
+    .record-disc{
+      position:relative;width:57px;height:57px;border-radius:50%;
+      background:
+       radial-gradient(circle,transparent 0 20%,rgba(255,255,255,.14) 20.5% 21.3%,transparent 22% 35%,rgba(255,255,255,.1) 35.5% 36.3%,transparent 37% 49%,rgba(255,255,255,.09) 49.5% 50.3%,transparent 51%),
+       repeating-radial-gradient(circle at center,#292932 0 1px,#36343e 1.6px 2.5px,#24232b 3px 4px);
+      box-shadow:0 4px 8px rgba(39,32,43,.28);transform:rotate(-16deg)
+    }
+    .record-disc:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+    .record-label{
+      position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);
+      display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#e8bec8,#a9c7d2);
+      color:#fff;font:italic 10px Georgia;box-shadow:0 0 0 2px rgba(255,255,255,.15)
+    }
+    .record-label span{transform:translateY(-.5px)}
+    .record-arm{position:absolute;right:0;top:4px;width:17px;height:3px;border-radius:5px;background:#b9919d;transform:rotate(42deg);transform-origin:right center;opacity:.9}
+    .record-arm:after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#d5b0b8}
+    .record-spark{position:absolute;left:-1px;bottom:0;color:#c18b9a;font-size:11px}
+    .widget-track{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .widget-kicker{display:flex;align-items:center;gap:7px;color:#a28d96;font-size:7px;font-weight:800;letter-spacing:.16em}
+    .widget-kicker i{width:4px;height:4px;background:#c7a4b0;box-shadow:none}
+    .widget-track>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#443c47;font:600 15px/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+    .widget-track>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a9097;font-size:7px;font-weight:700;letter-spacing:.11em}
+    .widget-wave{height:15px;display:flex;align-items:center;gap:2px;margin-top:1px;opacity:.56}
+    .widget-wave i{display:block;width:2px;height:4px;border-radius:3px;background:#bd8799;transform-origin:center}
+    .widget-wave.playing{opacity:1}
+    .widget-wave.playing i{animation:widgetWave 640ms ease-in-out infinite alternate;animation-delay:calc(var(--i)*-39ms)}
+    @keyframes widgetWave{0%{height:3px;opacity:.5}45%{height:13px;opacity:1}100%{height:5px;opacity:.75}}
+    .widget-play{
+      width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;
+      background:linear-gradient(145deg,#c98298,#ad7188);color:#fff;font-size:11px;
+      box-shadow:0 4px 10px rgba(173,113,136,.24);transition:transform .18s,box-shadow .18s,filter .18s
+    }
+    .widget-play:hover{transform:translateY(-2px);box-shadow:0 7px 15px rgba(173,113,136,.3);filter:saturate(1.08)}
+    .widget-more{width:22px;height:30px;border-radius:8px;font-size:16px;letter-spacing:1px}
+    .widget-footer{display:flex;align-items:center;gap:12px;margin:9px 1px 0 3px}
+    .widget-timeline{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+    .widget-timeline span{color:#a49aa0;font-size:7px;font-variant-numeric:tabular-nums}
+    .widget-timeline input,.widget-volume input{
+      min-width:0;height:3px;margin:0;accent-color:#b9788d;cursor:pointer
+    }
+    .widget-timeline input{flex:1}
+    .widget-volume{display:flex;align-items:center;gap:5px;width:68px;flex:0 0 auto}
+    .widget-volume span{color:#ab9ca3;font-size:6px;font-weight:800;letter-spacing:.1em}
+    .widget-volume input{width:45px;accent-color:#9cb9c6}
+    .widget-bottomline{
+      display:flex;justify-content:space-between;align-items:center;margin:8px 1px 0 3px;padding-top:7px;
+      border-top:1px solid rgba(216,198,201,.6);color:#b3a3a8;font:italic 9px Georgia
+    }
+    .widget-bottomline span:last-child{color:#b98293;font-size:12px}
+    .music-widget.is-playing .record-disc{animation:recordSpin 4.8s linear infinite}
+    .music-widget.is-playing .widget-kicker i{background:#87b39c;box-shadow:0 0 0 3px rgba(135,179,156,.16)}
+    @keyframes recordSpin{to{transform:rotate(344deg)}}
+    .widget-orb{display:none}
+    .mini-player.music-widget.is-collapsed{width:60px;height:60px;padding:0;border:0;background:transparent;box-shadow:none}
+    .mini-player.music-widget.is-collapsed .widget-card{opacity:0;visibility:hidden;transform:translateY(9px) scale(.92);pointer-events:none}
+    .mini-player.music-widget.is-collapsed .widget-orb{
+      position:absolute;right:0;bottom:0;width:58px;height:58px;padding:0;display:grid;place-items:center;
+      border:1px solid rgba(196,151,165,.65);border-radius:50%;
+      background:linear-gradient(145deg,#fffdfa,#f2e1e5 70%,#dfedf0);
+      box-shadow:0 9px 28px rgba(79,57,69,.2);cursor:pointer
+    }
+    .orb-record{
+      width:39px;height:39px;display:grid;place-items:center;border-radius:50%;
+      background:repeating-radial-gradient(circle,#2e2c35 0 1px,#45414c 1.8px 2.8px,#29272f 3.2px 4px);
+      box-shadow:0 3px 8px rgba(41,35,46,.22);color:#f0cbd3
+    }
+    .orb-record i{
+      width:15px;height:15px;display:grid;place-items:center;border-radius:50%;
+      background:linear-gradient(135deg,#e6bac7,#a7c5d1);color:#fff;font:italic 8px Georgia
+    }
+    .orb-note{position:absolute;right:2px;top:1px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#fffdfa;color:#a86b80;font-size:10px;box-shadow:0 2px 7px #5b45501c}
+    .music-widget.is-playing.is-collapsed .orb-record{animation:recordSpin 4.8s linear infinite}
+    @media(max-width:560px){
+      .mini-player.music-widget{right:14px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));width:min(340px,calc(100vw - 28px))}
+      .widget-card{padding:11px 12px 9px;border-radius:15px}
+      .widget-main{grid-template-columns:58px minmax(0,1fr) 33px 19px;gap:8px;min-height:63px}
+      .record-scene{width:58px;height:58px}.record-disc{width:51px;height:51px}
+      .widget-track>strong{font-size:14px}.widget-wave{height:13px}
+      .widget-play{width:32px;height:32px}.widget-more{width:19px}
+      .widget-footer{gap:8px;margin-top:7px}.widget-volume{width:59px}.widget-volume input{width:37px}
+      .widget-bottomline{margin-top:7px;padding-top:6px}
+      .mini-player.music-widget.is-collapsed{width:54px;height:54px}
+      .mini-player.music-widget.is-collapsed .widget-orb{width:53px;height:53px}
+      .orb-record{width:36px;height:36px}
+    }
+    @media(prefers-reduced-motion:reduce){.record-disc,.orb-record,.widget-wave.playing i{animation:none!important}}
+
   </style>
 <style id="cool-redesign">
 :root{--paper:#f5f6ff;--surface:#fff;--ink:#27263e;--muted:#77778f;--rose:#a89beb;--rose-dark:#7566c7;--rose-pale:#eceaff;--sky:#90c9e8;--sky-pale:#e7f5fc;--butter:#e9a8c7;--line:#e4e4f2;--shadow:0 22px 70px rgba(71,66,135,.11)}
@@ -438,15 +565,45 @@
     <button class="dock-btn" id="dockMusic"><span class="ico">♫</span>Nhạc</button>
   </nav>
   <audio id="audioEngine" preload="metadata"></audio>
-  <section class="mini-player" id="miniPlayer" aria-label="Trình phát nhạc">
-    <div class="mini-cover">♫</div>
-    <div class="mini-information"><strong id="miniTitle">Chưa chọn bài nhạc</strong><small id="miniSubtitle">DANGRANGTO · YOUR SOUNDTRACK</small></div>
-    <div class="mini-eq" id="miniEqualizer" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
-    <button class="mini-control mini-skip" id="previousTrack" type="button" aria-label="Bài trước">‹</button>
-    <button class="mini-control" id="togglePlayback" type="button" aria-label="Phát nhạc">▶</button>
-    <button class="mini-control mini-skip" id="followingTrack" type="button" aria-label="Bài tiếp theo">›</button>
-    <button class="mini-control mini-more" id="miniManage" type="button" aria-label="Quản lý nhạc">•••</button>
-    <div class="mini-progress"><span id="miniCurrentTime">0:00</span><input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Vị trí phát nhạc"><span id="miniDuration">0:00</span></div>
+  <section class="mini-player music-widget" id="miniPlayer" aria-label="Khung nhạc">
+    <div class="widget-card">
+      <div class="widget-topline">
+        <span class="widget-brand"><i></i> A LITTLE SOUNDTRACK</span>
+        <button class="widget-collapse" id="miniCollapse" type="button" aria-label="Thu gọn khung nhạc">−</button>
+      </div>
+      <div class="widget-main">
+        <div class="record-scene" aria-hidden="true">
+          <div class="record-sleeve"></div>
+          <div class="record-disc"><div class="record-label"><span>a.</span></div></div>
+          <div class="record-arm"></div>
+          <span class="record-spark">✳</span>
+        </div>
+        <div class="widget-track">
+          <span class="widget-kicker"><i></i><b id="widgetStatus">A SONG FOR THIS DAY</b></span>
+          <strong id="miniTitle">Một chút âm nhạc nhé</strong>
+          <small id="miniSubtitle">THÊM NHẠC ĐỂ BẮT ĐẦU</small>
+          <div class="widget-wave" id="miniEqualizer" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i></div>
+        </div>
+        <button class="widget-play" id="togglePlayback" type="button" aria-label="Phát nhạc">▶</button>
+        <button class="widget-more" id="miniManage" type="button" aria-label="Mở kho nhạc">···</button>
+      </div>
+      <div class="widget-footer">
+        <div class="widget-timeline">
+          <span id="miniCurrentTime">0:00</span>
+          <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Vị trí phát nhạc">
+          <span id="miniDuration">0:00</span>
+        </div>
+        <div class="widget-volume">
+          <span aria-hidden="true">VOL</span>
+          <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Âm lượng">
+        </div>
+      </div>
+      <div class="widget-bottomline"><span>made for a little day</span><span>♫</span></div>
+    </div>
+    <button class="widget-orb" id="miniExpand" type="button" aria-label="Mở rộng khung nhạc">
+      <span class="orb-record"><i>a.</i></span>
+      <span class="orb-note">♫</span>
+    </button>
   </section>
 
   <div class="modal" id="letterModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
@@ -904,18 +1061,24 @@
       const secs = Math.floor(value%60).toString().padStart(2,'0');
       return mins + ':' + secs;
     }
+    let widgetCollapsed = false;
     function updatePlayer() {
       const hasTrack = currentTrack >= 0 && playlist[currentTrack];
+      const isPlaying = !!hasTrack && !audioEngine.paused;
       $('miniPlayer').classList.toggle('has-track',!!hasTrack);
-      $('miniTitle').textContent = hasTrack ? playlist[currentTrack].name : 'Chưa chọn bài nhạc';
-      $('miniSubtitle').textContent = hasTrack ? (playlist[currentTrack].kind === 'file' ? 'TỆP TRÊN THIẾT BỊ NÀY' : 'AUDIO STREAM') : 'DANGRANGTO · YOUR SOUNDTRACK';
-      $('togglePlayback').textContent = audioEngine.paused ? '▶' : 'Ⅱ';
-      $('togglePlayback').setAttribute('aria-label',audioEngine.paused?'Phát nhạc':'Tạm dừng nhạc');
-      $('miniEqualizer').classList.toggle('playing',!!hasTrack && !audioEngine.paused);
+      $('miniPlayer').classList.toggle('is-playing',isPlaying);
+      $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
+      $('miniTitle').textContent = hasTrack ? playlist[currentTrack].name : 'Một chút âm nhạc nhé';
+      $('miniSubtitle').textContent = hasTrack ? (playlist[currentTrack].kind === 'file' ? 'LOCAL AUDIO' : 'NOW STREAMING') : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
+      $('widgetStatus').textContent = hasTrack ? (isPlaying ? 'NOW PLAYING' : 'PAUSED MOMENT') : 'A SONG FOR THIS DAY';
+      $('togglePlayback').textContent = isPlaying ? 'Ⅱ' : '▶';
+      $('togglePlayback').setAttribute('aria-label',isPlaying?'Tạm dừng nhạc':'Phát nhạc');
+      $('miniEqualizer').classList.toggle('playing',isPlaying);
       const duration = Number.isFinite(audioEngine.duration) ? audioEngine.duration : 0;
       $('seekBar').value = duration ? Math.min(100,(audioEngine.currentTime/duration)*100) : 0;
       $('miniCurrentTime').textContent = clock(audioEngine.currentTime);
       $('miniDuration').textContent = clock(duration);
+      $('volumeBar').value = audioEngine.volume;
     }
     function renderPlaylist() {
       const list = $('musicPlaylist');
@@ -1037,18 +1200,28 @@
       notify('Đã thêm đường dẫn audio.');
     });
     $('togglePlayback').addEventListener('click',togglePlayback);
-    $('previousTrack').addEventListener('click',()=>nextTrack(-1));
-    $('followingTrack').addEventListener('click',()=>nextTrack(1));
     $('miniManage').addEventListener('click',()=>openModal('musicModal'));
     $('seekBar').addEventListener('input',()=>{
       if (Number.isFinite(audioEngine.duration)) audioEngine.currentTime = (Number($('seekBar').value)/100)*audioEngine.duration;
+      updatePlayer();
+    });
+    $('volumeBar').addEventListener('input',()=>{
+      audioEngine.volume = Number($('volumeBar').value);
+      updatePlayer();
+    });
+    $('miniCollapse').addEventListener('click',()=>{
+      widgetCollapsed = true;
+      updatePlayer();
+    });
+    $('miniExpand').addEventListener('click',()=>{
+      widgetCollapsed = false;
       updatePlayer();
     });
     audioEngine.addEventListener('timeupdate',updatePlayer);
     audioEngine.addEventListener('loadedmetadata',updatePlayer);
     audioEngine.addEventListener('play',()=>{updatePlayer();renderPlaylist()});
     audioEngine.addEventListener('pause',()=>{updatePlayer();renderPlaylist()});
-    audioEngine.addEventListener('ended',()=>{if(currentTrack>=0 && currentTrack<playlist.length-1) nextTrack(1); else {updatePlayer();renderPlaylist()}});
+    audioEngine.addEventListener('ended',()=>{if(playlist.length) nextTrack(1); else {updatePlayer();renderPlaylist()}});
     audioEngine.addEventListener('error',()=>notify('Không thể tải audio. Kiểm tra lại link hoặc file.'));
     window.addEventListener('beforeunload',()=>playlist.forEach(track=>{if(track.objectUrl)URL.revokeObjectURL(track.url)}));
 
