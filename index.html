@@ -1017,7 +1017,7 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
         {name:'Thế giới của anh',url:'./assets/audio/track-02-the-gioi-cua-anh.mp3'},
         {name:'Để dành cho em',url:'./assets/audio/track-03-de-danh-cho-em.mp3'}
       ],
-      musicTracksVersion:2
+      musicTracksVersion:3
     };
     let config = structuredClone(DEFAULTS);
     let localPhotos = ['','','','','',''];
@@ -1058,11 +1058,11 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
         photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
         musicTracks:cleanMusicTracks(
-          Number(data.musicTracksVersion || 0) >= 2
+          Number(data.musicTracksVersion || 0) >= 3
             ? data.musicTracks
             : DEFAULTS.musicTracks
         ),
-        musicTracksVersion:2
+        musicTracksVersion:3
       };
     }
     function decodeShared() {
@@ -1420,6 +1420,8 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     }
 
     const audioEngine = $('audioEngine');
+    audioEngine.preload = 'metadata';
+    audioEngine.playsInline = true;
     let playlist = [];
     let currentTrack = -1;
     let shuffleEnabled = false;
@@ -1434,7 +1436,7 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
         objectUrl:false
       }));
       currentTrack = playlist.length ? 0 : -1;
-      if (currentTrack >= 0) audioEngine.src = playlist[0].url;
+      if (currentTrack >= 0) audioEngine.src = new URL(playlist[0].url,document.baseURI).href;
       else {
         audioEngine.pause();
         audioEngine.removeAttribute('src');
@@ -1555,7 +1557,7 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     function selectTrack(index,autoplay=false) {
       if (!playlist[index]) return;
       currentTrack = index;
-      audioEngine.src = playlist[index].url;
+      audioEngine.src = new URL(playlist[index].url,document.baseURI).href;
       audioEngine.load();
       updatePlayer();
       renderPlaylist();
@@ -1592,12 +1594,20 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     async function togglePlayback() {
       if (currentTrack < 0) {
         openModal('musicModal');
-        notify('Thêm một bài nhạc trước nhé.');
+        notify('Danh sách nhạc đang trống. Hãy thêm tệp MP3 hoặc link audio công khai nhé.');
         return;
       }
       if (audioEngine.paused) {
-        try { await audioEngine.play(); }
-        catch(error) { notify('Không phát được nguồn audio này. Kiểm tra định dạng hoặc đường dẫn nhé.'); }
+        try {
+          if (!audioEngine.src) audioEngine.src = new URL(playlist[currentTrack].url,document.baseURI).href;
+          if (audioEngine.ended) audioEngine.currentTime = 0;
+          await audioEngine.play();
+        } catch(error) {
+          const message = error && error.name === 'NotAllowedError'
+            ? 'Trình duyệt đang chặn phát nhạc. Hãy bấm nút phát trực tiếp trên trang nhé.'
+            : 'Không tải được bài nhạc. Có thể tệp chưa nằm trên website hoặc đường dẫn bị lỗi.';
+          notify(message);
+        }
       } else audioEngine.pause();
       updatePlayer();
       renderPlaylist();
@@ -1713,9 +1723,11 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
     audioEngine.addEventListener('error',()=>{
       const track = playlist[currentTrack];
       if (!track) return;
-      $('widgetStatus').textContent = 'KHÔNG TẢI ĐƯỢC BÀI';
-      $('managerStatus').textContent = 'KHÔNG TẢI ĐƯỢC BÀI';
-      notify('Không tải được "' + track.name + '". Kiểm tra tệp trong assets/audio hoặc đường dẫn công khai.');
+      $('miniSubtitle').textContent = 'KIỂM TRA TỆP MP3 CÔNG KHAI';
+      $('managerTrackSubtitle').textContent = 'Không tìm thấy tệp hoặc định dạng không được hỗ trợ.';
+      $('widgetStatus').textContent = 'LỖI TẢI ÂM THANH';
+      $('managerStatus').textContent = 'LỖI TẢI ÂM THANH';
+      notify('Không tải được "' + track.name + '". Kiểm tra tệp MP3 trong thư mục assets/audio.');
     });
     window.addEventListener('beforeunload',()=>playlist.forEach(track=>{if(track.objectUrl)URL.revokeObjectURL(track.url)}));
 
