@@ -1561,6 +1561,80 @@ body.calm-mode .tea-friend{animation:none!important}
       .widget-wave.playing i{animation:none!important}
     }
   </style>
+  <style id="single-screen-redesign-v10">
+    /* Keep the homepage focused: greeting, birthday and cake in the first view. */
+    .moments,.footer{display:none!important}
+    .hero-copy .birthday-panel{
+      width:100%;margin:18px 0 0;padding:15px 16px;
+      grid-template-columns:minmax(0,1fr) minmax(145px,.72fr);
+      gap:10px;border-radius:21px;box-shadow:0 10px 30px rgba(103,73,100,.055)
+    }
+    .hero-copy .birthday-title{font-size:23px}
+    .hero-copy .birthday-subtitle{margin:6px 0 10px;font-size:10px;line-height:1.55}
+    .hero-copy .birthday-count-wrap{padding:10px}
+    .hero-copy .birthday-countdown{gap:5px}
+    .hero-copy .count-unit{padding:8px 3px}
+    .hero-copy .count-unit strong{font-size:20px}
+    .hero-copy .count-unit small{font-size:7px}
+    .hero-copy .birthday-favorites{gap:5px;padding-top:9px}
+    .hero-copy .favorite-mascot{width:36px;height:36px}
+    .hero-copy .favorites-label{font-size:6px}
+    .hero-copy .favorite-chip{padding:5px 7px;font-size:7px}
+    .button-fun{padding-inline:14px}
+    #funModal{align-items:center;padding:22px}
+    #funModal .fun-panel{
+      width:min(1080px,calc(100vw - 44px));max-width:1080px;
+      max-height:92vh;padding:30px;overflow-x:hidden;overflow-y:auto;
+      overscroll-behavior:contain
+    }
+    #funModal .fun-modal-heading{margin:0 0 22px;padding-right:46px}
+    #funModal .fun-modal-heading h2{margin:5px 0 7px}
+    #funModal .sweet-anime-park,#funModal .favorite-worlds{
+      width:100%;margin:0 0 26px
+    }
+    #funModal .favorite-worlds{margin-bottom:0}
+    @media(max-width:760px){
+      .hero-copy .birthday-panel{
+        grid-template-columns:minmax(0,1fr) minmax(126px,.7fr);
+        gap:8px;margin-top:13px;padding:12px
+      }
+      .hero-copy .birthday-title{font-size:20px}
+      .hero-copy .birthday-subtitle{display:none}
+      .hero-copy .birthday-kicker{font-size:6px;letter-spacing:.11em}
+      .hero-copy .birthday-date-line{gap:5px}
+      .hero-copy .birthday-calendar{width:32px;height:32px;font-size:16px}
+      .hero-copy .birthday-date-text small{font-size:6px}
+      .hero-copy .birthday-date-text strong{font-size:12px}
+      .hero-copy .birthday-age{margin-left:0;padding:4px 6px;font-size:7px}
+      .hero-copy .birthday-edit{min-height:28px;padding:0 7px;font-size:7px}
+      .hero-copy .birthday-count-wrap{padding:7px}
+      .hero-copy .count-unit{padding:7px 2px}
+      .hero-copy .count-unit strong{font-size:17px}
+      .hero-copy .count-unit small{font-size:6px}
+      .hero-copy .birthday-favorites{grid-column:1/-1;padding-top:7px}
+      .hero-copy .favorite-mascot{width:30px;height:30px}
+      .hero-copy .favorite-chip{padding:4px 6px;font-size:6.5px}
+      .hero-signoff{display:none}
+      .hero-actions{margin-top:14px;gap:7px}
+      .hero-actions .button{min-height:42px;font-size:10px}
+      .art-stage{min-height:clamp(220px,55vw,290px);margin-top:0}
+      #funModal{align-items:flex-end;padding:0}
+      #funModal .fun-panel{
+        width:100%;max-width:100%;max-height:92dvh;
+        padding:27px 17px max(24px,env(safe-area-inset-bottom));
+        border-radius:22px 22px 0 0
+      }
+      #funModal .sweet-anime-park,#funModal .favorite-worlds{width:100%;margin-bottom:22px}
+    }
+    @media(max-width:420px){
+      .hero-copy .birthday-panel{grid-template-columns:minmax(0,1fr) 124px;padding:10px}
+      .hero-copy .birthday-date-text strong{font-size:11px}
+      .hero-copy .birthday-edit{font-size:6px}
+      .hero-copy .favorite-chip{font-size:6px;padding-inline:5px}
+      .art-stage{min-height:225px}
+      #funModal .fun-modal-heading h2{font-size:25px}
+    }
+  </style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -1593,11 +1667,40 @@ body.calm-mode .tea-friend{animation:none!important}
       <div class="hero-actions">
         <button class="button button-main" id="openLetter" type="button"><span>Đọc lời nhắn</span><span aria-hidden="true">↗</span></button>
         <button class="button button-outline" id="openGallery" type="button"><span aria-hidden="true">▧</span> Xem album</button>
+        <button class="button button-outline button-fun" id="openFun" type="button"><span aria-hidden="true">✧</span> Khám phá thế giới</button>
       </div>
       <div class="hero-signoff">
         <span class="signoff-mark">✿</span>
         <span><b>SAKURA, AI & SWEET LITTLE THINGS</b><small>Một ngày đặc biệt được gói bằng phép màu và những món ngọt.</small></span>
       </div>
+      <section class="birthday-panel reveal-on-scroll" id="birthdayPanel" aria-labelledby="birthdayTitle">
+    <div class="birthday-copy">
+      <p class="birthday-kicker"><span>✿</span> SAVE THE DATE · A DAY TO CELEBRATE</p>
+      <h2 class="birthday-title" id="birthdayTitle">Ngày đặc biệt của cậu.</h2>
+      <p class="birthday-subtitle">Ngày sinh được giữ lại như một dấu mốc nhỏ — để mỗi năm, niềm vui lại có lý do quay về.</p>
+      <div class="birthday-date-line">
+        <span class="birthday-calendar" aria-hidden="true">♡</span>
+        <span class="birthday-date-text"><small>NGÀY / THÁNG / NĂM SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
+        <span class="birthday-age" id="birthdayAge" hidden></span>
+        <button class="birthday-edit" id="birthdayEditButton" type="button">＋ Đặt ngày sinh</button>
+      </div>
+    </div>
+    <div class="birthday-count-wrap">
+      <p class="countdown-caption" id="countdownCaption">ĐẾM NGƯỢC ĐẾN NGÀY ĐẶC BIỆT</p>
+      <div class="birthday-countdown" id="birthdayCountdown" aria-live="polite">
+        <div class="count-unit"><strong id="countDays">—</strong><small>NGÀY</small></div>
+        <div class="count-unit"><strong id="countHours">—</strong><small>GIỜ</small></div>
+        <div class="count-unit"><strong id="countMinutes">—</strong><small>PHÚT</small></div>
+      </div>
+    </div>
+    <div class="birthday-favorites" aria-label="Những điều cậu ấy yêu thích">
+      <img class="favorite-mascot" src="./assets/mascots/chibi-pudding-cat.svg" alt="Mèo chibi ngồi trong cốc pudding dâu" width="72" height="68" loading="lazy" decoding="async">
+      <span class="favorites-label">A FEW FAVORITE THINGS</span>
+      <span class="favorite-chip sakura"><span>✿</span> Sakura · Thủ lĩnh thẻ bài</span>
+      <span class="favorite-chip idol"><span>✦</span> Ai Hoshino · Oshi no Ko</span>
+      <span class="favorite-chip sweets"><span>♡</span> Tiệm bánh & đồ ngọt</span>
+    </div>
+  </section>
     </section>
     <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
       <div class="art-halo"></div>
@@ -1653,36 +1756,17 @@ body.calm-mode .tea-friend{animation:none!important}
     </section>
   </main>
 
-  <section class="birthday-panel wrap reveal-on-scroll" id="birthdayPanel" aria-labelledby="birthdayTitle">
-    <div class="birthday-copy">
-      <p class="birthday-kicker"><span>✿</span> SAVE THE DATE · A DAY TO CELEBRATE</p>
-      <h2 class="birthday-title" id="birthdayTitle">Ngày đặc biệt của cậu.</h2>
-      <p class="birthday-subtitle">Ngày sinh được giữ lại như một dấu mốc nhỏ — để mỗi năm, niềm vui lại có lý do quay về.</p>
-      <div class="birthday-date-line">
-        <span class="birthday-calendar" aria-hidden="true">♡</span>
-        <span class="birthday-date-text"><small>NGÀY / THÁNG / NĂM SINH</small><strong id="birthdayDateText">Đang chờ ngày sinh</strong></span>
-        <span class="birthday-age" id="birthdayAge" hidden></span>
-        <button class="birthday-edit" id="birthdayEditButton" type="button">＋ Đặt ngày sinh</button>
-      </div>
-    </div>
-    <div class="birthday-count-wrap">
-      <p class="countdown-caption" id="countdownCaption">ĐẾM NGƯỢC ĐẾN NGÀY ĐẶC BIỆT</p>
-      <div class="birthday-countdown" id="birthdayCountdown" aria-live="polite">
-        <div class="count-unit"><strong id="countDays">—</strong><small>NGÀY</small></div>
-        <div class="count-unit"><strong id="countHours">—</strong><small>GIỜ</small></div>
-        <div class="count-unit"><strong id="countMinutes">—</strong><small>PHÚT</small></div>
-      </div>
-    </div>
-    <div class="birthday-favorites" aria-label="Những điều cậu ấy yêu thích">
-      <img class="favorite-mascot" src="./assets/mascots/chibi-pudding-cat.svg" alt="Mèo chibi ngồi trong cốc pudding dâu" width="72" height="68" loading="lazy" decoding="async">
-      <span class="favorites-label">A FEW FAVORITE THINGS</span>
-      <span class="favorite-chip sakura"><span>✿</span> Sakura · Thủ lĩnh thẻ bài</span>
-      <span class="favorite-chip idol"><span>✦</span> Ai Hoshino · Oshi no Ko</span>
-      <span class="favorite-chip sweets"><span>♡</span> Tiệm bánh & đồ ngọt</span>
-    </div>
-  </section>
+  
 
-  <section class="sweet-anime-park wrap reveal-on-scroll" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
+  <div class="modal fun-modal" id="funModal" aria-hidden="true">
+    <section class="panel wide fun-panel" role="dialog" aria-modal="true" aria-labelledby="funModalTitle">
+      <button class="close" data-close aria-label="Đóng">×</button>
+      <header class="fun-modal-heading">
+        <p class="kicker">SWEET LITTLE WORLDS · 02</p>
+        <h2 id="funModalTitle">Một khu vườn dành riêng cho cậu.</h2>
+        <p class="subcopy">Mở tiệc cùng hội chibi, lật thẻ phép thuật và thắp sáng sân khấu idol.</p>
+      </header>
+<section class="sweet-anime-park wrap reveal-on-scroll" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
     <header class="park-heading">
       <div><p class="section-label">A LITTLE ANIME TEA PARTY · 03</p><h2 id="sweetAnimeTitle">Tiệm bánh của những người bạn chibi.</h2><p class="park-subtitle">Một góc nhỏ để Sakura, cô nàng idol và hội thú bông cùng mở tiệc.</p></div>
       <span class="park-head-stamp">♡ SWEET DAY ♡</span>
@@ -1757,6 +1841,9 @@ body.calm-mode .tea-friend{animation:none!important}
       <div class="sweet-treats" aria-label="Món ngọt yêu thích"><span>🍓</span><span>🧁</span><span>🍮</span><span>🍰</span></div>
     </div>
   </section>
+
+    </section>
+  </div>
 
   <section class="moments wrap reveal-on-scroll">
     <div class="moments-head">
@@ -2825,6 +2912,7 @@ body.calm-mode .tea-friend{animation:none!important}
     try { setCalmMode(localStorage.getItem('a-little-day-calm-mode')==='1'); } catch(error) { setCalmMode(false); }
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
+    $('openFun').addEventListener('click',()=>openModal('funModal'));
     $('openLetter').addEventListener('click',()=>openModal('letterModal'));
     $('navLetter').addEventListener('click',()=>openModal('letterModal'));
     $('dockLetter').addEventListener('click',()=>openModal('letterModal'));
