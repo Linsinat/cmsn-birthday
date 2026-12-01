@@ -521,6 +521,176 @@ body.dark-theme .cake-art > ellipse[fill="#9a7a79"]{fill:#000;opacity:.28}
 body.calm-mode .floating-decor{display:none}
 body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{animation:none!important}
 
+
+/* ===== A LITTLE DAY · visual refinement v4 ===== */
+:root{
+  --paper:#faf6f3;--surface:#fffdfb;--surface-2:#f4ecef;
+  --ink:#40343d;--muted:#897b85;--soft:#b09da7;
+  --rose:#d58fa1;--rose-deep:#ad687d;--rose-pale:#f5e6e9;
+  --line:#eee1e3;--shadow:0 18px 55px rgba(87,59,72,.10);
+}
+body{background:var(--paper);color:var(--ink)}
+.topbar{position:relative;z-index:15}
+.top-btn,.button,.moment-link,.gallery-control,.manager-control,.dock-btn,.utility-item{
+  -webkit-tap-highlight-color:transparent;
+}
+.top-btn{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.top-btn:not(.primary){border-color:rgba(225,209,215,.65);background:rgba(255,253,251,.56)}
+.top-btn.primary{box-shadow:0 5px 14px rgba(65,48,60,.13)}
+.button{box-shadow:0 5px 15px rgba(90,59,73,.06)}
+.button-main{box-shadow:0 4px 0 #91546a,0 9px 18px rgba(173,104,125,.13)}
+.moment-link{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.moment-link:focus-visible,.gallery-control:focus-visible,.manager-control:focus-visible{
+  outline:3px solid rgba(169,191,208,.8);outline-offset:3px
+}
+.art-disc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 26px 70px rgba(110,83,96,.09)}
+.art-stamp{box-shadow:0 10px 26px rgba(80,55,69,.08)}
+.art-caption{letter-spacing:.01em}
+.modal{z-index:100}
+.panel{box-shadow:0 26px 90px rgba(34,24,32,.24)}
+.panel h2{letter-spacing:-.035em}
+.close{transition:transform .18s,background .18s,color .18s}
+.close:hover{transform:rotate(90deg)}
+.gallery-main{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.thumb{transition:border-color .2s,transform .2s,box-shadow .2s}
+.thumb.active{box-shadow:0 5px 16px rgba(173,104,125,.17)}
+.editor-tabs{border:1px solid rgba(220,205,211,.45)}
+.editor-tab{transition:background .18s,color .18s,box-shadow .18s}
+.field input,.field textarea,.direct-audio-row input{
+  transition:border-color .18s,box-shadow .18s,background .18s
+}
+.listen-panel{box-shadow:0 10px 28px rgba(55,45,58,.10)}
+.manager-control,.widget-play,.widget-more,.widget-collapse,.remove-track{
+  transition:transform .18s,background .18s,border-color .18s,box-shadow .18s
+}
+.manager-control:hover:not(:disabled),.widget-play:hover,.widget-more:hover,.remove-track:hover{
+  transform:translateY(-1px)
+}
+.manager-control.primary{box-shadow:0 5px 13px rgba(211,141,160,.24)}
+.playlist-row{transition:background .18s,border-color .18s,transform .18s}
+.playlist-row.current{box-shadow:0 4px 14px rgba(173,104,125,.08)}
+.audio-import{transition:border-color .18s,background .18s,transform .18s}
+.audio-import:hover{border-color:#bbaedb;transform:translateY(-1px)}
+.music-add{overflow:hidden}
+.music-add>summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music-add>summary:after{content:"＋";color:var(--rose-deep);font-size:16px}
+.music-add[open]>summary:after{content:"−"}
+.toast{max-width:min(92vw,460px);backdrop-filter:blur(14px)}
+body.dark-theme{
+  color-scheme:dark;
+  --paper:#211d24;--surface:#2b252e;--surface-2:#352d38;
+  --ink:#f2e8ed;--muted:#c0afb9;--soft:#9b8994;
+  --rose:#d99cad;--rose-deep:#d99cad;--rose-pale:#493541;
+  --line:#4b3d49;--shadow:0 18px 55px rgba(0,0,0,.25);
+  background:#211d24;color:#f2e8ed
+}
+body:not(.dark-theme){color-scheme:light}
+body.dark-theme .topbar{border-color:#4b3d49}
+body.dark-theme .top-btn:not(.primary){
+  background:rgba(48,40,50,.72);border-color:#4b3d49;color:#eadce5
+}
+body.dark-theme .top-btn.primary{background:#d38da0;border-color:#d38da0;color:#2a2028}
+body.dark-theme .top-btn:hover:not(.primary){background:#3b303d;border-color:#76596b}
+body.dark-theme .mark{background:#302832;border-color:#5a4855;color:#e5a6b8}
+body.dark-theme .moment-link{
+  background:rgba(48,40,50,.88);border-color:#4b3d49;color:#eddee5;
+  box-shadow:0 9px 25px rgba(0,0,0,.14)
+}
+body.dark-theme .moment-link:hover{border-color:#876477}
+body.dark-theme .moment-text strong{color:#f2e7ed}
+body.dark-theme .moment-text small,body.dark-theme .moment-arrow{color:#bbaab5}
+body.dark-theme .moment-num,body.dark-theme .moment-link:nth-child(n) .moment-num{
+  background:#493541;color:#e5b2c1
+}
+body.dark-theme .art-stamp{
+  background:rgba(49,39,49,.88);border-color:#806176;color:#e5b2c1;
+  box-shadow:0 10px 30px rgba(0,0,0,.22)
+}
+body.dark-theme .art-caption,body.dark-theme .tiny-note,body.dark-theme .section-label,
+body.dark-theme .section-side,body.dark-theme .footer{color:#b9a8b3}
+body.dark-theme .footer b{color:#e5a6b8}
+body.dark-theme .modal{background:rgba(13,10,15,.68)}
+body.dark-theme .modal .panel{
+  background:#2c252e;border-color:#5a4855;color:#eee3e9;
+  box-shadow:0 25px 90px rgba(0,0,0,.42)
+}
+body.dark-theme .panel h2,body.dark-theme .panel h3{color:#f2e6ec}
+body.dark-theme .kicker{color:#dfa4b6}
+body.dark-theme .subcopy,body.dark-theme .helper{color:#c0afb9}
+body.dark-theme .close{
+  background:#392f3c;border-color:#5a4855;color:#eadce5
+}
+body.dark-theme .letter-paper{
+  background:#352d38;border-color:#534350;border-left-color:#d08fa3;color:#e5d9e1
+}
+body.dark-theme .signature{color:#e4a8b9}
+body.dark-theme .wish-quote{background:#333f3b;color:#e1eee7;border-color:#52655d}
+body.dark-theme .gallery-main,body.dark-theme .gallery-empty{
+  background:linear-gradient(145deg,#354548,#463541 65%,#443d36);border-color:#594958
+}
+body.dark-theme .gallery-empty-inner,body.dark-theme .gallery-empty p{color:#d0c0cb}
+body.dark-theme .gallery-empty-mark{border-color:#a7768a;color:#e3a6b7}
+body.dark-theme .gallery-caption{color:#d9cad3}
+body.dark-theme .gallery-control{
+  background:#392f3c;border-color:#594958;color:#e6d8e1
+}
+body.dark-theme .thumb{background:#3a303b}
+body.dark-theme .thumb.active{border-color:#d89caf}
+body.dark-theme .editor-tabs{background:#342b37;border-color:#514150}
+body.dark-theme .editor-tab{color:#c3b2bd}
+body.dark-theme .editor-tab.active{background:#514050;color:#f5eaf0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+body.dark-theme .field label{color:#e0d1da}
+body.dark-theme .field input,body.dark-theme .field textarea,
+body.dark-theme .photo-edit input,body.dark-theme .direct-audio-row input{
+  background:#302832;border-color:#574657;color:#f2e8ed
+}
+body.dark-theme .field input::placeholder,body.dark-theme .field textarea::placeholder,
+body.dark-theme .direct-audio-row input::placeholder{color:#a996a3}
+body.dark-theme .photo-edit{background:#302832;border-color:#574657}
+body.dark-theme .photo-edit-preview{background:linear-gradient(145deg,#354548,#463541);color:#e3a6b7}
+body.dark-theme .editor-bottom{
+  background:rgba(44,37,46,.97);border-color:#574657
+}
+body.dark-theme .personal-player-details{background:#352d38;border-color:#534350}
+body.dark-theme .personal-player-details>summary{color:#e6d8e1}
+body.dark-theme .queue-heading{border-color:#524451}
+body.dark-theme .queue-heading h3{color:#f2e6ec}
+body.dark-theme .queue-eyebrow,body.dark-theme .queue-count,
+body.dark-theme .queue-footnote,body.dark-theme .music-foot{color:#bbaab5}
+body.dark-theme .playlist-row{background:#302832;border-color:#514250}
+body.dark-theme .playlist-row.current{background:#41313e;border-color:#a67489}
+body.dark-theme .playlist-title{color:#f0e4eb}
+body.dark-theme .playlist-kind{color:#bbaab5}
+body.dark-theme .playlist-index{background:#493541;color:#e7b4c2}
+body.dark-theme .remove-track{background:#493541;color:#e7b4c2}
+body.dark-theme .playlist-empty{background:#392f3c;color:#d1c1cb}
+body.dark-theme .music-add{background:#302832;border-color:#746076}
+body.dark-theme .music-add>summary{color:#eadde5}
+body.dark-theme .music-add>summary:after{color:#e5a6b8}
+body.dark-theme .audio-import{background:#373041;border-color:#645475}
+body.dark-theme .audio-import-icon{background:#514766;color:#e4d8fb}
+body.dark-theme .audio-import strong,body.dark-theme .direct-audio>label{color:#f0e5ed}
+body.dark-theme .audio-import small,body.dark-theme .direct-audio>small{color:#c0b2c3}
+body.dark-theme .utility-item{background:#302832;border-color:#514250}
+body.dark-theme .utility-item strong{color:#f2e6ec}
+body.dark-theme .utility-item small{color:#bbaab5}
+body.dark-theme .utility-icon{background:#493541;color:#e5b2c1}
+body.dark-theme .mobile-dock{
+  background:rgba(43,35,45,.96);border-color:#594958;
+  box-shadow:0 9px 28px rgba(0,0,0,.34)
+}
+body.dark-theme .dock-btn{color:#d7c7d1}
+body.dark-theme .dock-btn:active{background:#493541}
+body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:#f0e5ec}
+@media(max-width:700px){
+  .hero{padding-bottom:6px}
+  .art-stage{margin-top:3px}
+  .music-modal .panel{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .mini-player{z-index:80}
+}
+@media(prefers-reduced-motion:reduce){
+  .mini-player .record-disc,.mini-player .widget-wave i{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -842,8 +1012,12 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       signature:'Thương mến, ♡',
       photoUrls:['','','','','',''],
       photoCaptions:['một ngày đáng nhớ','một khoảnh khắc vui','một điều thân thương','những ngày bình thường','một tấm hình muốn giữ','một kỷ niệm nữa'],
-      musicTracks:[],
-      musicTracksVersion:1
+      musicTracks:[
+        {name:'Hãy đến đây bên anh trong một chiều mùa thu',url:'./assets/audio/track-01-chieu-mua-thu.mp3'},
+        {name:'Thế giới của anh',url:'./assets/audio/track-02-the-gioi-cua-anh.mp3'},
+        {name:'Để dành cho em',url:'./assets/audio/track-03-de-danh-cho-em.mp3'}
+      ],
+      musicTracksVersion:2
     };
     let config = structuredClone(DEFAULTS);
     let localPhotos = ['','','','','',''];
@@ -866,8 +1040,9 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         const url = String(item && item.url || '').trim().slice(0,1200);
         if (!url) return null;
         try {
-          const parsed = new URL(url);
+          const parsed = new URL(url,location.href);
           if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+          if (parsed.origin === location.origin && !/^\.\/?assets\/audio\/[\w.-]+\.mp3$/i.test(url)) return null;
           return {name:String(item.name || 'Bài hát').slice(0,80),url};
         } catch(error) { return null; }
       }).filter(Boolean);
@@ -883,11 +1058,11 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
         photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
         musicTracks:cleanMusicTracks(
-          Object.prototype.hasOwnProperty.call(input || {},'musicTracksVersion')
+          Number(data.musicTracksVersion || 0) >= 2
             ? data.musicTracks
             : DEFAULTS.musicTracks
         ),
-        musicTracksVersion:1
+        musicTracksVersion:2
       };
     }
     function decodeShared() {
@@ -1149,7 +1324,8 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         signature:$('editSignature').value.trim(),
         photoUrls:urls,
         photoCaptions:Array.from(document.querySelectorAll('[data-photo-caption]'),input=>input.value.trim()),
-        musicTracks:config.musicTracks
+        musicTracks:config.musicTracks,
+        musicTracksVersion:2
       });
       urls.forEach((url,i)=>{if(url) localPhotos[i]=''});
     }
@@ -1212,6 +1388,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     function setTheme(mode) {
       const dark = mode === 'dark';
       document.body.classList.toggle('dark-theme',dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       $('themeIcon').textContent = dark ? '☼' : '☾';
       $('themeToggle').setAttribute('aria-label',dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');
       $('themeToggle').title = dark ? 'Đổi sang giao diện sáng' : 'Đổi sang giao diện tối';
@@ -1253,7 +1430,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       playlist = config.musicTracks.map(track=>({
         name:track.name,
         url:track.url,
-        kind:'url',
+        kind:track.url.startsWith('./assets/audio/') ? 'asset' : 'url',
         objectUrl:false
       }));
       currentTrack = playlist.length ? 0 : -1;
@@ -1282,7 +1459,9 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       $('miniPlayer').classList.toggle('is-playing',isPlaying);
       $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
       $('miniTitle').textContent = hasTrack ? track.name : 'Một chút âm nhạc nhé';
-      $('miniSubtitle').textContent = hasTrack ? (track.kind === 'builtin' ? 'NHẠC RIÊNG CỦA WEBSITE' : track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO CÔNG KHAI') : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
+      $('miniSubtitle').textContent = hasTrack
+        ? (track.kind === 'asset' ? 'NHẠC ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO CÔNG KHAI')
+        : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
       $('widgetStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'MỘT GÓC ÂM NHẠC';
       $('togglePlayback').textContent = isPlaying ? 'Ⅱ' : '▶';
       $('togglePlayback').setAttribute('aria-label',isPlaying?'Tạm dừng nhạc':'Phát nhạc');
@@ -1292,7 +1471,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       $('managerStatus').parentElement.classList.toggle('is-playing',isPlaying);
       $('managerTrackTitle').textContent = hasTrack ? track.name : 'Chưa chọn bài nhạc';
       $('managerTrackSubtitle').textContent = hasTrack
-        ? (track.kind === 'builtin' ? 'NHẠC GỐC ĐƯỢC TẠO SẴN TRONG WEBSITE' : track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
+        ? (track.kind === 'asset' ? 'TỆP MP3 ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
         : 'Thêm một bài để bắt đầu nghe nhé.';
       $('managerRecord').classList.toggle('playing',isPlaying);
       $('managerPlay').textContent = isPlaying ? 'Ⅱ' : '▶';
@@ -1355,7 +1534,9 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         title.textContent = track.name;
         const source = document.createElement('small');
         source.className = 'playlist-kind';
-        source.textContent = active && !audioEngine.paused ? 'ĐANG PHÁT' : (track.kind === 'builtin' ? 'NHẠC CÓ SẴN' : track.kind === 'file' ? 'CHỈ TRÊN THIẾT BỊ NÀY' : 'URL CÔNG KHAI');
+        source.textContent = active && !audioEngine.paused
+          ? 'ĐANG PHÁT'
+          : (track.kind === 'asset' ? 'MP3 ĐI KÈM WEBSITE' : track.kind === 'file' ? 'CHỈ TRÊN THIẾT BỊ NÀY' : 'URL CÔNG KHAI');
         meta.append(title,source);
         select.append(num,meta);
         select.addEventListener('click',()=>active ? togglePlayback() : selectTrack(index,true));
@@ -1391,7 +1572,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       const wasCurrent = index === currentTrack;
       const shouldResume = wasCurrent && !audioEngine.paused && !audioEngine.ended;
       if (track.objectUrl) URL.revokeObjectURL(track.url);
-      if (track.kind === 'url') {
+      if (track.kind === 'url' || track.kind === 'asset') {
         config.musicTracks = config.musicTracks.filter(item=>item.url !== track.url);
         saveLocal();
       }
@@ -1532,9 +1713,9 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     audioEngine.addEventListener('error',()=>{
       const track = playlist[currentTrack];
       if (!track) return;
-      $('widgetStatus').textContent = 'LỖI TẢI AUDIO';
-      $('managerStatus').textContent = 'LỖI TẢI AUDIO';
-      notify('Không tải được "' + track.name + '". Hãy kiểm tra link công khai và định dạng tệp.');
+      $('widgetStatus').textContent = 'KHÔNG TẢI ĐƯỢC BÀI';
+      $('managerStatus').textContent = 'KHÔNG TẢI ĐƯỢC BÀI';
+      notify('Không tải được "' + track.name + '". Kiểm tra tệp trong assets/audio hoặc đường dẫn công khai.');
     });
     window.addEventListener('beforeunload',()=>playlist.forEach(track=>{if(track.objectUrl)URL.revokeObjectURL(track.url)}));
 
