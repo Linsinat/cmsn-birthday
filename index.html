@@ -742,7 +742,7 @@ body{font-family:var(--sans)}
 .kicker{font-size:9px;letter-spacing:.18em;font-weight:800}
 .subcopy{font-size:12px;line-height:1.85}
 .album-panel,.gallery-panel,.music-library-panel{overflow-y:auto;overscroll-behavior:contain}
-.gallery-panel{
+.panel.wide.gallery-panel{
   width:min(1060px,100%);max-height:min(90svh,850px);
   padding:34px 38px 27px;background:#fffaf7;border-radius:23px
 }
@@ -938,7 +938,7 @@ body{font-family:var(--sans)}
 .playlist-empty strong{font:500 16px var(--serif);color:#6a565f}
 .playlist-empty small{font-size:10px;color:#a18e94}
 .playlist-row{
-  display:grid;grid-template-columns:32px minmax(0,1fr) 31px;align-items:center;gap:9px;
+  display:grid;grid-template-columns:minmax(0,1fr) 31px;align-items:center;gap:9px;
   min-width:0;padding:9px 7px;border:0;border-bottom:1px solid #f0e6e1;
   background:transparent;transition:background .16s
 }
