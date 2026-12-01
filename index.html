@@ -738,10 +738,66 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
 @media(prefers-reduced-motion:reduce){.widget-wave i{transition:none!important}}
 
 </style>
+
+<style id="cute-anime-sakura-layer">
+/* Sakura × magical-girl × idol sparkle × patisserie — original CSS ornaments */
+.sakura-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sakura-petal{position:absolute;top:-34px;width:13px;height:18px;border-radius:90% 8% 90% 8%;background:linear-gradient(145deg,#ffeaf0,#e9a9bd);opacity:0;filter:drop-shadow(0 3px 4px rgba(180,112,143,.12));animation:petal-fall 12s linear infinite}
+.sakura-petal:nth-child(1){left:12%;animation-delay:-2s;animation-duration:13s}
+.sakura-petal:nth-child(2){left:31%;width:9px;height:14px;animation-delay:-8s;animation-duration:15s}
+.sakura-petal:nth-child(3){left:66%;animation-delay:-5s;animation-duration:14s}
+.sakura-petal:nth-child(4){left:87%;width:10px;height:15px;animation-delay:-10s;animation-duration:16s}
+@keyframes petal-fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:.75}85%{opacity:.55}100%{transform:translate3d(55px,105vh,0) rotate(500deg);opacity:0}}
+.anime-charms{position:absolute;inset:0;z-index:3;pointer-events:none}
+.charm{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 5px 9px rgba(119,82,112,.13));animation:charm-float 4.8s ease-in-out infinite}
+.charm-card{left:2%;top:17%;width:58px;height:76px;border:1px solid rgba(190,144,181,.7);border-radius:10px;background:linear-gradient(145deg,#fff8fc,#e9e2f7);transform:rotate(-12deg);box-shadow:inset 0 0 0 4px rgba(255,255,255,.65),0 8px 20px rgba(120,91,133,.12)}
+.charm-card:before{content:"✧";font:29px Georgia;color:#b38cc5;text-shadow:0 0 12px #fff}
+.charm-card:after{content:"MAGIC";position:absolute;bottom:7px;color:#a987b6;font:700 7px var(--sans);letter-spacing:.16em}
+.charm-star{right:1%;top:35%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#f8d9e6 23% 52%,rgba(255,255,255,.25) 53%);color:#bc7298;font-size:30px}
+.charm-star:after{content:"✦";position:absolute;right:-4px;top:-7px;font-size:18px;color:#e1b76f}
+.charm-sweet{left:7%;bottom:17%;width:48px;height:48px;border:1px solid #f0d8df;border-radius:16px;background:#fff7f3;color:#d18ca0;font-size:25px;transform:rotate(9deg);animation-delay:-1.4s}
+.charm-sweet:after{content:"";position:absolute;inset:6px;border:1px dashed #e8c1ce;border-radius:11px}
+.charm-ribbon{right:8%;bottom:12%;font-size:27px;color:#c88ba3;animation-delay:-2.2s}
+@keyframes charm-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:4deg}}
+.art-stage:before{content:"";position:absolute;z-index:0;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,transparent,#f5dce7 12%,transparent 24%,#e6e1f5 38%,transparent 53%,#f5e7ce 70%,transparent 88%);opacity:.38;filter:blur(13px);animation:slowspin 38s linear infinite}
+.art-disc{z-index:0}
+.cake-art{z-index:2}
+.art-stage .art-caption{z-index:4}
+.gallery-main img{transition:filter .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.gallery-main:hover img{transform:scale(1.018)}
+.thumb img{transition:transform .35s}
+.thumb:hover img{transform:scale(1.06)}
+.gallery-empty-mark{position:relative;animation:charm-float 3.8s ease-in-out infinite}
+.gallery-empty-mark:after{content:"✦";position:absolute;right:-13px;top:-10px;color:#d9a4b6;font-size:17px}
+body.dark-theme .sakura-petal{background:linear-gradient(145deg,#f4dce9,#b77b9b);opacity:.65}
+body.dark-theme .charm-card{background:linear-gradient(145deg,#44354c,#342c43);border-color:#80658e}
+body.dark-theme .charm-card:before{color:#d8b0e8}
+body.dark-theme .charm-card:after{color:#c6a4d2}
+body.dark-theme .charm-star{background:radial-gradient(circle,#fff4fa 0 22%,#9b6688 23% 52%,rgba(255,255,255,.08) 53%);color:#f6c4dc}
+body.dark-theme .charm-sweet{background:#40323d;border-color:#755466;color:#efb8cb}
+body.calm-mode .sakura-drift,body.calm-mode .anime-charms{display:none}
+body.calm-mode .art-stage:before{animation:none}
+@media(max-width:700px){
+ .sakura-petal{width:9px;height:13px}
+ .charm-card{left:0;top:14%;width:39px;height:53px}
+ .charm-card:before{font-size:21px}
+ .charm-card:after{font-size:5px;bottom:5px}
+ .charm-star{right:0;top:32%;width:39px;height:39px;font-size:22px}
+ .charm-sweet{left:1%;bottom:17%;width:35px;height:35px;font-size:19px;border-radius:12px}
+ .charm-sweet:after{inset:4px;border-radius:8px}
+ .charm-ribbon{right:2%;bottom:13%;font-size:20px}
+ .art-stage:before{width:83%}
+}
+@media(prefers-reduced-motion:reduce){
+ .sakura-petal,.charm,.art-stage:before,.gallery-empty-mark{animation:none!important}
+}
+</style>
+
 </head>
 <body>
   <div class="page-bg"></div>
   <div class="floating-decor" aria-hidden="true">
+    <div class="sakura-drift" aria-hidden="true"><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i><i class="sakura-petal"></i></div>
     <span class="float-star star-one">✧</span><span class="float-star star-two">✦</span>
     <span class="float-star star-three">✳</span><span class="float-star star-four">✧</span>
     <span class="float-orbit orbit-one"></span><span class="float-orbit orbit-two"></span>
@@ -775,6 +831,7 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
 
     <section class="art-stage" aria-label="Minh họa bánh sinh nhật">
       <div class="art-disc"></div>
+      <div class="anime-charms" aria-hidden="true"><span class="charm charm-card"></span><span class="charm charm-star">✦</span><span class="charm charm-sweet">♡</span><span class="charm charm-ribbon">୨୧</span></div>
       <div class="art-stamp">a wish<br>for you<br>✳</div>
       <span class="art-spark spark-a">✧</span><span class="art-spark spark-b">✦</span>
       <svg class="cake-art" id="cake" viewBox="0 0 440 420" role="button" tabindex="0" aria-label="Chạm bánh để thổi nến">
