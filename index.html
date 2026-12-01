@@ -696,31 +696,11 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     <header class="music-heading">
       <p class="kicker">THE LITTLE LISTENING ROOM <span>· 04</span></p>
       <h2 id="musicTitle">Bật một bài cậu thích.</h2>
-      <p class="subcopy">Ba ca khúc Dangrangto trong album chính thức. Bấm Play một lần; Spotify sẽ phát tiếp các bài trong album.</p>
+      <p class="subcopy">Chọn các MP3 cậu có sẵn để nghe ngay. Danh sách sẽ tự chuyển sang bài kế tiếp khi bài hiện tại kết thúc.</p>
     </header>
 
 
-    <div class="spotify-feature">
-      <div class="spotify-feature-top">
-        <span class="spotify-mark" aria-hidden="true">♫</span>
-        <span class="spotify-meta">
-          <strong>để dành cho em · Dangrangto, DONAL</strong>
-          <small>Mini-EP chính thức · 3 ca khúc · Spotify</small>
-        </span>
-      </div>
-      <iframe
-        title="Trình phát album để dành cho em của Dangrangto và DONAL trên Spotify"
-        src="https://open.spotify.com/embed/album/3mrqTdaFHJQVN4lQp5D6pw?utm_source=generator&theme=0"
-        width="100%" height="352" frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"></iframe>
-      <div class="spotify-fallback">
-        <span>Trình phát dùng nguồn chính thức; tự chuyển bài theo thứ tự album.</span>
-        <a href="https://open.spotify.com/album/3mrqTdaFHJQVN4lQp5D6pw" target="_blank" rel="noopener noreferrer">Mở album trên Spotify ↗</a>
-      </div>
-    </div>
-    <details class="personal-player-details">
-      <summary>Phát thêm nhạc riêng từ thiết bị hoặc đường dẫn audio</summary>
+    <div class="personal-player-details">
     <div class="music-room">
       <section class="listen-panel" aria-label="Trình phát nhạc">
         <div class="listen-artwork" id="managerRecord" aria-hidden="true">
@@ -771,7 +751,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       </aside>
     </div>
 
-    <details class="music-add">
+    <details class="music-add" open>
       <summary><span class="add-summary-title">Thêm nhạc vào danh sách</span><small>từ thiết bị hoặc đường dẫn audio</small></summary>
       <div class="music-add-content">
         <label class="audio-import" for="musicFiles">
@@ -789,11 +769,10 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     </details>
 
     <div class="music-foot">
-      <span>Nhạc mặc định có sẵn cho mọi người. Link audio công khai sẽ theo link thiệp; tệp chọn từ máy chỉ phát trên thiết bị này.</span>
-      <a class="spotify-link" href="https://open.spotify.com/intl-vi/artist/5xY6E5PMZNtz9jDvxTRiGI?si=df741af935a94d36" target="_blank" rel="noopener noreferrer">Mở Spotify ↗</a>
+      <span>MP3 chọn từ thiết bị chỉ phát trên thiết bị này. Muốn người nhận nghe cùng, cần nguồn audio được phép chia sẻ công khai.</span>
     </div>
 
-    </details>
+    </div>
   </section></div>
   <div class="modal" id="toolsModal" aria-hidden="true"><section class="panel utility-panel" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
