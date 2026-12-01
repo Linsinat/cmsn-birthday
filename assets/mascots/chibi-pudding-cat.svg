@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" role="img" aria-labelledby="title desc">
+<title id="title">Original pudding-cat mascot</title><desc id="desc">A tiny cream-colored cat sitting in a strawberry pudding cup with a cherry on top.</desc>
+<defs>
+ <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe6ef"/><stop offset="1" stop-color="#e5b4d2"/></linearGradient>
+ <linearGradient id="pudding" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7a5"/><stop offset="1" stop-color="#e8b963"/></linearGradient>
+ <linearGradient id="cat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#f0dacd"/></linearGradient>
+</defs>
+<style>
+ @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+ @keyframes blink{0%,45%,49%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
+ .body{animation:bounce 3.5s ease-in-out infinite}
+ .lid{transform-origin:center;animation:blink 4.2s infinite}
+ @media(prefers-reduced-motion:reduce){.body,.lid{animation:none!important}}
+</style>
+<ellipse cx="110" cy="190" rx="72" ry="9" fill="#9d768c" opacity=".12"/>
+<g class="body">
+ <path d="M40 95Q42 76 68 70Q110 55 152 70Q178 76 180 95L166 174Q110 199 54 174Z" fill="url(#cup)" stroke="#d89bb8" stroke-width="3"/>
+ <path d="M50 96Q110 110 170 96" fill="none" stroke="#fff8fb" stroke-width="5" opacity=".9"/>
+ <path d="M60 85Q64 41 110 41Q156 41 160 85Q140 103 110 100Q80 103 60 85Z" fill="url(#pudding)" stroke="#d2a052" stroke-width="3"/>
+ <path d="M70 82Q110 96 150 82" fill="none" stroke="#fff2cb" stroke-width="5" stroke-linecap="round"/>
+ <!-- cat ears and head -->
+ <path d="M69 106L61 70Q60 59 72 67L91 83Q110 77 129 83L148 67Q160 59 159 70L151 106Q166 125 153 149Q137 171 110 171Q83 171 67 149Q54 125 69 106Z" fill="url(#cat)" stroke="#d5b6a7" stroke-width="3"/>
+ <path d="M70 76L84 91L68 101Z" fill="#e9b3bf"/><path d="M150 76L136 91L152 101Z" fill="#e9b3bf"/>
+ <ellipse cx="91" cy="125" rx="6" ry="9" fill="#65546a"/><ellipse cx="129" cy="125" rx="6" ry="9" fill="#65546a"/>
+ <g class="lid" fill="#f0c5c5"><path d="M83 125Q91 113 99 125Q91 136 83 125Z"/><path d="M121 125Q129 113 137 125Q129 136 121 125Z"/></g>
+ <path d="M105 140Q110 146 115 140" fill="none" stroke="#bd8184" stroke-width="2.5" stroke-linecap="round"/>
+ <g fill="#ef9eae" opacity=".6"><ellipse cx="76" cy="140" rx="8" ry="4"/><ellipse cx="144" cy="140" rx="8" ry="4"/></g>
+ <path d="M86 164Q110 174 134 164" fill="none" stroke="#e0b5c0" stroke-width="3" stroke-linecap="round"/>
+ <!-- cherry -->
+ <path d="M109 47Q109 28 127 21" fill="none" stroke="#7b9b76" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="133" cy="20" r="10" fill="#e58b9a" stroke="#c36e83" stroke-width="2"/>
+ <ellipse cx="130" cy="16" rx="3" ry="4" fill="#fff" opacity=".8"/>
+</g>
+<g fill="#fff"><path d="M27 49l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M188 125l4 8 8 3-8 3-4 8-3-8-8-3 8-3z"/></g>
+</svg>
