@@ -1812,7 +1812,7 @@ body{font-family:var(--sans)}
       $('miniEqualizer').classList.toggle('playing',isPlaying);
 
       $('managerStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'CHƯA CÓ BÀI HÁT';
-      $('managerStatus').classList.toggle('is-playing',isPlaying);
+      $('managerStatus').parentElement.classList.toggle('is-playing',isPlaying);
       $('managerTrackTitle').textContent = hasTrack ? track.name : 'Chưa chọn bài nhạc';
       $('managerTrackSubtitle').textContent = hasTrack
         ? (track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
