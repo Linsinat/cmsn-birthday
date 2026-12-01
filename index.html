@@ -1660,7 +1660,18 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
       audioEngine.load();
       updatePlayer();
       renderPlaylist();
-      if (autoplay) audioEngine.play().then(()=>{updatePlayer();renderPlaylist()}).catch(()=>notify('Trình duyệt chưa cho phát. Chạm nút phát thêm lần nữa nhé.'));
+      if (autoplay) {
+        const playSelected = async () => {
+          try {
+            if (prepareSpectrum() && audioContext.state === 'suspended') await audioContext.resume();
+            await audioEngine.play();
+            updatePlayer();renderPlaylist();
+          } catch (error) {
+            notify('Trình duyệt chưa cho phát. Chạm nút phát thêm lần nữa nhé.');
+          }
+        };
+        playSelected();
+      }
     }
     function addTrack(name,url,kind,objectUrl=false) {
       playlist.push({name,url,kind,objectUrl});
@@ -1698,6 +1709,7 @@ body.dark-theme .toast{background:rgba(48,39,50,.96);border-color:#685565;color:
       }
       if (audioEngine.paused) {
         try {
+          if (prepareSpectrum() && audioContext.state === 'suspended') await audioContext.resume();
           if (!audioEngine.src) audioEngine.src = new URL(playlist[currentTrack].url,document.baseURI).href;
           if (audioEngine.ended) audioEngine.currentTime = 0;
           await audioEngine.play();
