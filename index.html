@@ -1635,6 +1635,37 @@ body.calm-mode .tea-friend{animation:none!important}
       #funModal .fun-modal-heading h2{font-size:25px}
     }
   </style>
+  <style id="chibi-proportion-redesign-v11">
+    /* Original two-head chibi proportions: larger head, compact body, short limbs. */
+    .magical-sticker{width:clamp(132px,15vw,178px)!important;left:-2%!important;bottom:-1%!important}
+    .idol-sticker{width:clamp(120px,13vw,154px)!important;right:-1%!important;bottom:0!important}
+    .magical-sticker img,.idol-sticker img{
+      width:100%;height:auto;filter:drop-shadow(0 12px 13px rgba(119,76,111,.18));
+      transform-origin:50% 88%
+    }
+    .magical-sticker:hover img{transform:translateY(-4px) rotate(-2deg)}
+    .idol-sticker img{animation:chibiIdolBob 3.8s ease-in-out infinite}
+    @keyframes chibiIdolBob{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-5px) rotate(-1deg)}}
+    .tea-friend-sakura{width:clamp(132px,15vw,174px)!important;left:1%!important}
+    .tea-friend-idol{width:clamp(120px,14vw,160px)!important;right:19%!important}
+    .idol-stage-chibi{width:clamp(142px,16vw,184px)!important;max-height:238px!important}
+    @media(max-width:760px){
+      .magical-sticker{width:clamp(91px,22vw,116px)!important;left:-3px!important;bottom:2px!important}
+      .idol-sticker{width:clamp(82px,20vw,106px)!important;right:-2px!important;bottom:2px!important}
+      .tea-friend-sakura{width:clamp(91px,23vw,120px)!important;left:0!important}
+      .tea-friend-idol{width:clamp(84px,21vw,112px)!important;right:18%!important}
+      .idol-stage-chibi{width:clamp(118px,36vw,150px)!important;max-height:190px!important}
+    }
+    @media(max-width:420px){
+      .magical-sticker{width:91px!important}
+      .idol-sticker{width:83px!important}
+      .tea-friend-sakura{width:88px!important}
+      .tea-friend-idol{width:82px!important;right:18%!important}
+      .idol-stage-chibi{width:118px!important}
+    }
+    @media(prefers-reduced-motion:reduce){.idol-sticker img{animation:none!important}}
+    body.calm-mode .idol-sticker img{animation:none!important}
+  </style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -1735,12 +1766,12 @@ body.calm-mode .tea-friend{animation:none!important}
         <g fill="#fffdfa" opacity=".85"><path d="M95 302l7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/><path d="M344 298l5 9 9 5-9 5-5 9-5-9-9-5 9-5z"/></g>
       </svg>
       <button class="chibi-sticker magical-sticker" id="mascotCheer" type="button" aria-label="Chạm vào cô bé phép thuật để nhận một lời cổ vũ" title="Chạm thử nhé!">
-        <img src="./assets/mascots/chibi-magical-girl.svg" alt="Cô bé chibi phép thuật tóc hồng, cầm quyền trượng ngôi sao" width="120" height="140" decoding="async">
+        <img src="./assets/mascots/chibi-magical-girl.svg" alt="Cô bé phép thuật chibi hai đầu, đầu tròn lớn, tóc hồng đào, mắt tím long lanh và cây trượng sao" width="180" height="210" decoding="async">
         <span class="chibi-bubble">Cậu sẽ có một ngày thật tuyệt! <b>♡</b></span>
         <span class="sticker-spark sticker-spark-one">✦</span><span class="sticker-spark sticker-spark-two">✧</span>
       </button>
       <div class="chibi-sticker idol-sticker" aria-hidden="true">
-        <img src="./assets/mascots/chibi-idol-star.svg" alt="" width="110" height="128" loading="eager" decoding="async">
+        <img src="./assets/mascots/chibi-idol-star.svg" alt="Cô bé idol chibi hai đầu với tóc tím hồng và đôi mắt sao" width="165" height="193" loading="eager" decoding="async">
         <span class="idol-caption">shine bright!</span>
         <span class="sticker-spark sticker-spark-three">✧</span>
       </div>
