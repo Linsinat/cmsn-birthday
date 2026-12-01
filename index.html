@@ -123,7 +123,51 @@ h1 em{display:block;margin-top:2px;color:var(--rose-deep);font-weight:500}
 .footer b{color:var(--rose-deep)}
 .footer .footer-right{font:italic 13px var(--serif);letter-spacing:0;text-transform:none}
 .mobile-dock{display:none}
-.mini-player{display:none!important}
+.mini-player{position:fixed;z-index:80;right:clamp(14px,2vw,30px);bottom:22px;width:min(356px,calc(100vw - 28px));display:none;font-family:var(--sans);pointer-events:none}
+.mini-player.has-track{display:block}
+.widget-card{overflow:hidden;padding:13px 14px 10px;border:1px solid rgba(255,255,255,.76);border-radius:19px;background:rgba(255,252,251,.94);color:#51434d;box-shadow:0 16px 48px rgba(64,45,58,.20);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:auto}
+.widget-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.widget-brand{display:flex;align-items:center;gap:8px;color:#98858f;font-size:8px;font-weight:900;letter-spacing:.16em}
+.widget-brand i,.widget-kicker i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#c9899e;box-shadow:0 0 0 4px #f5e8ed}
+.widget-collapse{width:25px;height:25px;border:1px solid #eee0e3;border-radius:8px;background:#fff;color:#806b77;font-size:15px}
+.widget-main{display:grid;grid-template-columns:54px minmax(0,1fr) 36px 28px;align-items:center;gap:10px}
+.record-scene{position:relative;width:54px;height:54px;overflow:hidden;border-radius:13px;background:linear-gradient(140deg,#ead8df,#dce9e3 58%,#eee2d7)}
+.record-sleeve{position:absolute;inset:7px;background:#fbf5f5;border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(90,66,81,.12)}
+.record-disc{position:absolute;left:7px;top:8px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #5f5360;border-radius:50%;background:repeating-radial-gradient(circle,#514752 0 2px,#342e38 3px 4px);box-shadow:0 3px 7px rgba(30,20,30,.22)}
+.record-label{width:12px;height:12px;border-radius:50%;background:#d99bad;border:2px solid #f6e8ec}
+.record-arm{position:absolute;right:8px;top:6px;width:3px;height:26px;border-radius:4px;background:#9a7789;transform:rotate(-22deg);transform-origin:top}
+.record-spark{position:absolute;right:5px;bottom:3px;color:#a7778d;font-size:11px}
+.mini-player.is-playing .record-disc{animation:recordSpin 4s linear infinite}
+@keyframes recordSpin{to{transform:rotate(360deg)}}
+.widget-track{min-width:0;display:flex;flex-direction:column;gap:4px}
+.widget-kicker{display:flex;align-items:center;gap:7px;color:#a48e99;font-size:7px;font-weight:900;letter-spacing:.12em}
+.widget-kicker i{width:5px;height:5px;flex-basis:5px;box-shadow:none}
+.widget-track strong{overflow:hidden;color:#51414b;font:600 14px/1.25 var(--serif);text-overflow:ellipsis;white-space:nowrap}
+.widget-track small{overflow:hidden;color:#9a8992;font-size:8px;font-weight:800;letter-spacing:.08em;text-overflow:ellipsis;white-space:nowrap}
+.widget-wave{height:12px;display:flex;align-items:center;gap:2px;margin-top:1px}
+.widget-wave i{width:2px;height:4px;border-radius:3px;background:#d8a2b2;transform-origin:center;opacity:.6}
+.widget-wave.playing i{animation:waveBeat .75s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-0.045s);opacity:1}
+@keyframes waveBeat{to{height:11px}}
+.widget-play{width:36px;height:36px;border:0;border-radius:50%;background:#bd7c91;color:white;font-size:14px;box-shadow:0 4px 10px rgba(173,104,125,.2)}
+.widget-more{width:28px;height:32px;border:0;border-radius:9px;background:transparent;color:#907d88;font-size:20px;letter-spacing:1px}
+.widget-footer{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:12px;margin-top:11px;padding-top:9px;border-top:1px solid #f0e3e5}
+.widget-timeline{min-width:0;display:grid;grid-template-columns:29px minmax(0,1fr) 29px;align-items:center;gap:6px;color:#a08f98;font-size:8px;font-variant-numeric:tabular-nums}
+.widget-timeline input,.widget-volume input{width:100%;min-width:0;margin:0;accent-color:#c8879b}
+.widget-volume{display:flex;align-items:center;gap:6px;color:#a18d98;font-size:8px;font-weight:900;letter-spacing:.08em}
+.widget-bottomline{display:flex;justify-content:space-between;margin-top:8px;color:#b1a2aa;font:italic 9px var(--serif)}
+.widget-orb{display:none;align-items:center;justify-content:center;gap:0;width:52px;height:52px;margin-left:auto;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:#fff9f8;box-shadow:0 8px 26px rgba(64,45,58,.2);pointer-events:auto}
+.orb-record{width:31px;height:31px;display:grid;place-items:center;border:1px solid #766575;border-radius:50%;background:repeating-radial-gradient(circle,#514752 0 2px,#342e38 3px 4px);color:#f8e8ed;font-size:9px}
+.orb-record i{width:12px;height:12px;display:grid;place-items:center;border-radius:50%;background:#d99bad;font-style:normal}
+.orb-note{margin-left:-4px;margin-top:-30px;color:#bd7c91;font-size:13px}
+.mini-player.is-collapsed .widget-card{display:none}
+.mini-player.is-collapsed .widget-orb{display:flex}
+body.dark-theme .widget-card{background:rgba(45,37,48,.96);border-color:#62505e;color:#f0e5eb;box-shadow:0 16px 48px rgba(0,0,0,.34)}
+body.dark-theme .widget-collapse{background:#392f3c;border-color:#5a4855;color:#eadce5}
+body.dark-theme .widget-track strong{color:#f2e6ec}
+body.dark-theme .widget-track small,body.dark-theme .widget-kicker,body.dark-theme .widget-bottomline,body.dark-theme .widget-timeline,body.dark-theme .widget-volume{color:#c2b0bd}
+body.dark-theme .widget-footer{border-color:#574653}
+body.dark-theme .widget-orb{background:#352c38;border-color:#685465}
+@media(max-width:700px){.mini-player{right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(350px,calc(100vw - 24px))}.widget-card{padding:11px 12px 9px}.widget-main{grid-template-columns:48px minmax(0,1fr) 34px 26px;gap:8px}.record-scene{width:48px;height:48px}.record-disc{width:36px;height:36px}.widget-footer{grid-template-columns:minmax(0,1fr) 76px;gap:8px}}
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(48,38,47,.48);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
 .modal.open{opacity:1;visibility:visible;pointer-events:auto}
 .panel{position:relative;width:min(590px,100%);max-height:min(88dvh,850px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:34px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:#fffaf8;box-shadow:0 25px 90px rgba(34,24,32,.25);transform:translateY(12px) scale(.99);transition:transform .22s}
@@ -294,7 +338,6 @@ body.dark-theme .modal .panel{background:#2c252e;border-color:#5a4855}
 body.dark-theme .panel h2,body.dark-theme .utility-item strong,body.dark-theme .queue-heading h3{color:#f2e6ec}
 body.dark-theme .subcopy,body.dark-theme .helper{color:#c0afb9}
 body.dark-theme .letter-paper,body.dark-theme .field input,body.dark-theme .field textarea,body.dark-theme .utility-item{background:#352d38;color:#f3e8ed;border-color:#534350}
-body.dark-theme .spotify-feature{background:#352d38;border-color:#534350}
 body.dark-theme .personal-player-details{background:#352d38;border-color:#534350}
 body.dark-theme .wish-quote{background:#333f3b;color:#e1eee7;border-color:#52655d}
 /* Dark theme illustration pass: keep the cake scene coherent with the page palette. */
@@ -308,10 +351,14 @@ body.dark-theme .art-disc:before{border-color:rgba(232,215,225,.28)}
 body.dark-theme .art-disc:after{border-color:rgba(220,169,190,.30)}
 body.dark-theme .cake-art > path[fill="#c7798c"]{fill:#885267;stroke:#c58da2}
 body.dark-theme .cake-art > path[fill="#a9c4d1"]{fill:#526d7a;stroke:#8caebb}
-body.dark-theme .cake-art > ellipse[fill="#f7e9e8"]{fill:#58454f;stroke:#bd8d9c}
-body.dark-theme .cake-art > ellipse[fill="#fffdfa"]{fill:#d8cbd1;stroke:#8c7785}
-body.dark-theme .cake-art > path[fill="#f8eeeb"]{fill:#e1cbd4}
+body.dark-theme .cake-art > ellipse[fill="#f7e9e8"]{fill:#58404d;stroke:#bd8d9c}
+body.dark-theme .cake-art > ellipse[fill="#f8f8f4"]{fill:#c9b9c5;stroke:#7c6978}
+body.dark-theme .cake-art > ellipse[fill="#fffdfa"]{fill:#493b49;stroke:#94788b}
+body.dark-theme .cake-art > path[fill="#fffdfa"]{fill:#cbbbc7;stroke:#8e7789}
+body.dark-theme .cake-art > path[fill="#f8eeeb"]{fill:#d9c4d0}
 body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#c58b9c}
+body.dark-theme .cake-art > g[fill="#fffdfa"] path{fill:#a48b9c}
+body.dark-theme .cake-art > ellipse[fill="#9a7a79"]{fill:#000;opacity:.28}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-11px) rotate(10deg)}}
@@ -763,7 +810,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
         <div class="direct-audio">
           <label for="directAudioUrl">Hoặc dán đường dẫn audio công khai</label>
           <div class="direct-audio-row"><input id="directAudioUrl" type="url" placeholder="https://.../ten-bai-hat.mp3"><button class="button button-main" id="addDirectAudio" type="button">Thêm bài</button></div>
-          <small>Dùng URL HTTPS công khai trỏ thẳng tới MP3, M4A, OGG hoặc WAV để người nhận mở link cũng nghe được. Spotify/YouTube không phải URL tệp audio trực tiếp.</small>
+          <small>Dùng URL HTTPS công khai trỏ thẳng tới MP3, M4A, OGG hoặc WAV để người nhận mở link cũng nghe được.</small>
         </div>
       </div>
     </details>
@@ -1206,62 +1253,20 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
     let shuffleEnabled = false;
     let repeatOneEnabled = false;
     audioEngine.volume = 0.78;
-    function createBirthdayThemeUrl() {
-      // A short original instrumental motif, synthesized locally so every visitor has the same default soundtrack.
-      const sampleRate = 22050;
-      const duration = 20;
-      const total = sampleRate * duration;
-      const chordProgression = [
-        [261.63,329.63,392.00],
-        [196.00,246.94,293.66],
-        [220.00,261.63,329.63],
-        [174.61,220.00,261.63]
-      ];
-      const bassNotes = [130.81,98.00,110.00,87.31];
-      const melody = [76,79,81,79,76,74,72,74,76,79,84,83,81,79,76,72,74,76,79,76,74,71,69,71,72,76,79,81,79,76,74,72];
-      const bytes = new ArrayBuffer(44 + total * 2);
-      const view = new DataView(bytes);
-      const write = (offset,value)=>{ for(let i=0;i<value.length;i++) view.setUint8(offset+i,value.charCodeAt(i)); };
-      write(0,'RIFF'); view.setUint32(4,36+total*2,true); write(8,'WAVE');
-      write(12,'fmt '); view.setUint32(16,16,true); view.setUint16(20,1,true);
-      view.setUint16(22,1,true); view.setUint32(24,sampleRate,true); view.setUint32(28,sampleRate*2,true);
-      view.setUint16(32,2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,total*2,true);
-      const midiFrequency = note=>440*Math.pow(2,(note-69)/12);
-      let peak = 0;
-      const samples = new Float32Array(total);
-      for(let i=0;i<total;i++){
-        const t=i/sampleRate;
-        const section=Math.min(3,Math.floor(t/5));
-        const local=t-section*5;
-        const fade=Math.min(1,t/.75,(duration-t)/.9);
-        let pad=0;
-        chordProgression[section].forEach((frequency,index)=>{
-          const phase=2*Math.PI*frequency*t;
-          pad += Math.sin(phase + index*.12)*.027 + Math.sin(phase*2)*.006;
-        });
-        const beat=Math.floor(t/.625);
-        const noteIndex=beat%melody.length;
-        const within=t-beat*.625;
-        const freq=midiFrequency(melody[noteIndex]);
-        const pluckEnv=Math.exp(-within*3.9)*Math.min(1,within*65);
-        const pluck=(Math.sin(2*Math.PI*freq*within)+.22*Math.sin(2*Math.PI*freq*2*within))*pluckEnv*.115;
-        const bassFreq=bassNotes[section];
-        const bass=Math.sin(2*Math.PI*bassFreq*t)*(.018 + .008*Math.sin(2*Math.PI*1.25*t));
-        const shimmer=Math.sin(2*Math.PI*(freq*2.01)*t)*pluckEnv*.012;
-        const value=(pad+bass+pluck+shimmer)*Math.max(0,fade)*.88;
-        samples[i]=value;
-        peak=Math.max(peak,Math.abs(value));
-      }
-      const gain=peak>.82?.82/peak:1;
-      for(let i=0;i<total;i++) view.setInt16(44+i*2,Math.max(-1,Math.min(1,samples[i]*gain))*32767,true);
-      return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
-    }
     function initializePlaylist() {
-      const builtInUrl=createBirthdayThemeUrl();
-      playlist=[{name:'A Little Birthday Waltz',url:builtInUrl,kind:'builtin',objectUrl:true}];
-      config.musicTracks.forEach(track=>playlist.push({name:track.name,url:track.url,kind:'url',objectUrl:false}));
-      currentTrack=0;
-      audioEngine.src=playlist[0].url;
+      config.musicTracks = cleanMusicTracks(config.musicTracks);
+      playlist = config.musicTracks.map(track=>({
+        name:track.name,
+        url:track.url,
+        kind:'url',
+        objectUrl:false
+      }));
+      currentTrack = playlist.length ? 0 : -1;
+      if (currentTrack >= 0) audioEngine.src = playlist[0].url;
+      else {
+        audioEngine.pause();
+        audioEngine.removeAttribute('src');
+      }
       audioEngine.load();
       renderPlaylist();
       updatePlayer();
@@ -1278,6 +1283,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       const hasTrack = !!track;
       const isPlaying = hasTrack && !audioEngine.paused;
       $('miniPlayer').classList.toggle('has-track',hasTrack);
+      $('miniPlayer').setAttribute('aria-hidden',String(!hasTrack));
       $('miniPlayer').classList.toggle('is-playing',isPlaying);
       $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
       $('miniTitle').textContent = hasTrack ? track.name : 'Một chút âm nhạc nhé';
@@ -1390,7 +1396,10 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       const wasCurrent = index === currentTrack;
       const shouldResume = wasCurrent && !audioEngine.paused && !audioEngine.ended;
       if (track.objectUrl) URL.revokeObjectURL(track.url);
-      if (track.kind === 'url') config.musicTracks = config.musicTracks.filter(item=>item.url !== track.url);
+      if (track.kind === 'url') {
+        config.musicTracks = config.musicTracks.filter(item=>item.url !== track.url);
+        saveLocal();
+      }
       playlist.splice(index,1);
       if (!playlist.length) {
         audioEngine.pause();
@@ -1446,25 +1455,35 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       const value = $('directAudioUrl').value.trim();
       let parsed;
       try { parsed = new URL(value); } catch(error) { notify('Đường dẫn audio chưa hợp lệ.'); return; }
-      if (!['http:','https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
-        notify('Hãy dùng một đường dẫn HTTPS hoặc HTTP công khai.');
-        return;
-      }
-      if (/(^|\.)(youtube\.com|youtu\.be|spotify\.com)$/i.test(parsed.hostname)) {
-        notify('Đây là link nghe trực tuyến, không phải link tệp audio trực tiếp.');
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+        notify('Hãy dùng link HTTPS công khai để nhạc phát được trên website.');
         return;
       }
       let pathName = parsed.pathname.split('/').pop() || '';
       try { pathName = decodeURIComponent(pathName); } catch(error) {}
       const dot = pathName.lastIndexOf('.');
+      const extension = dot > 0 ? pathName.slice(dot + 1).toLowerCase() : '';
+      const allowedExtensions = ['mp3','m4a','ogg','wav','aac','flac','opus'];
+      if (extension && !allowedExtensions.includes(extension)) {
+        notify('Link này không trỏ tới định dạng audio được hỗ trợ.');
+        return;
+      }
       const name = dot > 0 ? pathName.slice(0,dot) : (pathName || 'Bài hát từ đường dẫn');
+      const duplicate = playlist.some(track=>{
+        try { return new URL(track.url).href === parsed.href; } catch(error) { return track.url === value; }
+      });
+      if (duplicate) {
+        notify('Bài này đã có trong danh sách phát rồi.');
+        return;
+      }
       if (config.musicTracks.length >= 8) { notify('Thiệp chỉ chia sẻ tối đa 8 đường dẫn nhạc.'); return; }
-      if (!config.musicTracks.some(track=>track.url===value)) config.musicTracks.push({name,url:value});
-      addTrack(name,value,'url',false);
+      config.musicTracks.push({name,url:parsed.href});
+      addTrack(name,parsed.href,'url',false);
+      saveLocal();
       $('directAudioUrl').value = '';
       renderPlaylist();
       updatePlayer();
-      notify('Đã thêm đường dẫn audio. Nhấn phát để nghe thử nhé.');
+      notify('Đã thêm đường dẫn audio. Bấm phát để nghe thử nhé.');
     }
     $('addDirectAudio').addEventListener('click',addDirectAudio);
     $('directAudioUrl').addEventListener('keydown',event=>{if(event.key==='Enter') addDirectAudio()});
@@ -1515,7 +1534,13 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
       if (repeatOneEnabled) { selectTrack(currentTrack,true); return; }
       nextTrack(1);
     });
-    audioEngine.addEventListener('error',()=>notify('Không thể tải audio. Kiểm tra lại link hoặc file.'));
+    audioEngine.addEventListener('error',()=>{
+      const track = playlist[currentTrack];
+      if (!track) return;
+      $('widgetStatus').textContent = 'LỖI TẢI AUDIO';
+      $('managerStatus').textContent = 'LỖI TẢI AUDIO';
+      notify('Không tải được "' + track.name + '". Hãy kiểm tra link công khai và định dạng tệp.');
+    });
     window.addEventListener('beforeunload',()=>playlist.forEach(track=>{if(track.objectUrl)URL.revokeObjectURL(track.url)}));
 
     loadState();
