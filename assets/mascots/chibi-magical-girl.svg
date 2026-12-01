@@ -1,71 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
-<title id="title">Original magical-girl chibi mascot</title><desc id="desc">A tiny pink-haired magical girl holding a star wand, with a lavender cape and rose bow.</desc>
+<title id="title">Cô bé phép thuật chibi hai đầu</title>
+<desc id="desc">Nhân vật chibi nguyên bản với đầu lớn, tóc hồng đào, mắt long lanh, váy ngắn nhiều lớp và cây trượng ngôi sao.</desc>
 <defs>
- <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0ec"/><stop offset=".55" stop-color="#f1a9c9"/><stop offset="1" stop-color="#c88ec4"/></linearGradient>
- <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7fb"/><stop offset=".55" stop-color="#e9d9f7"/><stop offset="1" stop-color="#d7b9e9"/></linearGradient>
- <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0e6"/><stop offset="1" stop-color="#f6d4ca"/></linearGradient>
- <linearGradient id="wand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4bb"/><stop offset="1" stop-color="#e7b95e"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffeaf3"/><stop offset=".48" stop-color="#f6b5d0"/><stop offset="1" stop-color="#d98fb8"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5ed"/><stop offset="1" stop-color="#f5d5cb"/></linearGradient>
+ <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffafd"/><stop offset=".55" stop-color="#f6d8eb"/><stop offset="1" stop-color="#cbb8ed"/></linearGradient>
+ <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9b77b6"/><stop offset=".5" stop-color="#755a91"/><stop offset="1" stop-color="#453c65"/></linearGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <style>
- @keyframes hairSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
- @keyframes wandGlow{0%,100%{filter:drop-shadow(0 0 2px #f8d58b)}50%{filter:drop-shadow(0 0 10px #ffe9a9)}}
- @keyframes blink{0%,44%,48%,100%{transform:scaleY(0)}46%{transform:scaleY(1)}}
- @keyframes wink{0%,100%{opacity:0}48%,53%{opacity:1}}
- .hair-back{transform-origin:120px 112px;animation:hairSway 4s ease-in-out infinite}
- .wand-star{animation:wandGlow 2.6s ease-in-out infinite}
- .lid{transform-origin:center;animation:blink 4.8s infinite}
- .wink{animation:wink 4.8s infinite}
- @media(prefers-reduced-motion:reduce){.hair-back,.wand-star,.lid,.wink{animation:none!important}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes hair{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
+@keyframes star{0%,100%{transform:scale(.9) rotate(-8deg);opacity:.8}50%{transform:scale(1.12) rotate(8deg);opacity:1}}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+.float{transform-origin:120px 250px;animation:bob 3.8s ease-in-out infinite}.backhair{transform-origin:120px 100px;animation:hair 5s ease-in-out infinite}.twinkle{transform-box:fill-box;transform-origin:center;animation:star 2.5s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 5s infinite}
+@media(prefers-reduced-motion:reduce){.float,.backhair,.twinkle,.eyes{animation:none!important}}
 </style>
-<ellipse cx="119" cy="258" rx="66" ry="10" fill="#85647d" opacity=".12" filter="url(#shadow)"/>
-<!-- hair behind body -->
-<g class="hair-back">
- <path d="M57 119Q35 67 75 34Q120 3 164 34Q211 68 186 141L171 218Q153 239 137 205L119 154L96 211Q75 238 58 204Z" fill="url(#hair)" stroke="#c987b2" stroke-width="3"/>
- <path d="M62 93Q33 131 47 181Q51 208 69 218Q80 185 73 156Z" fill="#e9a7c7" stroke="#c987b2" stroke-width="3"/>
- <path d="M178 94Q207 127 193 181Q188 208 171 218Q162 185 170 153Z" fill="#d99aca" stroke="#c987b2" stroke-width="3"/>
+<ellipse cx="119" cy="263" rx="52" ry="8" fill="#8c6b87" opacity=".13" filter="url(#soft)"/>
+<g class="float">
+ <!-- hair behind head -->
+ <g class="backhair">
+  <path d="M42 105Q26 45 75 23Q120 0 165 23Q215 49 198 111L190 168Q181 202 159 195L151 159L89 159L79 197Q52 203 44 163Z" fill="url(#hair)" stroke="#c982aa" stroke-width="3.5"/>
+  <path d="M48 105Q24 129 37 178Q43 196 61 205Q73 174 64 141Z" fill="#efaac9" stroke="#c982aa" stroke-width="3"/>
+  <path d="M192 105Q216 129 203 178Q197 196 179 205Q167 174 176 141Z" fill="#e6a0c3" stroke="#c982aa" stroke-width="3"/>
+ </g>
+ <!-- tiny body and legs -->
+ <path d="M99 211Q92 228 91 241Q96 248 108 243L118 224Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
+ <path d="M140 211Q148 228 149 241Q144 248 132 243L122 224Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
+ <path d="M86 240Q98 232 111 244Q116 253 104 257H88Q78 252 86 240Z" fill="#fffafd" stroke="#d4b3d2" stroke-width="2"/>
+ <path d="M129 244Q142 232 154 240Q162 252 152 257H136Q124 253 129 244Z" fill="#fffafd" stroke="#d4b3d2" stroke-width="2"/>
+ <path d="M92 183Q120 172 148 183L157 222Q120 242 83 222Z" fill="url(#dress)" stroke="#b69bcf" stroke-width="3"/>
+ <path d="M83 215Q120 230 157 215L163 226Q120 251 77 226Z" fill="#e8c8e9" stroke="#c39dce" stroke-width="2"/>
+ <path d="M104 185L120 201L136 185" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M120 200l5 8 10 1-7 7 2 10-10-5-10 5 2-10-7-7 10-1Z" fill="#f6d88f" stroke="#caa65d" stroke-width="1.5"/>
+ <!-- short arms -->
+ <path d="M91 190Q73 194 68 209Q70 218 80 213L101 201Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
+ <path d="M149 190Q167 194 172 209Q170 218 160 213L139 201Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
+ <!-- big round face -->
+ <path d="M47 100Q43 37 120 31Q197 37 193 100L185 145Q173 177 120 181Q67 177 55 145Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="3"/>
+ <!-- front fringe -->
+ <path d="M43 111Q32 52 79 24Q125 -1 169 29Q209 56 193 119Q177 91 160 73Q143 104 112 101Q78 102 57 126Z" fill="url(#hair)" stroke="#c982aa" stroke-width="3.5"/>
+ <path d="M61 83Q79 43 111 42Q94 70 84 103Q68 108 61 97Z" fill="#fff0f6" opacity=".82"/>
+ <path d="M132 35Q169 36 184 76Q157 64 143 94Q129 78 132 35Z" fill="#fff0f6" opacity=".7"/>
+ <!-- hair ornaments -->
+ <path d="M57 61Q25 34 24 63Q28 83 67 82Q43 105 62 113Q85 103 84 73Z" fill="#f4c0d7" stroke="#c982aa" stroke-width="2.5"/>
+ <path d="M70 69Q95 36 110 52Q117 72 82 86Q102 102 84 114Q63 107 62 83Z" fill="#f8d5e5" stroke="#c982aa" stroke-width="2.5"/>
+ <circle cx="72" cy="82" r="8" fill="#f8df9f" stroke="#d0a85f" stroke-width="2"/>
+ <path d="M174 58l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#f5d98f" stroke="#d0a85f" stroke-width="1.5"/>
+ <!-- eyes large, low on face -->
+ <g class="eyes">
+  <ellipse cx="91" cy="126" rx="16" ry="23" fill="#fff"/>
+  <ellipse cx="149" cy="126" rx="16" ry="23" fill="#fff"/>
+  <ellipse cx="92" cy="128" rx="12" ry="19" fill="url(#iris)"/>
+  <ellipse cx="148" cy="128" rx="12" ry="19" fill="url(#iris)"/>
+  <ellipse cx="91" cy="133" rx="6" ry="9" fill="#3e3557"/>
+  <ellipse cx="147" cy="133" rx="6" ry="9" fill="#3e3557"/>
+  <g fill="#fff"><ellipse cx="86" cy="118" rx="5" ry="7"/><circle cx="99" cy="135" r="3"/><ellipse cx="143" cy="118" rx="5" ry="7"/><circle cx="155" cy="135" r="3"/></g>
+  <path d="M75 113Q89 96 106 111M133 111Q150 96 165 113" fill="none" stroke="#6e526e" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g fill="#ef9eaf" opacity=".68"><ellipse cx="67" cy="151" rx="13" ry="6"/><ellipse cx="173" cy="151" rx="13" ry="6"/></g>
+ <path d="M115 158Q120 163 125 158" fill="none" stroke="#bb7e8b" stroke-width="2.5" stroke-linecap="round"/>
 </g>
-<!-- tiny legs -->
-<path d="M91 218Q82 236 79 247Q81 258 99 256L112 237Z" fill="url(#skin)" stroke="#dba99f" stroke-width="2"/>
-<path d="M141 218Q153 235 158 247Q156 258 138 256L124 237Z" fill="url(#skin)" stroke="#dba99f" stroke-width="2"/>
-<path d="M74 247Q86 239 104 250Q111 260 101 265H77Q65 260 74 247Z" fill="#fff7fb" stroke="#d5b4d6" stroke-width="2"/>
-<path d="M135 250Q151 239 164 247Q173 260 159 265H137Q126 260 135 250Z" fill="#fff7fb" stroke="#d5b4d6" stroke-width="2"/>
-<!-- cape -->
-<path d="M74 142Q45 164 58 226Q90 244 120 225Q151 244 182 226Q195 164 166 142Z" fill="#c9b4e7" stroke="#a58cc7" stroke-width="3"/>
-<!-- dress -->
-<path d="M86 148Q120 132 154 148L166 214Q120 240 74 214Z" fill="url(#dress)" stroke="#b79acb" stroke-width="3"/>
-<path d="M82 196Q120 210 158 196L166 215Q120 242 74 215Z" fill="#f5c5dc" stroke="#d79ab9" stroke-width="2"/>
-<path d="M120 166l7 11 13 2-10 9 2 13-12-6-12 6 2-13-10-9 13-2Z" fill="#fff" stroke="#d8b0da" stroke-width="1.5"/>
-<!-- arms -->
-<path d="M82 157Q60 164 57 190Q61 201 72 194L96 174Z" fill="url(#skin)" stroke="#dba99f" stroke-width="2"/>
-<path d="M154 157Q175 159 185 178Q188 190 176 193L151 176Z" fill="url(#skin)" stroke="#dba99f" stroke-width="2"/>
-<!-- face -->
-<path d="M68 91Q65 49 119 45Q174 48 172 100L164 143Q151 170 120 172Q87 169 76 143Z" fill="url(#skin)" stroke="#dba99f" stroke-width="2.5"/>
-<!-- hair fringe -->
-<path d="M66 102Q56 50 104 34Q151 19 177 62Q184 81 169 111Q157 87 144 75Q128 100 97 96Q83 96 66 112Z" fill="url(#hair)" stroke="#c987b2" stroke-width="3"/>
-<path d="M87 83Q99 56 120 58Q111 81 103 99Q94 104 87 99Z" fill="#ffe5ef" opacity=".75"/>
-<path d="M126 56Q151 55 164 81Q145 72 133 91Q124 85 126 56Z" fill="#ffe5ef" opacity=".65"/>
-<!-- bow -->
-<path d="M74 51Q51 25 43 47Q42 64 75 67Q51 83 62 94Q81 97 92 64Z" fill="#df9fc0" stroke="#b97da5" stroke-width="2"/>
-<path d="M82 61Q102 32 115 47Q121 63 91 72Q109 87 96 97Q78 94 74 70Z" fill="#f5c4d9" stroke="#b97da5" stroke-width="2"/>
-<circle cx="83" cy="67" r="7" fill="#f6df9e" stroke="#cda85f" stroke-width="1.5"/>
-<!-- eyes -->
-<ellipse cx="99" cy="125" rx="10" ry="15" fill="#65516e"/>
-<ellipse cx="143" cy="125" rx="10" ry="15" fill="#65516e"/>
-<ellipse cx="96" cy="120" rx="3.5" ry="5.5" fill="#fff"/>
-<ellipse cx="140" cy="120" rx="3.5" ry="5.5" fill="#fff"/>
-<path class="lid" d="M88 123Q99 108 110 123Q99 136 88 123Z" fill="#d995b8"/>
-<path class="lid" d="M132 123Q143 108 154 123Q143 136 132 123Z" fill="#d995b8"/>
-<path class="wink" d="M89 125q10 8 20 0" fill="none" stroke="#72546e" stroke-width="3" stroke-linecap="round"/>
-<path class="wink" d="M133 125q10 8 20 0" fill="none" stroke="#72546e" stroke-width="3" stroke-linecap="round"/>
-<path d="M115 148Q120 153 126 148" fill="none" stroke="#bd7f88" stroke-width="2.5" stroke-linecap="round"/>
-<ellipse cx="82" cy="145" rx="10" ry="5" fill="#ef9fae" opacity=".6"/><ellipse cx="160" cy="145" rx="10" ry="5" fill="#ef9fae" opacity=".6"/>
-<!-- star wand -->
-<path d="M184 190L204 108" stroke="#c49bde" stroke-width="6" stroke-linecap="round"/>
-<path d="M184 190L204 108" stroke="#fff4ff" stroke-width="2" stroke-linecap="round"/>
-<g class="wand-star" transform="translate(207 89)">
- <path d="M0-25L7-8L25 0L7 7L0 25L-7 7L-25 0L-7-8Z" fill="url(#wand)" stroke="#d0a65f" stroke-width="2"/>
- <circle r="5" fill="#fff"/>
-</g>
-<g fill="#fff" opacity=".95"><path d="M34 126l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><circle cx="192" cy="56" r="3"/></g>
+<!-- wand and little sparkles -->
+<path d="M177 210L207 132" stroke="#b99ad4" stroke-width="6" stroke-linecap="round"/>
+<path d="M177 210L207 132" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<g class="twinkle" transform="translate(210 112)"><path d="M0-22L7-7L22 0L7 7L0 22L-7 7L-22 0L-7-7Z" fill="#f8df9b" stroke="#d2ad65" stroke-width="2"/><circle r="5" fill="#fff"/></g>
+<g class="twinkle" fill="#fff"><path d="M24 151l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><circle cx="198" cy="52" r="4"/></g>
 </svg>
