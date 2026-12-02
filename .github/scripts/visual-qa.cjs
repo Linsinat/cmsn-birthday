@@ -159,11 +159,26 @@ async function screenshot(page, name) {
 
       // Explore bakery: selected treat must update the tray and launch the party.
       await page.locator('#openFun').click();
+      assert(await page.locator('#funModal .fun-panel').evaluate(el => el.scrollTop === 0),
+        target.name + ': explore modal did not open at its first screen');
       assert(!(await page.locator('#exploreBakeryPanel').evaluate(el => el.hidden)),
         target.name + ': bakery tab is not visible by default');
       assert(await page.locator('#exploreSakuraPanel').evaluate(el => el.hidden),
         target.name + ': Sakura panel should be hidden while bakery is active');
       await waitForImages(page, '#teaPartyStage img');
+      await screenshot(page, target.name + '-explore-entry-dark');
+      const dessertLayout = await page.locator('.dessert-picks').evaluate(el => ({
+        display:getComputedStyle(el).display,
+        columns:getComputedStyle(el).gridTemplateColumns,
+        buttonWidth:el.querySelector('.dessert-pick')?.getBoundingClientRect().width || 0,
+      }));
+      assert(dessertLayout.display === 'grid',
+        target.name + ': dessert choices are not rendered as a grid');
+      if(target.mobile)assert(dessertLayout.buttonWidth > 82,
+        target.name + ': dessert buttons are too narrow (' + dessertLayout.buttonWidth + 'px)');
+      const teaBackground = await page.locator('#teaPartyStage').evaluate(el => getComputedStyle(el).backgroundImage);
+      assert(teaBackground.includes('48, 38, 51'),
+        target.name + ': tea stage dark background override is missing');
       await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').click();
       assert(await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').getAttribute('aria-pressed') === 'true',
         target.name + ': selected dessert did not receive aria-pressed');
@@ -173,6 +188,11 @@ async function screenshot(page, name) {
         target.name + ': selected dessert icon did not update');
       assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-partying')),
         target.name + ': selecting dessert did not animate the tea party');
+      assert(await page.locator('#toast').evaluate(el => !el.classList.contains('show')),
+        target.name + ': tea party toast is covering the scene');
+      const partyButtonColor=await page.locator('#teaPartyButton').evaluate(el=>getComputedStyle(el).color);
+      assert(partyButtonColor !== 'rgb(240, 230, 240)',
+        target.name + ': party button label has low contrast');
       await screenshot(page, target.name + '-explore-bakery-dark');
 
       await page.locator('#teaPartyStage .tea-friend-sakura').click({ force: true });
@@ -211,6 +231,11 @@ async function screenshot(page, name) {
         target.name + ': live stage class did not activate');
       assert(await page.locator('#idolStageButton').getAttribute('aria-pressed') === 'true',
         target.name + ': live stage aria-pressed was not updated');
+      assert(await page.locator('#toast').evaluate(el => !el.classList.contains('show')),
+        target.name + ': Ai stage toast is covering the character');
+      const stageTop=await page.locator('#idolStage').evaluate(el => el.getBoundingClientRect().top);
+      if(target.mobile)assert(stageTop < innerHeight*0.8,
+        target.name + ': Ai stage is pushed too far below the first view');
       const exploreMetrics = await page.locator('#funModal .fun-panel').evaluate(el => {
         const r = el.getBoundingClientRect();
         return { top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth };
