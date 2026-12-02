@@ -3861,7 +3861,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
               <span class="tea-party-sign">SWEET DAY TEA PARTY <span>✦</span></span>
               <span class="tea-stage-light light-a" aria-hidden="true"></span><span class="tea-stage-light light-b" aria-hidden="true"></span>
               <span class="tea-stage-floor" aria-hidden="true"></span>
-              <div class="tea-banquet-table" id="teaBanquetTable" aria-hidden="true">
+              <div class="tea-banquet-table" id="teaBanquetTable" hidden aria-hidden="true">
                 <span class="tea-table-ribbon">SWEET LITTLE FEAST</span>
                 <div class="tea-table-surface"><span class="tea-table-treats" id="teaTableTreats"></span></div>
               </div>
@@ -5590,7 +5590,10 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       button.addEventListener('click',()=>chooseDessert(button,true));
     });
     $('randomTreatButton').addEventListener('click',()=>chooseRandomDessert(true));
-    teaPartyButton.addEventListener('click',()=>playTeaParty(3600));
+    teaPartyButton.addEventListener('click',()=>{
+      if(lastDessertIndex<0)chooseRandomDessert(false);
+      playTeaParty(3600);
+    });
     document.querySelectorAll('.tea-friend').forEach(friend=>{
       friend.addEventListener('click',()=>{
         document.querySelectorAll('.tea-friend').forEach(item=>item.classList.toggle('is-talking',item===friend));
