@@ -2612,6 +2612,50 @@ body.dark-theme .art-caption {
   }
 }
 
+
+/* ===== Mobile hero cleanup: no floating controls over the birthday cake ===== */
+@media (max-width: 760px) {
+  /* The bottom dock already opens the music panel; a second floating player
+     and its hint only cover the illustration on a phone. */
+  .mini-player,
+  .mini-player.has-track {
+    display: none !important;
+  }
+  main.hero .art-stage {
+    min-height: 260px !important;
+  }
+  main.hero .cake-button {
+    display: grid;
+    place-items: center;
+    width: min(72%, 250px) !important;
+    max-width: 250px !important;
+    margin-inline: auto;
+  }
+  main.hero .cake-art {
+    display: block;
+    width: 100% !important;
+    max-width: 250px !important;
+    height: auto !important;
+  }
+  main.hero .magical-sticker {
+    width: clamp(68px, 19vw, 78px) !important;
+    bottom: 4% !important;
+  }
+  /* Keep the speech bubble as a reward for tapping the mascot, not a permanent
+     label covering the cake. */
+  main.hero .chibi-bubble {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(6px) scale(.92) !important;
+    pointer-events: none !important;
+  }
+  main.hero .magical-sticker.is-cheering .chibi-bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(.92) !important;
+  }
+}
+
 </style>
 
 </head>
@@ -3811,7 +3855,7 @@ body.dark-theme .art-caption {
       } catch(error) {
         autoStartPending = !!(error && error.name === 'NotAllowedError');
         updatePlayer();
-        if (autoStartPending) notify('Bài nhạc đã sẵn sàng. Chạm vào trang một lần để bật nhạc nhé.');
+        if (autoStartPending && window.innerWidth > 760) notify('Bài nhạc đã sẵn sàng. Chạm vào trang một lần để bật nhạc nhé.');
       }
     }
     function resumePendingAutoplay(event) {
