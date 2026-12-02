@@ -12,6 +12,21 @@ const targets = [
   { name: 'desktop-1365x900', width: 1365, height: 900, dpr: 1, mobile: false },
 ];
 
+async function revealScrollableSections(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(320, Math.floor(innerHeight * 0.72));
+    const max = document.documentElement.scrollHeight;
+    for (let y = 0; y < max; y += step) {
+      window.scrollTo(0, y);
+      await new Promise(resolve => requestAnimationFrame(() =>
+        requestAnimationFrame(resolve)));
+      await new Promise(resolve => setTimeout(resolve, 110));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(750);
+}
+
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -77,6 +92,18 @@ function assert(condition, message) {
       assert(dark.cakeAnimation !== 'none' && dark.cakeAnimation !== 'missing',
         target.name + ': cake idle animation missing');
 
+      await revealScrollableSections(page);
+      const darkRevealStats = await page.evaluate(() => ({
+        visible: [...document.querySelectorAll('.reveal-on-scroll')]
+          .filter(element => element.getClientRects().length).length,
+        revealed: [...document.querySelectorAll('.reveal-on-scroll')]
+          .filter(element => element.getClientRects().length && element.classList.contains('is-visible')).length,
+        pageHeight: document.documentElement.scrollHeight,
+      }));
+      await page.screenshot({
+        path: OUT + '/' + target.name + '-dark-viewport.png',
+        animations: 'disabled',
+      });
       await page.screenshot({
         path: OUT + '/' + target.name + '-dark.png',
         fullPage: true,
@@ -98,6 +125,11 @@ function assert(condition, message) {
       assert(lightAgain.documentWidth <= lightAgain.width + 1,
         target.name + ': horizontal overflow after returning to light mode');
 
+      await revealScrollableSections(page);
+      await page.screenshot({
+        path: OUT + '/' + target.name + '-light-viewport.png',
+        animations: 'disabled',
+      });
       await page.screenshot({
         path: OUT + '/' + target.name + '-light.png',
         fullPage: true,
@@ -107,7 +139,7 @@ function assert(condition, message) {
       assert(pageErrors.length === 0,
         target.name + ': browser JavaScript errors: ' + pageErrors.join(' | '));
 
-      report.push({ target: target.name, light, dark, lightAgain, pageErrors });
+      report.push({ target: target.name, light, dark, lightAgain, darkRevealStats, pageErrors });
       await context.close();
     }
   } finally {
