@@ -1664,11 +1664,11 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 .cake-art:hover{filter:drop-shadow(0 18px 20px rgba(91,65,77,.16))!important}.cake-art:focus-visible{outline:3px solid rgba(189,135,173,.75);outline-offset:7px;border-radius:18px}
 .cake-art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:cakeCandleFlicker 2.1s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(245,194,112,.36))}
 .cake-art .flame-two{animation-delay:-.7s}.cake-art .flame-three{animation-delay:-1.25s}
-.cake-art.candles-off .flame{opacity:0!important;animation:none!important;filter:none!important}
+.cake-button.candles-off .flame{opacity:0!important;animation-play-state:paused!important;filter:none!important;transition:opacity .24s ease!important}
 @keyframes cakeCandleFlicker{0%,100%{transform:scale(.98,.98) rotate(-.5deg);opacity:.88}50%{transform:scale(1.02,1.04) rotate(.5deg);opacity:1}}
 .magical-sticker{width:clamp(70px,8vw,88px)!important;left:2%!important;bottom:4%!important;transform-origin:50% 90%;animation:chibiIdleSoft 4.8s ease-in-out infinite!important;will-change:transform}
 .magical-sticker img{display:block;width:100%;height:auto}.magical-sticker .sticker-spark{opacity:0!important;animation:none!important}
-.magical-sticker.is-cheering{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1)!important}
+.magical-sticker.is-cheering img{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1)!important;transform-origin:50% 88%}
 .magical-sticker.is-cheering .sticker-spark{opacity:1!important;animation:mascotSpark .62s ease-out 1!important}
 @keyframes mascotTapPop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-5px) scale(1.045)}72%{transform:translateY(0) scale(.99)}}
 @keyframes mascotSpark{0%{opacity:0;transform:scale(.65) rotate(0)}45%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:0;transform:scale(.88) rotate(16deg)}}
@@ -1680,7 +1680,7 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 .tea-friend-sakura{left:3%!important}.tea-friend-pudding{left:27%!important}.tea-friend-idol{left:51%!important;right:auto!important}.tea-friend-bunny{left:75%!important;right:auto!important}
 .tea-speech{max-width:150px!important;font-size:10px!important;line-height:1.35!important;box-shadow:0 5px 16px rgba(93,66,89,.08)!important}
 .tea-friend.is-talking .tea-speech{opacity:1;transform:translate(-50%,0) scale(1)}
-.tea-party-stage.is-partying .tea-friend{animation:teaFriendHop .72s cubic-bezier(.2,.75,.3,1) 1 both!important}
+.tea-party-stage.is-partying .tea-friend img{animation:teaFriendHop .76s cubic-bezier(.2,.75,.3,1) 2 both!important;transform-origin:50% 88%}
 @keyframes teaFriendHop{0%,100%{transform:translateY(0)}42%{transform:translateY(-8px)}76%{transform:translateY(-2px)}}
 .tea-party-stage.is-partying .tea-party-button{background:#faeaf1;border-color:#dfaec4}
 .park-head-stamp,.favorite-worlds .sweet-bar{display:none!important}.world-card{box-shadow:0 9px 24px rgba(92,64,88,.055)!important}
@@ -1712,7 +1712,20 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 }
 .confetti{position:fixed;z-index:1200;display:block;width:6px;height:10px;border-radius:2px;pointer-events:none;opacity:1;will-change:transform,opacity;animation:birthdayConfettiDrift 1.25s cubic-bezier(.16,.7,.25,1) forwards}
 @keyframes birthdayConfettiDrift{to{transform:translate3d(var(--x),var(--y),0) rotate(var(--r));opacity:0}}
-body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none!important;transition:none!important}
+body.calm-mode .floating-decor,
+body.calm-mode .art-disc:after,
+body.calm-mode .cake-art,
+body.calm-mode .magical-sticker:not(.is-cheering),
+body.calm-mode .tea-friend:not(.is-talking),
+body.calm-mode .favorite-mascot,
+body.calm-mode .idol-stage-chibi,
+body.calm-mode .idol-mic-charm,
+body.calm-mode .magic-orbit,
+body.calm-mode .sweet-treats span,
+body.calm-mode .record-disc,
+body.calm-mode .widget-wave i,
+body.calm-mode .cake-art .flame{animation:none!important}
+body.calm-mode{scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 
@@ -1792,6 +1805,113 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
   }
 }
 
+
+/* ===== A LITTLE DAY · stable interaction layer ===== */
+.cake-button{
+  position:relative;z-index:3;display:grid;place-items:center;
+  width:min(86%,350px);margin:0;padding:0;border:0;border-radius:18px;
+  background:transparent;box-shadow:none;line-height:0;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.cake-button:focus-visible{outline:3px solid rgba(189,135,173,.75);outline-offset:8px}
+.cake-art{
+  display:block;width:100%!important;max-width:100%!important;height:auto!important;
+  pointer-events:none;transform-origin:50% 68%;
+  animation:birthdayCakeFloat 6.8s cubic-bezier(.45,0,.55,1) infinite!important;
+  backface-visibility:hidden;will-change:transform;
+}
+.cake-art .flame{
+  opacity:1;transform-box:fill-box;transform-origin:50% 100%;
+  animation:cakeCandleFlicker 1.8s ease-in-out infinite;
+  transition:opacity .24s ease,filter .24s ease;
+}
+.cake-art .flame-two{animation-delay:-.58s}
+.cake-art .flame-three{animation-delay:-1.08s}
+.cake-button.candles-off .flame{
+  opacity:0!important;animation-play-state:paused!important;filter:none!important;
+  transition:opacity .24s ease!important;
+}
+.cake-button.is-reacting{animation:cakeTapReaction .48s cubic-bezier(.2,.75,.3,1) both}
+@keyframes cakeTapReaction{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  42%{transform:translate3d(0,-4px,0) scale(1.018)}
+  76%{transform:translate3d(0,0,0) scale(.997)}
+}
+@keyframes birthdayCakeFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(0,-4px,0) rotate(.18deg)}
+}
+.magical-sticker{animation:chibiIdleSoft 4.8s ease-in-out infinite!important;transform-origin:50% 90%;will-change:transform}
+.magical-sticker img{display:block;width:100%;height:auto;transform-origin:50% 88%;backface-visibility:hidden}
+.magical-sticker.is-cheering img{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1) both!important}
+@keyframes chibiIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.3deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(.3deg)}
+}
+@keyframes mascotTapPop{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  38%{transform:translate3d(0,-5px,0) scale(1.045)}
+  72%{transform:translate3d(0,0,0) scale(.995)}
+}
+.tea-friend{animation:teaIdleSoft 4.9s ease-in-out infinite!important;transform-origin:50% 100%;will-change:transform}
+.tea-friend img{display:block;width:100%;height:auto;transform-origin:50% 88%;backface-visibility:hidden}
+.tea-party-stage.is-partying .tea-friend img{
+  animation:teaFriendHop .76s cubic-bezier(.2,.75,.3,1) 2 both!important;
+}
+@keyframes teaIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.25deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(.25deg)}
+}
+@keyframes teaFriendHop{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  42%{transform:translate3d(0,-7px,0) scale(1.025)}
+  76%{transform:translate3d(0,-1px,0) scale(1.005)}
+}
+.cake-art,.magical-sticker,.tea-friend{backface-visibility:hidden}
+
+@media(max-width:760px){
+  /* On phones the floating player becomes a small launcher above the dock.
+     Full playback controls live in the scrollable music sheet. */
+  .mini-player{right:12px;bottom:calc(75px + env(safe-area-inset-bottom));width:52px}
+  .mini-player.is-collapsed{width:48px!important}
+  .mini-player.is-collapsed .widget-orb{display:flex;width:48px;height:48px}
+  .widget-card{padding:9px 10px 8px}
+  .music-modal .music-library-panel{
+    width:100%;max-width:none;max-height:92dvh;min-width:0;
+    padding:24px 14px max(22px,env(safe-area-inset-bottom));
+  }
+  .music-modal .music-room{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:10px 0}
+  .music-modal .listen-panel{padding:13px;min-width:0}
+  .music-modal .listen-artwork{height:100px}
+  .music-modal .manager-controls{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(4px,1.8vw,8px)}
+  .music-modal .manager-control{width:40px;height:40px;flex:0 0 40px}
+  .music-modal .manager-control.primary{width:46px;height:46px;flex-basis:46px}
+  .music-modal .music-playlist{max-height:min(22dvh,170px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .music-modal .queue-panel,.music-modal .listen-panel{min-width:0}
+  .music-modal input[type=range]{min-height:28px;touch-action:pan-y}
+  .music-modal .direct-audio-row input{min-height:46px;font-size:16px}
+  .music-modal .manager-volume{min-height:30px}
+  .widget-volume,.widget-bottomline{display:none}
+  .widget-footer{grid-template-columns:minmax(0,1fr);gap:0;margin-top:7px;padding-top:6px}
+  .widget-timeline{grid-template-columns:29px minmax(0,1fr) 29px;gap:6px}
+}
+@media(max-width:420px){
+  .cake-button{width:min(82%,240px)}
+  .mini-player{right:10px;bottom:calc(75px + env(safe-area-inset-bottom))}
+  .mini-player.is-collapsed{width:46px!important}
+  .mini-player.is-collapsed .widget-orb{width:46px;height:46px}
+  .music-modal .music-library-panel{padding-inline:12px}
+  .music-modal .manager-controls{gap:4px}
+  .music-modal .manager-control{width:38px;height:38px;flex-basis:38px}
+  .music-modal .manager-control.primary{width:44px;height:44px;flex-basis:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cake-button.is-reacting,.cake-art,.magical-sticker,.magical-sticker.is-cheering img,
+  .tea-friend,.tea-party-stage.is-partying .tea-friend img{
+    animation:none!important;will-change:auto!important
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1835,7 +1955,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     </section>
     <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
       <div class="art-disc"></div>
-      <svg class="cake-art" id="cake" viewBox="0 0 440 420" role="button" tabindex="0" aria-label="Chạm bánh để thổi nến" aria-pressed="false">
+      <button class="cake-button" id="cake" type="button" aria-label="Nến đang sáng. Chạm để thổi nến." aria-pressed="true"><svg class="cake-art" viewBox="0 0 440 420" aria-hidden="true">
         <ellipse cx="220" cy="366" rx="155" ry="20" fill="#9a7a79" opacity=".13"/>
         <ellipse cx="220" cy="338" rx="159" ry="29" fill="#fffdfa" stroke="#d8cfc6" stroke-width="3"/>
         <path d="M76 244 Q220 217 364 244 L351 329 Q220 370 89 329Z" fill="#c7798c" stroke="#aa687b" stroke-width="3"/>
@@ -1852,7 +1972,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
         <g class="flame flame-three"><path d="M262 111 C240 86 272 70 263 48 C293 76 287 99 262 111Z" fill="#e8bd72"/><path d="M265 104 C254 89 269 79 266 67 C282 84 275 98 265 104Z" fill="#fff2d0"/></g>
         <path d="M220 297 C200 276 174 290 184 312 Q195 334 220 348 Q245 334 256 312 C266 290 240 276 220 297Z" fill="#f8eeeb" opacity=".92"/>
         <g fill="#fffdfa" opacity=".85"><path d="M95 302l7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/><path d="M344 298l5 9 9 5-9 5-5 9-5-9-9-5 9-5z"/></g>
-      </svg>
+      </svg></button>
       <button class="chibi-sticker magical-sticker" id="mascotCheer" type="button" aria-label="Chạm vào cô bé phép thuật để nhận một lời cổ vũ" title="Chạm thử nhé!">
         <img src="./assets/mascots/chibi-magical-girl.svg" alt="Cô bé phép thuật chibi hai đầu, đầu tròn lớn, tóc hồng đào, mắt tím long lanh và cây trượng sao" width="180" height="210" decoding="async">
         <span class="chibi-bubble">Cậu sẽ có một ngày thật tuyệt! <b>♡</b></span>
@@ -2216,7 +2336,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       <button class="utility-item" id="toolOpenMusic"><span class="utility-icon">♫</span><span><strong>Quản lý nhạc</strong><small>Thêm bài và điều khiển phát</small></span><b>→</b></button>
       <button class="utility-item" id="toolEditPhotos"><span class="utility-icon">＋</span><span><strong>Quản lý ảnh</strong><small>Thêm, xóa, đặt chú thích</small></span><b>→</b></button>
       <button class="utility-item" id="toolNewWish"><span class="utility-icon">✳</span><span><strong>Nhận lời chúc khác</strong><small>Đổi câu chúc ngẫu nhiên</small></span><b>→</b></button>
-      <button class="utility-item" id="toolMotion"><span class="utility-icon">◌</span><span><strong id="motionTitle">Giảm chuyển động</strong><small id="motionDescription">Bật chế độ xem dịu mắt</small></span><b>→</b></button>
+      <button class="utility-item" id="toolMotion" type="button" aria-pressed="false"><span class="utility-icon">◌</span><span><strong id="motionTitle">Giảm chuyển động</strong><small id="motionDescription">Đang bật hiệu ứng · chạm để giảm chuyển động</small></span><b>→</b></button>
     </div>
     <div class="utility-foot"><span>Được thiết kế để dùng bằng một tay trên điện thoại.</span><button class="button button-outline" id="toolEditWords">Chỉnh lời nhắn ✎</button></div>
   </section></div>
@@ -2249,6 +2369,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     let activePhoto = 0;
     let toastTimer = null;
     let candlesOn = true;
+    let cakeReactionTimer = null;
     const modals = [...document.querySelectorAll('.modal')];
     const wishes = [
       'Mong những điều tốt đẹp sẽ tìm được đường đến bên cậu, kể cả những điều cậu chưa kịp gọi tên. ✨',
@@ -2698,8 +2819,9 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     function setCalmMode(active) {
       document.body.classList.toggle('calm-mode',active);
       try { localStorage.setItem('a-little-day-calm-mode',active?'1':'0'); } catch(error) {}
+      $('toolMotion').setAttribute('aria-pressed',String(active));
       $('motionTitle').textContent = active ? 'Bật chuyển động' : 'Giảm chuyển động';
-      $('motionDescription').textContent = active ? 'Khôi phục hiệu ứng trang trí' : 'Bật chế độ xem dịu mắt';
+      $('motionDescription').textContent = active ? 'Đang giảm chuyển động · chạm để khôi phục' : 'Đang bật hiệu ứng · chạm để giảm chuyển động';
     }
     function setTheme(mode) {
       const dark = mode === 'dark';
@@ -2772,7 +2894,8 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       const secs = Math.floor(value%60).toString().padStart(2,'0');
       return mins + ':' + secs;
     }
-    let widgetCollapsed = false;
+    let widgetCollapsed = window.innerWidth <= 760;
+    let activeSeekControl = null;
     function updatePlayer() {
       const track = currentTrack >= 0 ? playlist[currentTrack] : null;
       const hasTrack = !!track;
@@ -2809,8 +2932,8 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
 
       const duration = Number.isFinite(audioEngine.duration) ? audioEngine.duration : 0;
       const progress = duration ? Math.min(100,(audioEngine.currentTime/duration)*100) : 0;
-      $('seekBar').value = progress;
-      $('managerSeek').value = progress;
+      if(activeSeekControl !== 'seekBar') $('seekBar').value = progress;
+      if(activeSeekControl !== 'managerSeek') $('managerSeek').value = progress;
       $('miniCurrentTime').textContent = clock(audioEngine.currentTime);
       $('miniDuration').textContent = clock(duration);
       $('managerCurrentTime').textContent = clock(audioEngine.currentTime);
@@ -3012,8 +3135,22 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       }
       updatePlayer();
     }
-    $('seekBar').addEventListener('input',()=>seekTo($('seekBar').value));
-    $('managerSeek').addEventListener('input',()=>seekTo($('managerSeek').value));
+    function bindSeekControl(id) {
+      const control=$(id);
+      control.addEventListener('pointerdown',()=>{activeSeekControl=id});
+      control.addEventListener('input',()=>seekTo(control.value));
+      const finish=()=>{
+        if(activeSeekControl===id){
+          activeSeekControl=null;
+          updatePlayer();
+        }
+      };
+      control.addEventListener('pointerup',finish);
+      control.addEventListener('pointercancel',finish);
+      control.addEventListener('blur',finish);
+    }
+    bindSeekControl('seekBar');
+    bindSeekControl('managerSeek');
     function setVolume(value) {
       audioEngine.volume = Math.max(0,Math.min(1,Number(value)));
       try { localStorage.setItem(KEY + '-volume',String(audioEngine.volume)); } catch(error) {}
@@ -3039,9 +3176,19 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       updatePlayer();
     });
     $('miniExpand').addEventListener('click',()=>{
+      if(window.innerWidth <= 760){
+        openModal('musicModal');
+        return;
+      }
       widgetCollapsed = false;
       updatePlayer();
     });
+    window.addEventListener('resize',()=>{
+      if(window.innerWidth <= 760 && !widgetCollapsed){
+        widgetCollapsed = true;
+        updatePlayer();
+      }
+    },{passive:true});
     audioEngine.addEventListener('timeupdate',updatePlayer);
     audioEngine.addEventListener('loadedmetadata',updatePlayer);
     audioEngine.addEventListener('durationchange',updatePlayer);
@@ -3168,9 +3315,14 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       candlesOn=!candlesOn;
       const cake=$('cake');
       cake.classList.toggle('candles-off',!candlesOn);
-      cake.setAttribute('aria-pressed',String(!candlesOn));
-      cake.setAttribute('aria-label',candlesOn?'Chạm bánh để thổi nến':'Chạm bánh để thắp nến');
-      if(!candlesOn){burst(12);notify('Ước một điều thật đẹp nhé!');}
+      cake.setAttribute('aria-pressed',String(candlesOn));
+      cake.setAttribute('aria-label',candlesOn?'Nến đang sáng. Chạm để thổi nến.':'Nến đang tắt. Chạm để thắp nến.');
+      cake.classList.remove('is-reacting');
+      void cake.offsetWidth;
+      cake.classList.add('is-reacting');
+      window.clearTimeout(cakeReactionTimer);
+      cakeReactionTimer=window.setTimeout(()=>cake.classList.remove('is-reacting'),520);
+      if(!candlesOn){burst(10);notify('Ước một điều thật đẹp nhé!');}
       else notify('Nến sáng trở lại rồi.');
     }
     $('mascotCheer').addEventListener('click',()=>{
@@ -3277,7 +3429,6 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     });
 
     $('cake').addEventListener('click',toggleCandles);
-    $('cake').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCandles()}});
     document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',closeModal));
     modals.forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)closeModal()}));
     document.addEventListener('keydown',event=>{
