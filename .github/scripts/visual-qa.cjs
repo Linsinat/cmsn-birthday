@@ -353,7 +353,7 @@ async function probeMotion(page, selector) {
       await page.locator('#exploreTabIdol').click();
       await waitForImages(page, '#idolStage img');
       const idolDarkBg=await page.locator('#idolStage').evaluate(el=>getComputedStyle(el).backgroundImage);
-      const idolRgbStops=[...idolDarkBg.matchAll(/rgb\\((\\d+),\\s*(\\d+),\\s*(\\d+)\\)/g)]
+      const idolRgbStops=[...idolDarkBg.matchAll(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/g)]
         .map(match=>match.slice(1,4).map(Number));
       const hasDarkIdolStop=idolRgbStops.some(([r,g,b])=>(.2126*r+.7152*g+.0722*b)<95);
       assert(hasDarkIdolStop,
