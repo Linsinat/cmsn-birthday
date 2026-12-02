@@ -8,11 +8,11 @@
  <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a17ac0"/><stop offset=".55" stop-color="#745b9a"/><stop offset="1" stop-color="#44385e"/></linearGradient>
 </defs>
 <style>
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes twin{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(1deg)}}
 @keyframes glimmer{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.08)}}
 @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
-.float{transform-origin:120px 250px;animation:bob 3.5s ease-in-out infinite}.tails{transform-origin:120px 80px;animation:twin 4s ease-in-out infinite}.shine{transform-box:fill-box;transform-origin:center;animation:glimmer 2s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 5.3s infinite}
+.float{transform-origin:120px 250px;animation:bob 4.4s ease-in-out infinite}.tails{transform-origin:120px 80px;animation:twin 5.2s ease-in-out infinite}.shine{transform-box:fill-box;transform-origin:center;animation:glimmer 3.1s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 5.3s infinite}
 @media(prefers-reduced-motion:reduce){.float,.tails,.shine,.eyes{animation:none!important}}
 </style>
 <ellipse cx="120" cy="263" rx="52" ry="8" fill="#806687" opacity=".13"/>
