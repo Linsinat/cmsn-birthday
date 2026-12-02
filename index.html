@@ -2090,6 +2090,279 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
 }
 
 </style>
+
+<style id="a-little-day-final-mobile-polish">
+:root{
+  --cake-bottom:#d98fa8;
+  --cake-bottom-outline:#b66f89;
+  --cake-bottom-cream:#fff7f1;
+  --cake-cream-outline:#dfc7c9;
+  --cake-top:#a9c9d8;
+  --cake-top-outline:#7f9fb0;
+  --cake-plate:#fffaf5;
+  --cake-plate-outline:#d7c9c6;
+}
+body.dark-theme{
+  --cake-bottom:#c7839e;
+  --cake-bottom-outline:#9e617e;
+  --cake-bottom-cream:#ead6df;
+  --cake-cream-outline:#b99aa9;
+  --cake-top:#84adbf;
+  --cake-top-outline:#64899d;
+  --cake-plate:#4b3c4b;
+  --cake-plate-outline:#8a7186;
+}
+main.hero.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  align-items:stretch;
+  gap:clamp(14px,2.2vw,26px);
+  width:min(1180px,calc(100% - 48px));
+  margin:22px auto 24px;
+}
+main.hero .hero-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+main.hero .art-stage{
+  min-width:0;
+  min-height:clamp(390px,39vw,490px)!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+.cake-art .cake-shadow{fill:rgba(78,56,74,.14)!important}
+.cake-art .cake-plate{fill:var(--cake-plate)!important;stroke:var(--cake-plate-outline)!important}
+.cake-art .cake-bottom-tier{fill:var(--cake-bottom)!important;stroke:var(--cake-bottom-outline)!important}
+.cake-art .cake-bottom-surface{fill:var(--cake-bottom-cream)!important;stroke:var(--cake-cream-outline)!important}
+.cake-art .cake-bottom-icing{fill:var(--cake-bottom-cream)!important;stroke:var(--cake-cream-outline)!important}
+.cake-art .cake-top-tier{fill:var(--cake-top)!important;stroke:var(--cake-top-outline)!important}
+.cake-art .cake-top-surface{fill:#fffaf2!important;stroke:var(--cake-top-outline)!important}
+.cake-art .cake-top-icing{fill:#fffaf2!important;stroke:#e7dcd9!important}
+.cake-art .cake-sprinkles{fill:#d996a9!important}
+.cake-art .cake-sugar{fill:#fff!important}
+.cake-art .cake-heart{fill:#f8e6e8!important}
+.cake-art .candle-one{fill:#e4a7b7!important}
+.cake-art .candle-two{fill:#a8cbd8!important}
+.cake-art .candle-three{fill:#e7cf9d!important}
+body.dark-theme .cake-art .cake-shadow{fill:rgba(0,0,0,.3)!important}
+body.dark-theme .cake-art .cake-sprinkles{fill:#dca1b5!important}
+body.dark-theme .cake-art .cake-heart{fill:#efdde4!important}
+body.dark-theme .cake-art .flame{filter:drop-shadow(0 0 7px rgba(255,193,125,.65))}
+.magical-sticker{
+  width:clamp(104px,10.5vw,132px)!important;
+  left:2.5%!important;
+  bottom:3%!important;
+  animation:mascotHeroFloat 3.7s cubic-bezier(.42,0,.58,1) infinite!important;
+  transform-origin:50% 90%;
+  will-change:transform;
+}
+.magical-sticker img{
+  display:block;
+  width:100%;
+  height:auto;
+  transform-origin:50% 88%;
+  backface-visibility:hidden;
+}
+.magical-sticker.is-cheering{
+  animation:mascotHeroCheer .68s cubic-bezier(.2,.8,.25,1) both!important;
+}
+.magical-sticker.is-cheering img{
+  animation:mascotHeroBlinkPop .62s cubic-bezier(.2,.8,.25,1) both!important;
+}
+.favorite-mascot{
+  animation:puddingIdle 3.1s ease-in-out infinite!important;
+}
+.idol-stage-chibi{
+  animation:idolIdle 3.5s ease-in-out infinite!important;
+  transform-origin:50% 90%;
+}
+.tea-friend{animation:teaIdle 3.8s ease-in-out infinite!important}
+.tea-friend-pudding{animation-delay:-1.1s!important}
+.tea-friend-idol{animation-delay:-2s!important}
+.tea-friend-bunny{animation-delay:-.6s!important}
+@keyframes mascotHeroFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}
+  50%{transform:translate3d(0,-11px,0) rotate(2deg)}
+}
+@keyframes mascotHeroCheer{
+  0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  38%{transform:translate3d(0,-12px,0) rotate(-8deg) scale(1.08)}
+  72%{transform:translate3d(0,-3px,0) rotate(6deg) scale(1.03)}
+}
+@keyframes mascotHeroBlinkPop{
+  0%,100%{transform:scale(1)}
+  42%{transform:scale(1.06)}
+  72%{transform:scale(.99)}
+}
+@keyframes puddingIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes idolIdle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes teaIdle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.mini-player.is-waiting .widget-orb{
+  border-color:#d9a0b5;
+  box-shadow:0 0 0 5px rgba(217,160,181,.12),0 10px 28px rgba(84,58,79,.2);
+  animation:musicReadyPulse 1.8s ease-in-out infinite;
+}
+.mini-player.is-waiting .orb-record{border-color:#dca9bd}
+@keyframes musicReadyPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 4px rgba(217,160,181,.10),0 8px 24px rgba(84,58,79,.16)}
+  50%{transform:scale(1.055);box-shadow:0 0 0 9px rgba(217,160,181,.02),0 12px 30px rgba(84,58,79,.2)}
+}
+body.dark-theme .mini-player.is-waiting .widget-orb{
+  background:#3b2c3e;border-color:#a87996;
+  box-shadow:0 0 0 5px rgba(204,145,176,.12),0 10px 28px rgba(0,0,0,.35);
+}
+body.dark-theme .mini-player.is-waiting:after{color:#f0dce8;background:rgba(55,42,58,.94);border-color:#725870}
+@media(max-width:900px){
+  main.hero.wrap{grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:14px}
+  main.hero .hero-copy{padding:clamp(20px,3vw,30px)}
+  main.hero .art-stage{min-height:370px!important}
+  .magical-sticker{width:clamp(92px,11vw,112px)!important}
+}
+@media(max-width:760px){
+  html{overflow-x:clip}
+  body{min-width:320px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .topbar{width:calc(100% - 24px);min-height:62px;padding-block:7px}
+  .wordmark-copy strong{font-size:9px;letter-spacing:.09em}
+  .top-actions{gap:4px}
+  .top-btn,.top-btn.primary{width:36px;min-width:36px;height:39px;min-height:39px;border-radius:12px}
+  main.hero.wrap{
+    width:calc(100% - 22px);
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    margin:10px auto 19px;
+    padding:9px;
+    border-radius:25px;
+  }
+  main.hero .hero-copy{
+    min-height:0;
+    padding:22px 18px 19px;
+    border-radius:19px;
+  }
+  main.hero .hero h1,main.hero h1{
+    margin:13px 0 10px;
+    font-size:clamp(36px,9.5vw,47px);
+    line-height:1.08;
+  }
+  main.hero .eyebrow{font-size:8px;letter-spacing:.11em}
+  main.hero .to{margin:11px 0 8px;font-size:10px}
+  main.hero .to strong{font-size:20px}
+  main.hero .intro{font-size:12.5px;line-height:1.72;max-width:43ch}
+  main.hero .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  main.hero .hero-actions .button{min-height:45px;padding:9px 8px;font-size:10px;border-radius:12px}
+  main.hero #openFun{grid-column:1/-1}
+  main.hero .hero-signoff{margin-top:15px;padding-top:11px}
+  main.hero .art-stage{
+    width:100%;
+    min-height:clamp(250px,69vw,300px)!important;
+    padding:10px;
+    margin:0!important;
+    border-radius:19px!important;
+  }
+  main.hero .art-disc{width:min(76%,285px)!important}
+  main.hero .cake-button{width:min(88%,320px)!important;max-width:320px!important}
+  main.hero .magical-sticker{
+    width:clamp(78px,23vw,96px)!important;
+    left:1.5%!important;
+    bottom:3%!important;
+  }
+  main.hero .chibi-bubble{left:0;top:-30px;max-width:126px;padding:6px 8px;font-size:8px}
+  .birthday-panel.wrap{width:calc(100% - 22px);margin:0 auto 20px;padding:18px 15px 15px;gap:12px;border-radius:20px}
+  .birthday-title{font-size:24px}
+  .birthday-subtitle{font-size:11px;line-height:1.65}
+  .birthday-count-wrap{padding:10px}
+  .count-unit strong{font-size:22px}
+  .birthday-favorites{gap:6px}
+  .favorite-mascot{width:42px;height:42px;flex-basis:42px}
+  .favorite-chip{font-size:9px;padding:6px 8px}
+  .moment-link{min-height:66px}
+  .mobile-dock{
+    z-index:92;
+    width:calc(100% - 18px);
+    bottom:max(7px,env(safe-area-inset-bottom));
+    min-height:62px;
+    padding:5px;
+    border-radius:18px;
+  }
+  .dock-btn{min-height:49px;font-size:9px}
+  .mini-player.has-track{
+    display:block!important;
+    z-index:96;
+    right:12px;
+    bottom:calc(78px + env(safe-area-inset-bottom));
+    width:52px;
+    pointer-events:auto;
+  }
+  .mini-player.is-collapsed{width:52px!important}
+  .mini-player.is-collapsed .widget-orb{display:flex!important;width:50px;height:50px}
+  .mini-player:not(.is-collapsed){width:min(356px,calc(100vw - 24px))}
+  .mini-player.is-waiting:after{
+    content:"CHẠM ĐỂ BẬT NHẠC";
+    position:absolute;
+    right:58px;
+    bottom:15px;
+    width:max-content;
+    max-width:calc(100vw - 92px);
+    padding:7px 10px;
+    border:1px solid #ead7e2;
+    border-radius:999px;
+    background:rgba(255,252,253,.96);
+    color:#9b6d87;
+    box-shadow:0 5px 18px rgba(80,58,78,.12);
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:.07em;
+    white-space:nowrap;
+    pointer-events:none;
+  }
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom));max-width:calc(100vw - 38px)}
+  .modal .panel,.modal .panel.wide{max-height:calc(92dvh - env(safe-area-inset-bottom))}
+  .music-modal .music-library-panel{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+  main.hero.wrap{width:calc(100% - 18px);padding:7px}
+  main.hero .hero-copy{padding:19px 15px 17px}
+  main.hero h1{font-size:clamp(34px,9.2vw,40px)}
+  main.hero .intro{font-size:12px}
+  main.hero .hero-actions .button{font-size:9.5px;padding-inline:6px}
+  main.hero .art-stage{min-height:248px!important}
+  main.hero .cake-button{width:min(86%,275px)!important}
+  main.hero .magical-sticker{width:76px!important}
+}
+body.dark-theme main.hero.wrap{
+  border-color:#514354;
+  background:linear-gradient(145deg,#282431 0%,#302737 54%,#2b2b40 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.22);
+}
+body.dark-theme main.hero .hero-copy{
+  border-color:#5a4a60;
+  background:linear-gradient(145deg,#322a39 0%,#382d40 58%,#303046 100%);
+}
+body.dark-theme main.hero .art-stage{
+  border-color:#5b4a63!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(139,105,139,.28),transparent 58%),
+    linear-gradient(145deg,#292a3a 0%,#3a3044 56%,#343346 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 15px 38px rgba(0,0,0,.2);
+}
+body.dark-theme main.hero .art-disc{
+  border-color:rgba(223,195,222,.24)!important;
+  background:radial-gradient(circle at 34% 25%,rgba(255,255,255,.1) 0 6%,transparent 6.5%),linear-gradient(145deg,#49384a,#3b354b 68%,#443849)!important;
+  box-shadow:inset 0 0 0 8px rgba(255,255,255,.035),0 18px 42px rgba(0,0,0,.22)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.motion-override) .magical-sticker,
+  body:not(.motion-override) .tea-friend,
+  body:not(.motion-override) .favorite-mascot,
+  body:not(.motion-override) .idol-stage-chibi,
+  body:not(.motion-override) .cake-art,
+  body:not(.motion-override) .mini-player.is-waiting .widget-orb{
+    animation:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="page-bg"></div>
@@ -2133,21 +2406,21 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
     <section class="art-stage" aria-label="Bánh sinh nhật và những món quà nhỏ">
       <div class="art-disc"></div>
       <button class="cake-button" id="cake" type="button" aria-label="Nến đang sáng. Chạm để thổi nến." aria-pressed="true"><svg class="cake-art" viewBox="0 0 440 420" aria-hidden="true">
-        <ellipse cx="220" cy="366" rx="155" ry="20" fill="#9a7a79" opacity=".13"/>
-        <ellipse cx="220" cy="338" rx="159" ry="29" fill="#fffdfa" stroke="#d8cfc6" stroke-width="3"/>
-        <path d="M76 244 Q220 217 364 244 L351 329 Q220 370 89 329Z" fill="#c7798c" stroke="#aa687b" stroke-width="3"/>
-        <ellipse cx="220" cy="244" rx="144" ry="31" fill="#f7e9e8" stroke="#d5a3a9" stroke-width="3"/>
-        <path d="M77 245 Q97 216 119 242 Q141 266 164 241 Q188 214 211 241 Q234 268 258 240 Q282 213 305 240 Q332 264 359 245 Q353 276 333 275 Q309 293 288 271 Q264 251 242 277 Q218 300 196 275 Q174 251 151 276 Q129 298 108 273 Q88 267 82 278Z" fill="#fffdfa" stroke="#eadbd7" stroke-width="2"/>
-        <path d="M112 163 Q220 139 328 163 L319 242 Q220 271 121 242Z" fill="#a9c4d1" stroke="#829fb0" stroke-width="3"/>
-        <ellipse cx="220" cy="163" rx="108" ry="25" fill="#f8f8f4" stroke="#a0bac7" stroke-width="3"/>
-        <path d="M113 164 Q132 140 152 161 Q171 181 191 160 Q213 138 231 161 Q250 184 270 160 Q292 138 311 161 Q324 177 328 164 Q322 191 303 190 Q281 207 261 187 Q241 169 221 192 Q199 214 179 189 Q159 171 139 191 L119 183Z" fill="#fffdfa" stroke="#d9e2df" stroke-width="2"/>
-        <g fill="#d9a5a3"><circle cx="143" cy="257" r="4"/><circle cx="184" cy="267" r="3"/><circle cx="253" cy="267" r="3"/><circle cx="299" cy="257" r="4"/></g>
-        <g fill="#fff"><circle cx="166" cy="185" r="3"/><circle cx="274" cy="183" r="3"/></g>
-        <rect x="171" y="115" width="13" height="48" rx="6" fill="#d6a1a7"/><rect x="214" y="105" width="13" height="58" rx="6" fill="#a6c2ce"/><rect x="256" y="115" width="13" height="48" rx="6" fill="#e5cc96"/>
+        <ellipse class="cake-shadow" cx="220" cy="366" rx="155" ry="20" fill="#9a7a79" opacity=".13"/>
+        <ellipse class="cake-plate" cx="220" cy="338" rx="159" ry="29" fill="#fffdfa" stroke="#d8cfc6" stroke-width="3"/>
+        <path class="cake-bottom-tier" d="M76 244 Q220 217 364 244 L351 329 Q220 370 89 329Z" fill="#c7798c" stroke="#aa687b" stroke-width="3"/>
+        <ellipse class="cake-bottom-surface" cx="220" cy="244" rx="144" ry="31" fill="#f7e9e8" stroke="#d5a3a9" stroke-width="3"/>
+        <path class="cake-bottom-icing" d="M77 245 Q97 216 119 242 Q141 266 164 241 Q188 214 211 241 Q234 268 258 240 Q282 213 305 240 Q332 264 359 245 Q353 276 333 275 Q309 293 288 271 Q264 251 242 277 Q218 300 196 275 Q174 251 151 276 Q129 298 108 273 Q88 267 82 278Z" fill="#fffdfa" stroke="#eadbd7" stroke-width="2"/>
+        <path class="cake-top-tier" d="M112 163 Q220 139 328 163 L319 242 Q220 271 121 242Z" fill="#a9c4d1" stroke="#829fb0" stroke-width="3"/>
+        <ellipse class="cake-top-surface" cx="220" cy="163" rx="108" ry="25" fill="#f8f8f4" stroke="#a0bac7" stroke-width="3"/>
+        <path class="cake-top-icing" d="M113 164 Q132 140 152 161 Q171 181 191 160 Q213 138 231 161 Q250 184 270 160 Q292 138 311 161 Q324 177 328 164 Q322 191 303 190 Q281 207 261 187 Q241 169 221 192 Q199 214 179 189 Q159 171 139 191 L119 183Z" fill="#fffdfa" stroke="#d9e2df" stroke-width="2"/>
+        <g class="cake-sprinkles" fill="#d9a5a3"><circle cx="143" cy="257" r="4"/><circle cx="184" cy="267" r="3"/><circle cx="253" cy="267" r="3"/><circle cx="299" cy="257" r="4"/></g>
+        <g class="cake-sugar" fill="#fff"><circle cx="166" cy="185" r="3"/><circle cx="274" cy="183" r="3"/></g>
+        <rect class="cake-candle candle-one" x="171" y="115" width="13" height="48" rx="6" fill="#d6a1a7"/><rect class="cake-candle candle-two" x="214" y="105" width="13" height="58" rx="6" fill="#a6c2ce"/><rect class="cake-candle candle-three" x="256" y="115" width="13" height="48" rx="6" fill="#e5cc96"/>
         <g class="flame flame-one"><path d="M177 111 C155 86 187 70 178 48 C208 76 202 99 177 111Z" fill="#e8bd72"/><path d="M180 104 C169 89 184 79 181 67 C197 84 190 98 180 104Z" fill="#fff2d0"/></g>
         <g class="flame flame-two"><path d="M220 101 C198 76 230 60 221 38 C251 66 245 89 220 101Z" fill="#e8bd72"/><path d="M223 94 C212 79 227 69 224 57 C240 74 233 88 223 94Z" fill="#fff2d0"/></g>
         <g class="flame flame-three"><path d="M262 111 C240 86 272 70 263 48 C293 76 287 99 262 111Z" fill="#e8bd72"/><path d="M265 104 C254 89 269 79 266 67 C282 84 275 98 265 104Z" fill="#fff2d0"/></g>
-        <path d="M220 297 C200 276 174 290 184 312 Q195 334 220 348 Q245 334 256 312 C266 290 240 276 220 297Z" fill="#f8eeeb" opacity=".92"/>
+        <path class="cake-heart" d="M220 297 C200 276 174 290 184 312 Q195 334 220 348 Q245 334 256 312 C266 290 240 276 220 297Z" fill="#f8eeeb" opacity=".92"/>
         <g fill="#fffdfa" opacity=".85"><path d="M95 302l7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/><path d="M344 298l5 9 9 5-9 5-5 9-5-9-9-5 9-5z"/></g>
       </svg></button>
       <button class="chibi-sticker magical-sticker" id="mascotCheer" type="button" aria-label="Chạm vào cô bé phép thuật để nhận một lời cổ vũ" title="Chạm thử nhé!">
@@ -2575,6 +2848,9 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
     }
     function cleanConfig(input) {
       const data = Object.assign({},DEFAULTS,input || {});
+      const savedTracks = Number(data.musicTracksVersion || 0) >= 3
+        ? cleanMusicTracks(data.musicTracks)
+        : cleanMusicTracks(DEFAULTS.musicTracks);
       return {
         recipient:String(data.recipient || '').slice(0,40),
         headline:String(data.headline || DEFAULTS.headline).slice(0,90),
@@ -2590,11 +2866,7 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
         })(),
         photoUrls:Array.from({length:6},(_,i)=>String((data.photoUrls || [])[i] || '').slice(0,1200)),
         photoCaptions:Array.from({length:6},(_,i)=>String((data.photoCaptions || DEFAULTS.photoCaptions)[i] || DEFAULTS.photoCaptions[i]).slice(0,80)),
-        musicTracks:cleanMusicTracks(
-          Number(data.musicTracksVersion || 0) >= 3
-            ? data.musicTracks
-            : DEFAULTS.musicTracks
-        ),
+        musicTracks:savedTracks.length ? savedTracks : cleanMusicTracks(DEFAULTS.musicTracks),
         musicTracksVersion:3
       };
     }
@@ -3046,6 +3318,8 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
     const audioEngine = $('audioEngine');
     audioEngine.preload = 'auto';
     audioEngine.playsInline = true;
+    audioEngine.setAttribute('playsinline','');
+    audioEngine.setAttribute('webkit-playsinline','');
     // Keep playback on the native media element so public cross-origin MP3 links do not need CORS headers.
     let playlist = [];
     let currentTrack = -1;
@@ -3091,7 +3365,9 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
       $('miniPlayer').classList.toggle('has-track',hasTrack);
       $('miniPlayer').setAttribute('aria-hidden',String(!hasTrack));
       $('miniPlayer').classList.toggle('is-playing',isPlaying);
+      $('miniPlayer').classList.toggle('is-waiting',waitingForGesture);
       $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
+      $('miniExpand').setAttribute('aria-label',waitingForGesture?'Chạm để bật nhạc':'Mở rộng khung nhạc');
       $('miniTitle').textContent = hasTrack ? track.name : 'Một chút âm nhạc nhé';
       $('miniSubtitle').textContent = waitingForGesture
         ? 'CHẠM ĐỂ BẬT NHẠC'
@@ -3302,6 +3578,10 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
       });
     }
     document.addEventListener('pointerdown',resumePendingAutoplay,{capture:true,passive:true});
+    document.addEventListener('click',resumePendingAutoplay,{capture:true});
+    if (!window.PointerEvent && 'ontouchstart' in window) {
+      document.addEventListener('touchstart',resumePendingAutoplay,{capture:true,passive:true});
+    }
     document.addEventListener('keydown',resumePendingAutoplay,{capture:true});
 
     function nextTrack(direction=1) {
@@ -3478,14 +3758,13 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
     }else revealItems.forEach(item=>item.classList.add('is-visible'));
     try { currentMotionPreference = localStorage.getItem(MOTION_PREFERENCE_KEY); } catch(error) {}
     document.body.classList.toggle('system-reduced-motion',systemMotionQuery.matches);
-    const initialCalmMode = currentMotionPreference === 'calm' ||
-      (currentMotionPreference !== 'full' && systemMotionQuery.matches);
+    const initialCalmMode = currentMotionPreference === 'calm';
     setCalmMode(initialCalmMode,false);
-    if (currentMotionPreference === 'full' && systemMotionQuery.matches) document.body.classList.add('motion-override');
+    document.body.classList.toggle('motion-override',systemMotionQuery.matches && !initialCalmMode);
     const handleSystemMotionChange = ()=>{
       document.body.classList.toggle('system-reduced-motion',systemMotionQuery.matches);
-      document.body.classList.toggle('motion-override',systemMotionQuery.matches && currentMotionPreference === 'full');
-      if (currentMotionPreference === null) setCalmMode(systemMotionQuery.matches,false);
+      if (currentMotionPreference === null) setCalmMode(false,false);
+      document.body.classList.toggle('motion-override',systemMotionQuery.matches && currentMotionPreference !== 'calm');
     };
     if (typeof systemMotionQuery.addEventListener === 'function') {
       systemMotionQuery.addEventListener('change',handleSystemMotionChange);
