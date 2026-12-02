@@ -351,9 +351,9 @@ body.dark-theme .cake-art > ellipse[fill="#9a7a79"]{fill:#000;opacity:.28}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-11px) rotate(10deg)}}
-@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes slowspin{to{transform:rotate(360deg)}}
-@keyframes photoIn{from{opacity:.65;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+
+
+
 @media(max-width:900px){
  .wrap{width:calc(100% - 44px)}
  .topbar{gap:12px}.top-actions{gap:3px}.top-btn{padding-inline:9px;font-size:10px}
@@ -1577,7 +1577,7 @@ html{overflow-x:clip}body{font-family:var(--sans);font-size:15px;line-height:1.6
 .art-stage{min-width:0;min-height:430px;margin:0;overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.8),rgba(248,238,245,.56) 62%,rgba(242,237,249,.22))}
 .hero-sweet-orbit{width:min(112%,540px);max-width:none;opacity:.78}.art-disc{width:min(76%,390px)}
 .cake-art{width:min(84%,360px);max-width:360px;animation:birthdayCakeFloat 6.8s ease-in-out infinite;filter:drop-shadow(0 18px 20px rgba(91,65,77,.13))}
-@keyframes birthdayCakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
 .magical-sticker{width:clamp(78px,8.8vw,104px)!important;left:2%!important;bottom:3%!important;animation:chibiHoverSoft 5.2s ease-in-out infinite!important}
 .idol-sticker{width:clamp(72px,8.1vw,96px)!important;right:2%!important;bottom:3%!important}
 @keyframes chibiHoverSoft{0%,100%{translate:0 0;rotate:-.35deg}50%{translate:0 -3px;rotate:.35deg}}
@@ -1670,7 +1670,7 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 .magical-sticker img{display:block;width:100%;height:auto}.magical-sticker .sticker-spark{opacity:0!important;animation:none!important}
 .magical-sticker.is-cheering img{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1)!important;transform-origin:50% 88%}
 .magical-sticker.is-cheering .sticker-spark{opacity:1!important;animation:mascotSpark .62s ease-out 1!important}
-@keyframes mascotTapPop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-5px) scale(1.045)}72%{transform:translateY(0) scale(.99)}}
+
 @keyframes mascotSpark{0%{opacity:0;transform:scale(.65) rotate(0)}45%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:0;transform:scale(.88) rotate(16deg)}}
 .chibi-bubble{font-size:10px;line-height:1.45}
 .favorite-mascot,.idol-stage-chibi{animation:none!important;transform:none!important}.tea-friend{animation:teaIdleSoft 5s ease-in-out infinite!important;transform-origin:50% 100%;will-change:transform}.tea-friend img{display:block;width:100%;height:auto}
@@ -1681,7 +1681,7 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 .tea-speech{max-width:150px!important;font-size:10px!important;line-height:1.35!important;box-shadow:0 5px 16px rgba(93,66,89,.08)!important}
 .tea-friend.is-talking .tea-speech{opacity:1;transform:translate(-50%,0) scale(1)}
 .tea-party-stage.is-partying .tea-friend img{animation:teaFriendHop .76s cubic-bezier(.2,.75,.3,1) 2 both!important;transform-origin:50% 88%}
-@keyframes teaFriendHop{0%,100%{transform:translateY(0)}42%{transform:translateY(-8px)}76%{transform:translateY(-2px)}}
+
 .tea-party-stage.is-partying .tea-party-button{background:#faeaf1;border-color:#dfaec4}
 .park-head-stamp,.favorite-worlds .sweet-bar{display:none!important}.world-card{box-shadow:0 9px 24px rgba(92,64,88,.055)!important}
 @media(max-width:760px){
@@ -1731,18 +1731,9 @@ body.calm-mode{scroll-behavior:auto!important}
 
 
 /* ===== Motion + mobile audio maintenance pass ===== */
-@keyframes birthdayCakeFloat{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
-  50%{transform:translate3d(0,-5px,0) rotate(.22deg)}
-}
-@keyframes chibiIdleSoft{
-  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
-  50%{transform:translate3d(0,-1px,0) rotate(.35deg)}
-}
-@keyframes teaIdleSoft{
-  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
-  50%{transform:translate3d(0,-2px,0) rotate(.35deg)}
-}
+
+
+
 .cake-art,.magical-sticker,.tea-friend{backface-visibility:hidden}
 .music-modal .music-library-panel{width:min(960px,100%);min-width:0}
 .music-modal .music-room{min-width:0}
@@ -1837,17 +1828,11 @@ body.calm-mode{scroll-behavior:auto!important}
   42%{transform:translate3d(0,-4px,0) scale(1.018)}
   76%{transform:translate3d(0,0,0) scale(.997)}
 }
-@keyframes birthdayCakeFloat{
-  0%,100%{transform:translate3d(0,0,0) rotate(0)}
-  50%{transform:translate3d(0,-4px,0) rotate(.18deg)}
-}
+
 .magical-sticker{animation:chibiIdleSoft 4.8s ease-in-out infinite!important;transform-origin:50% 90%;will-change:transform}
 .magical-sticker img{display:block;width:100%;height:auto;transform-origin:50% 88%;backface-visibility:hidden}
 .magical-sticker.is-cheering img{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1) both!important}
-@keyframes chibiIdleSoft{
-  0%,100%{transform:translate3d(0,0,0) rotate(-.3deg)}
-  50%{transform:translate3d(0,-2px,0) rotate(.3deg)}
-}
+
 @keyframes mascotTapPop{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
   38%{transform:translate3d(0,-5px,0) scale(1.045)}
@@ -1858,10 +1843,7 @@ body.calm-mode{scroll-behavior:auto!important}
 .tea-party-stage.is-partying .tea-friend img{
   animation:teaFriendHop .76s cubic-bezier(.2,.75,.3,1) 2 both!important;
 }
-@keyframes teaIdleSoft{
-  0%,100%{transform:translate3d(0,0,0) rotate(-.25deg)}
-  50%{transform:translate3d(0,-2px,0) rotate(.25deg)}
-}
+
 @keyframes teaFriendHop{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
   42%{transform:translate3d(0,-7px,0) scale(1.025)}
@@ -3063,7 +3045,6 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
 
     const audioEngine = $('audioEngine');
     audioEngine.preload = 'auto';
-    audioEngine.autoplay = true;
     audioEngine.playsInline = true;
     // Keep playback on the native media element so public cross-origin MP3 links do not need CORS headers.
     let playlist = [];
