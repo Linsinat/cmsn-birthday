@@ -3474,6 +3474,32 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       #exploreIdolPanel .idol-stage-chibi{width:188px!important}
     }
 
+
+    /* Keep explore navigation reachable while a scene is being explored. */
+    .fun-modal .explore-tabs{
+      position:sticky;top:0;z-index:30;
+      padding:7px 0;margin:12px 0 14px;
+      background:linear-gradient(180deg,#fff9fc 0%,rgba(255,249,252,.96) 78%,rgba(255,249,252,0) 100%);
+    }
+    html.dark-theme .fun-modal .explore-tabs{
+      background:linear-gradient(180deg,#29232f 0%,rgba(41,35,47,.97) 78%,rgba(41,35,47,0) 100%);
+    }
+    .tea-party-stage.is-partying .tea-party-button{
+      background:#fff0f7!important;border-color:#d5a2bf!important;color:#86536f!important;
+    }
+    html.dark-theme .tea-party-stage.is-partying .tea-party-button{
+      background:#f6d8e8!important;border-color:#ddaec9!important;color:#784e6a!important;
+    }
+    .idol-stage.is-live .idol-stage-button{
+      background:#fff1f8!important;border-color:#d6a4c9!important;color:#795b83!important;
+    }
+    html.dark-theme .idol-stage.is-live .idol-stage-button{
+      background:#f3dced!important;border-color:#d7afd0!important;color:#725072!important;
+    }
+    @media(max-width:760px){
+      .fun-modal .explore-tabs{padding:5px 0 7px;margin:8px 0 11px}
+    }
+
 </style>
 </head>
 <body>
@@ -5176,7 +5202,6 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       $('idolStageButton').innerHTML=active?'<span>★</span> Đang tỏa sáng! <span>★</span>':'<span>★</span> Bật đèn sân khấu <span>★</span>';
       if(active){
         if(!document.body.classList.contains('calm-mode'))burst(16);
-        notify('Sân khấu đã sáng lên — hôm nay cậu là ngôi sao! ✨');
         idolStageTimer=window.setTimeout(()=>{
           stage.classList.remove('is-live');
           $('idolStageButton').setAttribute('aria-pressed','false');
@@ -5210,7 +5235,6 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       if(teaPartyStage.classList.contains('is-partying')){resetTeaParty();return;}
       playTeaParty(2100);
       if(!document.body.classList.contains('calm-mode'))burst(8);
-      notify('Hội chibi mở tiệc rồi! Chọn một món ngọt nhé. 🍓');
     });
     document.querySelectorAll('.tea-friend').forEach(friend=>{
       friend.addEventListener('click',()=>{
