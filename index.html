@@ -3687,7 +3687,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         <section class="explore-panel sakura-experience" id="exploreSakuraPanel" data-experience-panel="sakura" role="tabpanel" aria-labelledby="exploreTabSakura" hidden>
           <div class="experience-heading">
             <div><p class="section-label">CARDCAPTOR SAKURA · 02</p><h3>Một lá bài đang chờ được đánh thức.</h3><p class="park-subtitle">Chạm vào chiếc thẻ ở giữa để lật mở một lời chúc bí mật.</p></div>
-            <span class="park-head-stamp sakura-stamp">THE CLOW MISTERY</span>
+            <span class="park-head-stamp sakura-stamp">THE CLOW CARD MYSTERY</span>
           </div>
           <div class="sakura-feature">
             <div class="magic-display sakura-card-stage">
@@ -4136,6 +4136,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     }
     function openModal(id) {
       modals.forEach(modal=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});
+      $('toast').classList.remove('show');
       const modal=$(id);
       const panel=modal.querySelector('.panel');
       if(panel) panel.scrollTop=0;
