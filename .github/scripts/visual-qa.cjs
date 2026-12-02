@@ -171,23 +171,30 @@ async function probeMotion(page, selector) {
       const emptyAlbum=await page.evaluate(()=>{
         const panel=document.querySelector('#galleryModal .gallery-panel');
         const frame=document.querySelector('#galleryMain .gallery-empty');
-        const action=frame?.querySelector('button');
+        const innerAction=frame?.querySelector('button');
+        const action=document.querySelector('#editPhotos');
         const rect=action?.getBoundingClientRect();
         return {
           mainHeight:document.querySelector('#galleryMain').getBoundingClientRect().height,
           actionVisible:!!rect&&rect.top>=0&&rect.bottom<=innerHeight,
+          innerActionVisible:!!innerAction&&getComputedStyle(innerAction).display!=='none',
           sideDisplay:getComputedStyle(document.querySelector('#galleryModal .gallery-side')).display,
           footerDisplay:getComputedStyle(document.querySelector('#galleryModal .gallery-tools')).display,
+          helperDisplay:getComputedStyle(document.querySelector('#galleryModal .gallery-tools .helper')).display,
           panelOverflow:panel.scrollHeight-panel.clientHeight
         };
       });
-      assert(emptyAlbum.actionVisible,target.name+': empty album CTA is clipped '+JSON.stringify(emptyAlbum));
+      assert(emptyAlbum.actionVisible,target.name+': primary album action is clipped '+JSON.stringify(emptyAlbum));
       if(target.mobile)assert(emptyAlbum.mainHeight<=225,target.name+': empty album frame is too tall '+JSON.stringify(emptyAlbum));
-      assert(emptyAlbum.sideDisplay==='none'&&emptyAlbum.footerDisplay==='none',
-        target.name+': empty album still shows redundant navigation/footer '+JSON.stringify(emptyAlbum));
+      assert(!emptyAlbum.innerActionVisible&&emptyAlbum.sideDisplay==='none'&&emptyAlbum.helperDisplay==='none',
+        target.name+': empty album still shows duplicate controls '+JSON.stringify(emptyAlbum));
       await screenshot(page, target.name + '-album-empty-dark');
 
-      await page.locator('#galleryMain .gallery-empty button').click();
+      assert(await page.locator('#editPhotos').isVisible(),
+        target.name + ': primary album action is not visible');
+      assert(!(await page.locator('#galleryMain .gallery-empty button').isVisible()),
+        target.name + ': duplicate empty-state action should not compete with the footer action');
+      await page.locator('#editPhotos').click();
       assert(await page.locator('#editorModal').evaluate(el => el.classList.contains('open')),
         target.name + ': empty album button did not open photo editor');
       assert(await page.locator('#tabPhotos').getAttribute('aria-selected') === 'true',
