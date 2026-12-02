@@ -234,7 +234,7 @@ async function screenshot(page, name) {
       assert(await page.locator('#toast').evaluate(el => !el.classList.contains('show')),
         target.name + ': Ai stage toast is covering the character');
       const stageTop=await page.locator('#idolStage').evaluate(el => el.getBoundingClientRect().top);
-      if(target.mobile)assert(stageTop < innerHeight*0.8,
+      if(target.mobile)assert(stageTop < target.height*0.8,
         target.name + ': Ai stage is pushed too far below the first view');
       const exploreMetrics = await page.locator('#funModal .fun-panel').evaluate(el => {
         const r = el.getBoundingClientRect();
