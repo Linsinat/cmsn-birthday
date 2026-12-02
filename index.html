@@ -3721,6 +3721,16 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
   body.calm-mode .idol-stage.is-live .idol-stage-chibi,body.calm-mode .idol-stage.is-live .idol-beam{
     animation:none!important
   }
+  .magic-card-back .back-flower{color:var(--seal-color,#b48ebd);transition:color .25s}
+  .sakura-card-stage.is-awakening .magic-aura{
+    border-color:var(--card-glow,#c39cc8);
+    box-shadow:0 0 0 18px rgba(195,156,200,.11),0 0 0 42px rgba(195,156,200,.07),0 0 42px var(--card-glow,#c39cc8)
+  }
+  .idol-stage.is-hitting .idol-stage-chibi{animation:aiHit .34s cubic-bezier(.2,.8,.2,1)!important}
+  .idol-stage.is-hitting .idol-stage-star{color:#f6d784;transform:scale(1.25)}
+  @keyframes aiHit{0%,100%{transform:translate3d(0,0,0) scale(1)}45%{transform:translate3d(0,-11px,0) scale(1.06) rotate(-3deg)}75%{transform:translate3d(0,-3px,0) scale(1.025) rotate(3deg)}}
+  @media(prefers-reduced-motion:reduce){.idol-stage.is-hitting .idol-stage-chibi{animation:none!important}}
+  body.calm-mode .idol-stage.is-hitting .idol-stage-chibi{animation:none!important}
 </style>
 
 </head>
@@ -5438,8 +5448,10 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       card.dataset.cardIndex=String(magicCardIndex);
       $('magicCardSeal').textContent=note.title;
       $('magicCardBackText').textContent=note.note;
+      $('magicCardButton').querySelector('.back-flower').textContent=note.symbol;
       $('magicCardNote').textContent=note.note;
       $('magicCardButton').style.setProperty('--seal-color',note.color);
+      stage.style.setProperty('--card-glow',note.color);
       $('magicCardButton').setAttribute('aria-label','Lá bài '+note.title+'. Chạm để rút lá khác.');
       $('magicCardReveal').innerHTML='<span>✧</span> Rút một lá khác';
       sakuraDraws++;
@@ -5498,6 +5510,13 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     $('idolTapButton').addEventListener('click',()=>{
       if($('idolTapButton').disabled)return;
       setIdolProgress(idolTapProgress+1);
+      $('idolQuestStatus').textContent=idolTapProgress<idolTapGoal
+        ? 'Đã nhận '+idolTapProgress+' nhịp cổ vũ — thêm '+(idolTapGoal-idolTapProgress)+' nhịp nữa nhé!'
+        : 'Đủ năm nhịp rồi — chuẩn bị cho màn encore!';
+      $('idolStage').classList.remove('is-hitting');
+      void $('idolStage').offsetWidth;
+      $('idolStage').classList.add('is-hitting');
+      window.setTimeout(()=>$('idolStage').classList.remove('is-hitting'),380);
       $('idolTapButton').classList.remove('is-tapping');
       void $('idolTapButton').offsetWidth;
       $('idolTapButton').classList.add('is-tapping');
