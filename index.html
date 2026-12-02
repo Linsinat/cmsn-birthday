@@ -1133,7 +1133,6 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
 }
 .magical-sticker img{transition:filter .25s}
 .magical-sticker:hover img{filter:drop-shadow(0 0 12px rgba(239,181,211,.6))}
-.magical-sticker.is-cheering img{animation:chibiCheer .76s cubic-bezier(.2,.75,.25,1) 1}
 .chibi-bubble{
   position:absolute;left:-12px;top:-34px;width:max-content;max-width:190px;
   padding:8px 11px;border:1px solid #e8cbd9;border-radius:13px 13px 13px 4px;
@@ -3503,97 +3502,372 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
 
 </style>
 
-<style id="birthday-interaction-polish-v12">
-html,body{min-height:100%;overscroll-behavior-y:contain}
-html.dark-theme,html.dark-theme body,body.dark-theme{background-color:#211c25!important;color-scheme:dark}
-html.dark-theme body{background-image:none!important}
-html.dark-theme .page-bg,body.dark-theme .page-bg{display:none!important}
-html.dark-theme .floating-decor{opacity:.26}
-@media(max-width:760px){
-.album-modal{align-items:center!important;padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))!important}
-.album-modal .gallery-panel{width:calc(100vw - 16px)!important;max-width:none!important;max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)))!important;padding:19px 14px max(14px,env(safe-area-inset-bottom))!important;border-radius:22px!important;border-bottom:1px solid #554458!important}
-.album-modal .album-heading{display:block!important;padding-right:40px!important;gap:6px!important}
-.album-modal .panel h2{font-size:clamp(23px,6.1vw,28px)!important;line-height:1.12}
-.album-modal .subcopy{max-width:42ch!important;font-size:11px!important;line-height:1.55!important}
-.album-edition{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;width:auto!important;min-width:0!important;margin-top:9px!important;padding:6px 11px!important;border-radius:999px!important}
-.album-edition small{display:none!important}.album-edition .album-count-mark{font-size:14px!important}.album-edition>span:nth-child(2){font-size:12px!important}
-.gallery-layout{gap:7px!important;margin-top:11px!important}.album-modal .gallery-main{height:clamp(165px,25dvh,225px)!important;min-height:0!important;border-radius:17px!important}
-.album-modal .gallery-main .gallery-empty{padding:15px!important}.album-modal .gallery-empty-mark{width:42px!important;height:42px!important;margin-bottom:8px!important;font-size:21px!important}
-.album-modal .gallery-empty h3{font-size:18px!important;margin-bottom:5px!important}.album-modal .gallery-empty p{font-size:10px!important;line-height:1.5!important;margin-bottom:0!important}
-#galleryModal.is-empty .gallery-empty button,#galleryModal.is-empty .gallery-side{display:none!important}
-.album-modal .gallery-under-image{min-height:48px!important;padding:6px 0 3px!important}.album-modal .gallery-caption{font-size:13px!important;line-height:1.35!important}
-.album-modal .gallery-controls{gap:6px!important}.album-modal .gallery-control{width:38px!important;height:38px!important}
-.album-modal .gallery-side-heading{margin-bottom:6px!important}.album-modal .thumb{height:58px!important}
-.album-modal .gallery-tools{position:static!important;bottom:auto!important;z-index:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;margin-top:8px!important;padding:9px 0 3px!important;border-top:1px solid rgba(190,160,184,.28)!important;background:none!important}
-.album-modal .gallery-tools .helper{font-size:9px!important;line-height:1.45!important}.album-modal .gallery-tools .button{min-height:46px!important}
-html.dark-theme .album-modal .gallery-tools{background:none!important}
-}
-.explore-random-button{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 5px;padding:9px 15px;border:1px solid #e7c8da;border-radius:15px;background:linear-gradient(110deg,#fff0f6,#f2edff 58%,#fff7eb);color:#815b78;text-align:left;box-shadow:0 8px 20px rgba(145,100,137,.08);transition:transform .22s ease,box-shadow .22s ease}
-.explore-random-button>span:first-child{font-size:22px;color:#c27da2}.explore-random-button>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px}
-.explore-random-button b{font-size:12px;letter-spacing:.02em}.explore-random-button small{font-size:9px;color:#9b8396}.explore-random-button>span:last-child{font-size:18px}
-.explore-random-button:active,.random-treat-button:active{transform:scale(.98)}
-.explore-random-button.is-shuffling{animation:randomButtonPop .5s cubic-bezier(.2,.8,.25,1)}
-.explore-panel.is-active{animation:exploreSceneEnter .42s cubic-bezier(.2,.72,.22,1) both;will-change:transform,opacity}
-@keyframes exploreSceneEnter{0%{opacity:0;transform:translate3d(0,12px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.random-treat-button{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 10px;padding:0 13px;border:1px dashed #d8a6c2;border-radius:12px;background:rgba(255,246,251,.82);color:#986783;font-size:11px;font-weight:800;transition:transform .2s ease,background .2s ease}
-.random-treat-button span{font-size:16px}.random-treat-button.is-rolling{animation:randomButtonPop .5s cubic-bezier(.2,.8,.25,1)}
-.tea-party-stage .tea-friend{will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
-.tea-party-stage .tea-friend-sakura{animation-delay:-.4s!important}.tea-party-stage .tea-friend-pudding{animation-delay:-1.7s!important}
-.tea-party-stage .tea-friend-idol{animation-delay:-2.8s!important}.tea-party-stage .tea-friend-bunny{animation-delay:-1.1s!important}
-@keyframes friendIdlePolish{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-7px,0) rotate(1.4deg)}}
-@keyframes friendPartyPolish{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}28%{transform:translate3d(0,-15px,0) rotate(-4deg) scale(1.04)}56%{transform:translate3d(0,-3px,0) rotate(3deg) scale(1.01)}78%{transform:translate3d(0,-9px,0) rotate(-2deg) scale(1.03)}}
-.tea-party-stage .tea-friend{animation:friendIdlePolish 3.2s ease-in-out infinite!important}.tea-party-stage.is-partying .tea-friend{animation:friendPartyPolish .72s cubic-bezier(.2,.75,.25,1) 4!important}
-.tea-party-table{display:none;position:absolute;z-index:2;left:50%;top:52%;width:clamp(128px,38%,190px);transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 9px 9px rgba(30,20,35,.18))}
-.tea-party-stage.is-table-set .tea-party-table{display:block}
-.tea-table-top{position:relative;min-height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid rgba(250,220,239,.82);border-radius:50%;background:radial-gradient(ellipse at 50% 28%,#fff9fe 0%,#f5dce9 62%,#c992b3 100%);box-shadow:inset 0 4px 8px rgba(255,255,255,.75),0 5px 0 #936a91}
-.tea-table-plate{width:48px;height:34px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:radial-gradient(ellipse,#fff 0 55%,#f4e6ef 58% 100%);box-shadow:0 3px 8px rgba(104,72,101,.15)}
-.tea-table-plate b{font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(110,70,95,.16))}
-.tea-table-name{max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#77556f;font-size:7px;font-weight:900;letter-spacing:.08em}
-.tea-table-leg{display:block;width:8px;height:32px;margin:-1px auto 0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#a77c9e,#e4bfd5,#986f91)}
-.tea-party-table.is-serving{animation:tableServe .62s cubic-bezier(.2,.8,.2,1)}
-@keyframes tableServe{0%{opacity:0;transform:translate(-50%,18px) scale(.72)}70%{opacity:1;transform:translate(-50%,-4px) scale(1.04)}100%{transform:translate(-50%,0) scale(1)}}
-@keyframes randomButtonPop{0%{transform:scale(.96) rotate(-1deg)}45%{transform:scale(1.04) rotate(1deg)}100%{transform:scale(1)}}
-.tea-party-stage.is-table-set .tea-party-button{box-shadow:0 0 0 3px rgba(238,190,220,.16),0 7px 18px rgba(65,35,67,.16)}
-.tea-party-stage.is-partying .tea-table-plate{animation:plateBounce .55s ease-in-out 4}
-@keyframes plateBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(5deg)}}
-.magic-flip{will-change:transform;backface-visibility:hidden}.magic-card-back .back-flower{color:var(--card-accent,#e7a4c2)!important;text-shadow:0 0 17px var(--card-accent,#e7a4c2)!important}
-.magic-card-back .magic-rarity{display:block;margin:2px 0 6px;color:var(--card-accent,#e7a4c2);font-size:6px;font-weight:900;letter-spacing:.16em}
-.magic-flip.is-flipped{filter:drop-shadow(0 13px 18px rgba(17,10,28,.24))}.magic-flip.is-drawing{animation:cardDrawIn .62s cubic-bezier(.16,.78,.25,1)}
-.sakura-card-stage:has(.magic-flip.is-drawing) .magic-orbit{animation:magicOrbitBurst .9s ease-out 1}
-@keyframes cardDrawIn{0%{transform:translateY(22px) rotate(-5deg) scale(.9)}65%{transform:translateY(-5px) rotate(2deg) scale(1.035)}100%{transform:translateY(0) rotate(0) scale(1)}}
-@keyframes magicOrbitBurst{0%{opacity:.1;transform:scale(.45) rotate(-30deg)}60%{opacity:1;transform:scale(1.25) rotate(20deg)}100%{opacity:.72;transform:scale(1) rotate(0)}}
-.idol-live-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;width:100%;margin:14px 0 4px;padding:15px 17px;border:1px solid #ead6e7;border-radius:17px;background:linear-gradient(120deg,#fff9fc,#f4effc 68%,#fff7ee);color:#72566f;box-shadow:0 9px 24px rgba(105,73,112,.08)}
-.idol-cheer-copy{display:flex;flex-direction:column;gap:4px}.idol-cheer-copy .section-label{font-size:8px;letter-spacing:.13em}
-.idol-cheer-copy>b{font:600 18px/1.2 var(--serif)}.idol-cheer-copy>small{font-size:10px;color:#9b8798;line-height:1.45}
-.idol-cheer-progress{height:7px;grid-column:1/-1;overflow:hidden;border-radius:99px;background:#e8dce9}
-.idol-cheer-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d58eaf,#aa92d2,#e3bd7a);transition:width .28s cubic-bezier(.2,.8,.2,1)}
-.idol-cheer-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}
-.idol-cheer-footer>span{font-size:10px;font-weight:800;color:#987c94}.idol-cheer-footer button{min-height:42px;padding:0 14px;border:1px solid #d9b4cf;border-radius:999px;background:#fff;color:#885f82;font-size:10px;font-weight:900}
-#idolCheerMessage{grid-column:1/-1;margin:0;font-size:10px;line-height:1.5;color:#907d91}
-.idol-stage.is-cheering .idol-stage-star{animation:softSparkle .3s ease-in-out 2}.idol-stage.is-encore{box-shadow:0 0 0 4px rgba(230,190,225,.28),0 0 38px rgba(212,153,205,.38)}
-.idol-stage.is-encore .idol-stage-chibi{animation:aiCheer .7s cubic-bezier(.2,.8,.2,1) 3}
-html.dark-theme .explore-random-button{background:linear-gradient(110deg,#403142,#37334b 58%,#403642);border-color:#685269;color:#f0dce9;box-shadow:0 8px 22px rgba(0,0,0,.18)}
-html.dark-theme .explore-random-button small{color:#c5aabe}
-html.dark-theme .random-treat-button{background:#403142;border-color:#765670;color:#f0dce9}
-html.dark-theme .idol-live-controls{background:linear-gradient(120deg,#392c3d,#343047 68%,#3d303d);border-color:#624c65;color:#f0dce9;box-shadow:0 9px 24px rgba(0,0,0,.2)}
-html.dark-theme .idol-cheer-copy>b{color:#f1e0ed}
-html.dark-theme .idol-cheer-copy>small,html.dark-theme .idol-cheer-footer>span,html.dark-theme #idolCheerMessage{color:#c6b2c5}
-html.dark-theme .idol-cheer-progress{background:#4d3c50}
-html.dark-theme .idol-cheer-footer button{background:#49344a;border-color:#8e6888;color:#f6e2ee}
-@media(max-width:760px){
-.explore-random-button{min-height:50px;margin:8px 0 4px;padding:8px 12px}.explore-random-button b{font-size:12px}.explore-random-button small{font-size:9px}
-.random-treat-button{width:100%;min-height:43px;margin:7px 0 9px}.fun-modal .explore-tabs{gap:5px}.fun-modal .explore-tab{min-width:0;min-height:62px;padding:7px 4px}
-.fun-modal .explore-tab-icon{font-size:19px}.fun-modal .explore-tab-copy b{font-size:10px!important}.fun-modal .explore-tab-copy small{font-size:7px!important}
-.tea-party-stage{min-height:280px!important}.tea-party-stage .tea-party-button{z-index:7;bottom:8px!important}.tea-party-table{top:47%;width:clamp(116px,38%,150px)}
-.tea-table-top{min-height:52px}.tea-table-plate{width:42px;height:29px}.tea-table-plate b{font-size:20px}.tea-table-name{font-size:6px}
-.idol-live-controls{grid-template-columns:1fr;gap:9px;padding:13px}.idol-cheer-copy>b{font-size:17px}.idol-cheer-footer{flex-wrap:wrap}
-}
-@media(max-width:390px){.album-modal .gallery-main{height:clamp(155px,23dvh,205px)!important}.album-modal .panel h2{font-size:23px!important}.tea-party-stage{min-height:270px!important}.tea-party-table{top:48%;width:118px}}
-@media(prefers-reduced-motion:reduce){
-.tea-party-stage .tea-friend,.tea-party-stage.is-partying .tea-friend,.tea-party-table.is-serving,.magic-flip.is-drawing,.sakura-card-stage:has(.magic-flip.is-drawing) .magic-orbit,.idol-stage.is-encore .idol-stage-chibi,.idol-stage.is-cheering .idol-stage-star,.explore-panel.is-active,.explore-random-button.is-shuffling{animation:none!important;transition:none!important}
-}
-body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-partying .tea-friend,body.calm-mode .tea-party-table.is-serving,body.calm-mode .magic-flip.is-drawing,body.calm-mode .idol-stage.is-encore .idol-stage-chibi{animation:none!important}
-</style></head>
+<style id="real-interaction-redesign-v12">
+  /* Root surfaces: make Android overscroll and browser chrome use the same theme. */
+  html{background:#faf7f4;overscroll-behavior-y:none}
+  html.dark-theme{background:#211c25!important;color-scheme:dark!important}
+  html.dark-theme body,body.dark-theme{background:#211c25!important;color:#f2e8ed}
+  body.dark-theme{overscroll-behavior-y:none}
+  .modal{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .modal .panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+  /* A clear album flow: image first, a single filmstrip, and an always-visible action. */
+  #galleryModal .gallery-panel{width:min(940px,calc(100vw - 32px));max-height:min(91svh,900px);overflow-y:auto;overscroll-behavior:contain}
+  #galleryModal .gallery-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  #galleryModal .gallery-main{height:clamp(270px,45svh,470px);min-height:0;aspect-ratio:auto}
+  #galleryModal .gallery-side{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+  #galleryModal .gallery-side-heading{align-items:center;margin:0}
+  #galleryModal .thumb-list{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x mandatory}
+  #galleryModal .thumb{flex:0 0 92px;width:92px;height:72px;scroll-snap-align:start}
+  #galleryModal .gallery-tools{margin-top:9px}
+  #galleryModal .gallery-tools .helper{font-size:9px}
+  #galleryModal .gallery-main img{animation:galleryPhotoSettle .24s ease-out both}
+  @keyframes galleryPhotoSettle{from{opacity:.55;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
+  @media(max-width:760px){
+    #galleryModal{align-items:flex-end;padding:0}
+    #galleryModal .gallery-panel{
+      display:flex;flex-direction:column;gap:0;width:100%;max-width:none;
+      max-height:93svh;padding:21px 14px max(12px,env(safe-area-inset-bottom));
+      overflow-y:auto;border-radius:25px 25px 0 0;border-bottom:0
+    }
+    #galleryModal .album-heading{align-items:flex-start;gap:9px;padding-right:39px}
+    #galleryModal .album-heading-copy{max-width:100%}
+    #galleryModal .panel h2{font-size:clamp(23px,6vw,28px);line-height:1.13}
+    #galleryModal .subcopy{font-size:10px;line-height:1.55}
+    #galleryModal .album-edition{min-width:72px;padding:8px 7px}
+    #galleryModal .gallery-layout{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+    #galleryModal .gallery-main{height:clamp(215px,38svh,320px)!important;min-height:0;border-radius:18px}
+    #galleryModal .gallery-under-image{min-height:52px;padding:7px 0 3px}
+    #galleryModal .gallery-caption{font-size:13px}
+    #galleryModal .gallery-controls{gap:5px}
+    #galleryModal .gallery-control{width:34px;height:34px}
+    #galleryModal .gallery-side{gap:5px}
+    #galleryModal .gallery-side-heading{font-size:7px}
+    #galleryModal .gallery-side-heading span{font-size:8px}
+    #galleryModal .thumb-list{gap:7px;padding:1px 1px 5px}
+    #galleryModal .thumb{flex-basis:72px;width:72px;height:60px;border-radius:10px}
+    #galleryModal .gallery-side-note{display:none}
+    #galleryModal .gallery-tools{
+      position:static!important;display:flex;flex-direction:row;align-items:center;gap:9px;
+      padding:9px 0 0!important;margin-top:8px;border-top:1px solid #eadde7;
+      background:transparent!important
+    }
+    #galleryModal .gallery-tools .helper{display:block!important;flex:1;font-size:7px;line-height:1.45}
+    #galleryModal .gallery-tools .button{width:auto;flex:0 0 auto;min-height:39px;padding:0 11px;font-size:9px}
+    html.dark-theme #galleryModal .gallery-tools{border-color:#574458;background:transparent!important}
+  }
+  @media(max-width:390px){
+    #galleryModal .gallery-panel{padding-inline:11px}
+    #galleryModal .gallery-main{height:clamp(205px,35svh,275px)!important}
+    #galleryModal .gallery-tools .helper{max-width:125px}
+    #galleryModal .gallery-tools .button{white-space:normal;line-height:1.2}
+  }
+
+  /* Random discovery is a real action, not just three static tabs. */
+  .explore-discovery-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px;padding:10px 12px;border:1px solid #eadce8;border-radius:15px;background:linear-gradient(110deg,#fff9fc,#f4f0fb)}
+  .explore-discovery-row p{flex:1;margin:0;color:#8c7589;font-size:9px;line-height:1.5}
+  .explore-random-button,.random-treat-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 13px;border:1px solid #d7bad0;border-radius:12px;background:#fff;color:#865f7c;font-size:9px;font-weight:900;white-space:nowrap;box-shadow:0 5px 13px rgba(124,83,118,.08);transition:transform .2s,background .2s}
+  .explore-random-button:active,.random-treat-button:active{transform:scale(.96)}
+  .explore-random-button span,.random-treat-button span{color:#c18da9;font-size:15px}
+  html.dark-theme .explore-discovery-row{background:linear-gradient(110deg,#352a39,#322d42);border-color:#5b465f}
+  html.dark-theme .explore-discovery-row p{color:#c6afc7}
+  html.dark-theme .explore-random-button,html.dark-theme .random-treat-button{background:#493749;border-color:#806080;color:#f1ddec}
+  @media(max-width:760px){
+    .explore-discovery-row{align-items:center;gap:7px;margin:8px 0 6px;padding:8px}
+    .explore-discovery-row p{font-size:8px}
+    .explore-random-button{min-height:34px;padding:0 9px;font-size:8px}
+  }
+
+  /* Bakery: a banquet table appears with real treats when the party starts. */
+  #teaPartyStage{min-height:338px!important;contain:layout paint;isolation:isolate}
+  .tea-party-stage .tea-friend{
+    filter:none!important;will-change:transform;backface-visibility:hidden;
+    animation:chibiSway 5.8s ease-in-out infinite!important;
+    transform:translate3d(0,0,0)
+  }
+  .tea-party-stage .tea-friend-pudding{animation-delay:-1.4s!important}
+  .tea-party-stage .tea-friend-idol{animation-delay:-2.7s!important}
+  .tea-party-stage .tea-friend-bunny{animation-delay:-3.5s!important}
+  .tea-party-stage .tea-friend img{display:block;filter:none!important;backface-visibility:hidden}
+  .tea-friend.is-reacting{animation:chibiReact .68s cubic-bezier(.2,.82,.25,1) 1!important}
+  .tea-banquet-table[hidden]{display:none!important}
+  .tea-banquet-table{
+    position:absolute;z-index:2;left:50%;bottom:48px;width:min(47%,250px);height:68px;
+    transform:translateX(-50%);pointer-events:none
+  }
+  .tea-table-surface{
+    position:absolute;inset:16px 0 0;border:1px solid rgba(255,255,255,.82);
+    border-radius:50% 50% 16px 16px/45% 45% 13px 13px;
+    background:linear-gradient(180deg,#fff8fc 0%,#eddae9 56%,#d6b9d2 100%);
+    box-shadow:0 7px 15px rgba(54,34,55,.18),inset 0 3px 0 rgba(255,255,255,.9)
+  }
+  .tea-table-surface:after{content:"";position:absolute;left:12%;right:12%;bottom:6px;height:7px;border-radius:50%;background:rgba(126,81,119,.14)}
+  .tea-table-ribbon{
+    position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);
+    padding:4px 8px;border:1px solid #e8c6d8;border-radius:999px;
+    background:#fff9fc;color:#9d6d8c;font-size:5px;font-weight:900;letter-spacing:.13em;white-space:nowrap
+  }
+  .tea-table-treats{position:absolute;z-index:2;inset:21px 9% 12px;display:flex;align-items:center;justify-content:center;gap:9px}
+  .tea-table-treat{
+    display:grid;place-items:center;width:29px;height:29px;border:1px solid #edd4e3;border-radius:50%;
+    background:radial-gradient(circle at 35% 25%,#fff,#f9e8f1 70%);font-size:17px;
+    box-shadow:0 3px 7px rgba(92,59,88,.12);animation:treatArrive .42s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay:calc(var(--treat-order)*.09s)
+  }
+  .tea-party-stage.has-banquet .tea-banquet-table{display:block;animation:tableRise .48s cubic-bezier(.18,.8,.22,1) both}
+  .tea-party-stage.is-partying .tea-banquet-table{animation:tableCelebrate .8s ease-in-out 2}
+  .tea-party-stage.is-partying .tea-table-treat{animation:treatDance .7s ease-in-out 3;animation-delay:calc(var(--treat-order)*.06s)}
+  .tea-party-stage.is-partying .tea-friend{animation:chibiCheer .82s cubic-bezier(.2,.78,.22,1) 3!important}
+  .tea-party-button{z-index:6!important;min-height:38px!important;bottom:8px!important;box-shadow:0 5px 13px rgba(67,41,68,.18)!important}
+  html.dark-theme .tea-table-surface{background:linear-gradient(180deg,#5c435d,#43344d 62%,#362b40);border-color:#816080;box-shadow:0 7px 16px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.09)}
+  html.dark-theme .tea-table-ribbon{background:#493548;border-color:#805d76;color:#f0cce2}
+  html.dark-theme .tea-table-treat{background:radial-gradient(circle at 35% 25%,#654c61,#49364e 70%);border-color:#88617c}
+  .random-treat-button{align-self:flex-start;min-height:34px;margin-top:1px;background:#fff8fc}
+  .random-treat-button.is-drawing{animation:buttonPop .42s ease-out}
+  .dessert-showcase.is-served .dessert-showcase-label{color:#c17d9f}
+  .dessert-pick.is-picked{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(192,138,170,.12),0 9px 20px rgba(144,95,129,.12)}
+  .dessert-pick.is-picked .dessert-pick-emoji{animation:treatBounce .58s cubic-bezier(.2,.8,.2,1)}
+  @media(max-width:760px){
+    #teaPartyStage{min-height:270px!important}
+    .tea-banquet-table{width:min(47%,180px);height:62px;bottom:45px}
+    .tea-table-surface{inset:15px 0 0}
+    .tea-table-treats{inset:20px 6% 11px;gap:5px}
+    .tea-table-treat{width:25px;height:25px;font-size:14px}
+    .tea-friend.is-reacting{animation:chibiReact .62s cubic-bezier(.2,.82,.25,1) 1!important}
+    .random-treat-button{width:100%;min-height:35px}
+  }
+
+  /* Sakura: draw one genuinely random card, reveal it with a complete flip sequence. */
+  .magic-card-back-mark{color:var(--seal-color,#b48ebd)!important}
+  .magic-flip.is-drawing{animation:cardLift .42s cubic-bezier(.2,.8,.2,1) both}
+  .sakura-card-stage.is-awakening .magic-aura{animation:auraBloom .9s ease-out 1}
+  .sakura-card-stage.is-awakening .magic-orbit{animation:orbitFlash .7s ease-out 1}
+  .magic-flip.is-flipped .magic-card-inner{transition:transform .76s cubic-bezier(.18,.82,.18,1)}
+  .magic-card-back .back-flower{font-size:62px;text-shadow:0 4px 20px rgba(223,163,203,.35)}
+  .sakura-card-collection{align-items:center}
+  .sakura-card-collection b{min-width:54px;margin-left:auto;color:#a888b6;font-size:8px;font-weight:900;letter-spacing:.06em}
+  html.dark-theme .sakura-card-collection b{color:#d9bbe4}
+  .sakura-reveal-button{min-height:45px!important}
+  .magic-flip{filter:none!important;will-change:transform}
+  @keyframes cardLift{0%{transform:translateY(8px) scale(.97)}55%{transform:translateY(-12px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+  @keyframes auraBloom{0%{opacity:.3;transform:translate(-50%,-50%) scale(.7)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes orbitFlash{0%{opacity:.25;transform:scale(.7) rotate(-20deg)}55%{opacity:1;transform:scale(1.3) rotate(15deg)}100%{opacity:.7;transform:scale(1) rotate(0)}}
+
+  /* Ai's stage becomes a small rhythm-of-support game with visible progress and payoff. */
+  .idol-quest-card{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.55fr);gap:12px;align-items:center;
+    margin-top:13px;padding:15px 17px;border:1px solid #e7d8ef;border-radius:19px;
+    background:linear-gradient(115deg,#fffafd,#f5f0ff 60%,#fff4fa);box-shadow:0 8px 23px rgba(101,75,128,.07)
+  }
+  .idol-quest-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .idol-quest-kicker{color:#a184bc;font-size:7px;font-weight:900;letter-spacing:.16em}
+  .idol-quest-copy>b{color:#68537f;font:600 16px var(--serif)}
+  .idol-quest-copy p{margin:0;color:#9a8aa5;font-size:9px;line-height:1.5}
+  .idol-quest-meter{display:flex;flex-direction:column;gap:6px}
+  .idol-quest-track{height:9px;overflow:hidden;border:1px solid #e5d7ee;border-radius:99px;background:#eee7f7}
+  .idol-quest-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#bd93d2,#e2a8c4,#f0c878);transition:width .32s cubic-bezier(.2,.8,.2,1)}
+  .idol-quest-meter>span{color:#a08aa9;font-size:7px;font-weight:900;letter-spacing:.12em;text-align:right}
+  .idol-tap-button{
+    grid-column:1/-1;min-height:43px;border:1px solid #cdb8e1;border-radius:13px;
+    background:linear-gradient(110deg,#765f97,#a37fb3 56%,#bd87a9);color:#fff;
+    font-size:10px;font-weight:900;box-shadow:0 5px 0 #69527f,0 9px 17px rgba(114,79,136,.15);
+    transition:transform .15s,box-shadow .15s,opacity .15s
+  }
+  .idol-tap-button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #69527f}
+  .idol-tap-button:disabled{opacity:.48;box-shadow:none}
+  .idol-tap-button.is-tapping{animation:fanTap .35s ease-out}
+  html.dark-theme .idol-quest-card{background:linear-gradient(115deg,#362d43,#3b304e 60%,#443044);border-color:#675579}
+  html.dark-theme .idol-quest-kicker{color:#d2b2e4}
+  html.dark-theme .idol-quest-copy>b{color:#f0e3f5}
+  html.dark-theme .idol-quest-copy p,html.dark-theme .idol-quest-meter>span{color:#c8b6d2}
+  html.dark-theme .idol-quest-track{background:#30273b;border-color:#665477}
+  html.dark-theme .idol-tap-button{background:linear-gradient(110deg,#725587,#916d9f 56%,#a86f99);border-color:#9d81b5;box-shadow:0 5px 0 #513e67,0 9px 17px rgba(0,0,0,.2)}
+  .idol-stage.is-live .idol-stage-chibi{animation:aiPerformance .8s cubic-bezier(.2,.8,.2,1) 4!important;filter:none!important}
+  .idol-stage.is-live .idol-beam{filter:none!important;animation:beamPulse .8s ease-in-out 4 alternate}
+  .idol-stage.is-live .idol-stage-star{animation:softSparkle .6s ease-in-out 5}
+  .idol-stage.is-encore{border-color:#e7b2d4;box-shadow:0 0 0 4px rgba(235,172,213,.16),0 0 42px rgba(216,159,220,.25)}
+  .idol-stage.is-encore .idol-stage-caption{background:#ffe8f6;color:#8a5d91}
+  @keyframes fanTap{0%{transform:scale(.98)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+  @keyframes aiPerformance{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}35%{transform:translate3d(0,-10px,0) rotate(-3deg) scale(1.035)}70%{transform:translate3d(0,-3px,0) rotate(3deg) scale(1.015)}}
+  @keyframes chibiSway{0%,100%{transform:translate3d(0,0,0) rotate(-.5deg)}50%{transform:translate3d(0,-4px,0) rotate(.5deg)}}
+  @keyframes chibiReact{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}38%{transform:translate3d(0,-11px,0) rotate(-4deg) scale(1.045)}72%{transform:translate3d(0,-3px,0) rotate(3deg) scale(1.02)}}
+  @keyframes chibiCheer{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}35%{transform:translate3d(0,-9px,0) rotate(-3deg) scale(1.035)}70%{transform:translate3d(0,-2px,0) rotate(2deg) scale(1.01)}}
+  @keyframes tableRise{from{opacity:0;transform:translate3d(-50%,14px,0) scale(.85)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+  @keyframes tableCelebrate{0%,100%{transform:translate3d(-50%,0,0) rotate(0)}50%{transform:translate3d(-50%,-4px,0) rotate(-1deg)}}
+  @keyframes treatArrive{from{opacity:0;transform:translateY(8px) scale(.55)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes treatDance{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(7deg)}}
+  @keyframes buttonPop{0%{transform:scale(.96)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+  /* Motion budget for phones: no animated SVG drop-shadows or blurred light beams. */
+  @media(max-width:760px){
+    .modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    .tea-party-stage .tea-friend{filter:none!important}
+    .idol-beam{filter:none!important}
+    .idol-stage-chibi,.idol-mic-charm{filter:none!important}
+    .fun-modal .fun-panel{max-height:94svh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .tea-party-stage .tea-friend,.tea-party-stage.is-partying .tea-friend,
+    .tea-banquet-table,.tea-table-treat,.magic-flip.is-drawing,.magic-card-inner,
+    .sakura-card-stage.is-awakening .magic-aura,.sakura-card-stage.is-awakening .magic-orbit,
+    .idol-stage.is-live .idol-stage-chibi,.idol-stage.is-live .idol-beam,
+    .idol-stage.is-live .idol-stage-star,.idol-tap-button.is-tapping{
+      animation:none!important;transition:none!important
+    }
+    html{scroll-behavior:auto}
+  }
+  body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-partying .tea-friend,
+  body.calm-mode .tea-table-treat,body.calm-mode .magic-flip.is-drawing,
+  body.calm-mode .idol-stage.is-live .idol-stage-chibi,body.calm-mode .idol-stage.is-live .idol-beam{
+    animation:none!important
+  }
+  .magic-card-back .back-flower{color:var(--seal-color,#b48ebd);transition:color .25s}
+  .sakura-card-stage.is-awakening .magic-aura{
+    border-color:var(--card-glow,#c39cc8);
+    box-shadow:0 0 0 18px rgba(195,156,200,.11),0 0 0 42px rgba(195,156,200,.07),0 0 42px var(--card-glow,#c39cc8)
+  }
+  .idol-stage.is-hitting .idol-stage-chibi{animation:aiHit .34s cubic-bezier(.2,.8,.2,1)!important}
+  .idol-stage.is-hitting .idol-stage-star{color:#f6d784;transform:scale(1.25)}
+  @keyframes aiHit{0%,100%{transform:translate3d(0,0,0) scale(1)}45%{transform:translate3d(0,-11px,0) scale(1.06) rotate(-3deg)}75%{transform:translate3d(0,-3px,0) scale(1.025) rotate(3deg)}}
+  @media(prefers-reduced-motion:reduce){.idol-stage.is-hitting .idol-stage-chibi{animation:none!important}}
+  body.calm-mode .idol-stage.is-hitting .idol-stage-chibi{animation:none!important}
+
+  /* Final QA pass: simplify the empty album, protect the party table and keep dark surfaces opaque. */
+  #galleryModal .gallery-panel{
+    max-height:min(90svh,900px);
+    scrollbar-gutter:stable;
+  }
+  #galleryModal .gallery-main img{object-fit:contain;max-width:100%;max-height:100%}
+  #galleryModal .gallery-empty{
+    min-height:220px;
+    padding:16px;
+    background:radial-gradient(ellipse at 50% 25%,rgba(224,190,214,.18),transparent 56%),linear-gradient(145deg,#f8eff5,#f1eaf4 58%,#f8f0ea);
+  }
+  #galleryModal .gallery-empty-inner{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    max-width:340px;
+  }
+  #galleryModal .gallery-empty-mark{width:48px;height:48px;margin:0;display:grid;place-items:center;font-size:23px}
+  #galleryModal .gallery-empty h3{margin:0;font-size:20px;line-height:1.2}
+  #galleryModal .gallery-empty p{max-width:32ch;margin:0;font-size:11px;line-height:1.5}
+  #galleryModal .gallery-empty .button{min-height:42px;margin-top:3px;padding:0 18px}
+  #galleryModal.is-empty .gallery-under-image,
+  #galleryModal.is-empty .gallery-side{display:none!important}
+  #galleryModal.is-empty .gallery-empty .button{display:none!important}
+  #galleryModal.is-empty .gallery-tools{
+    display:flex!important;align-items:center;justify-content:flex-end;
+    margin-top:7px;padding:8px 0 0!important;border-top:1px solid #eadde7;
+    background:transparent!important
+  }
+  #galleryModal.is-empty .gallery-tools .helper{display:none!important}
+  #galleryModal.is-empty .gallery-tools .button{display:inline-flex!important;min-width:150px;min-height:42px}
+  html.dark-theme #galleryModal .gallery-empty{
+    background:radial-gradient(ellipse at 50% 22%,rgba(190,139,178,.15),transparent 58%),linear-gradient(145deg,#302836,#352b3b 58%,#302d3d);
+    border-color:#59465d;
+  }
+  html.dark-theme #galleryModal .gallery-empty-mark{background:#463447;border-color:#946d88;color:#f2c4dc}
+  html.dark-theme #galleryModal .gallery-empty .button{background:linear-gradient(110deg,#d894b0,#bb8dbd);border-color:#d49ab8;color:#342333}
+
+  .explore-random-button.is-shuffling{animation:randomButtonPop .5s cubic-bezier(.2,.8,.25,1)}
+  .explore-panel.is-active{animation:exploreSceneEnter .42s cubic-bezier(.2,.72,.22,1) both;will-change:transform,opacity}
+  @keyframes exploreSceneEnter{0%{opacity:0;transform:translate3d(0,12px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){
+    .explore-panel.is-active,.explore-random-button.is-shuffling{animation:none!important;transition:none!important}
+  }
+  /* The tabs are a real opaque shelf, not a transparent layer over the characters. */
+  .fun-modal .explore-tabs{
+    position:sticky;top:0;z-index:30;
+    padding:8px 0 10px;margin:8px 0 13px;
+    background:#fff9fc;
+    box-shadow:0 7px 14px rgba(45,29,46,.06);
+  }
+  html.dark-theme .fun-modal .explore-tabs{
+    background:#29232f;
+    box-shadow:0 7px 14px rgba(0,0,0,.22);
+  }
+  .fun-modal .explore-scenes{position:relative;z-index:0}
+  .fun-modal .explore-panel{scroll-margin-top:82px}
+
+  /* Make the tea table read as a table: centered, broad, and in front of the chibis' feet. */
+  #teaPartyStage{min-height:306px!important}
+  #teaPartyStage .tea-banquet-table{
+    z-index:4;width:min(58%,238px);height:78px;bottom:54px;
+  }
+  #teaPartyStage .tea-table-surface{inset:17px 0 0;border-radius:50% 50% 18px 18px/43% 43% 14px 14px}
+  #teaPartyStage .tea-table-treats{inset:22px 7% 12px;gap:11px}
+  #teaPartyStage .tea-table-treat{width:31px;height:31px;font-size:18px}
+  #teaPartyStage .tea-friend{z-index:3;animation-duration:4.6s!important}
+  #teaPartyStage .tea-party-button{z-index:7!important;bottom:8px!important}
+  @keyframes chibiSway{
+    0%,100%{transform:translate3d(0,0,0) rotate(-.8deg)}
+    50%{transform:translate3d(0,-6px,0) rotate(.8deg)}
+  }
+  @media(max-width:760px){
+    #galleryModal .gallery-panel{
+      max-height:90svh;padding:16px 14px max(12px,env(safe-area-inset-bottom));
+    }
+    #galleryModal .album-heading{display:block;position:relative;padding:0 38px 0 0}
+    #galleryModal .album-heading .kicker{margin:0 0 6px;font-size:8px;letter-spacing:.13em}
+    #galleryModal .album-heading .panel h2,
+    #galleryModal .album-heading h2{margin:0;font-size:clamp(22px,6vw,25px);line-height:1.12}
+    #galleryModal .album-heading .subcopy{display:none}
+    #galleryModal .album-edition{display:none!important}
+    #galleryModal .gallery-layout{display:flex;flex-direction:column;gap:0;margin-top:11px}
+    #galleryModal .gallery-main{height:clamp(205px,34svh,250px)!important;min-height:0;border-radius:17px}
+    #galleryModal .gallery-under-image{min-height:45px;padding:5px 0 3px}
+    #galleryModal .gallery-caption-label{font-size:6px}
+    #galleryModal .gallery-caption{font-size:13px}
+    #galleryModal .gallery-control{width:34px;height:34px}
+    #galleryModal .gallery-side{gap:3px}
+    #galleryModal .gallery-side-heading{display:none}
+    #galleryModal .thumb-list{gap:7px;padding:5px 1px 4px}
+    #galleryModal .thumb{flex:0 0 66px;width:66px;height:56px}
+    #galleryModal .gallery-side-note,
+    #galleryModal .gallery-tools .helper{display:none!important}
+    #galleryModal .gallery-tools{
+      display:flex;align-items:center;justify-content:flex-end;
+      margin-top:7px;padding:8px 0 0!important;
+      border-top:1px solid #eadde7;background:transparent!important;
+    }
+    #galleryModal .gallery-tools .button{width:auto;min-width:150px;min-height:42px;padding:0 15px;font-size:10px}
+    #galleryModal.is-empty .album-heading{padding-right:38px}
+    #galleryModal.is-empty .gallery-layout{margin-top:12px}
+    #galleryModal.is-empty .gallery-main{height:clamp(190px,30svh,220px)!important}
+    #galleryModal.is-empty .gallery-empty{height:100%;min-height:0;padding:12px;border-radius:17px}
+    #galleryModal.is-empty .gallery-empty-inner{gap:7px}
+    #galleryModal.is-empty .gallery-empty-mark{width:40px;height:40px;font-size:20px}
+    #galleryModal.is-empty .gallery-empty h3{font-size:18px}
+    #galleryModal.is-empty .gallery-empty p{font-size:10px;line-height:1.4}
+    #galleryModal.is-empty .gallery-empty .button{min-height:39px;font-size:10px}
+    #teaPartyStage{min-height:286px!important}
+    #teaPartyStage .tea-banquet-table{width:min(58%,218px);height:72px;bottom:53px}
+    #teaPartyStage .tea-table-treats{inset:21px 6% 11px;gap:7px}
+    #teaPartyStage .tea-table-treat{width:28px;height:28px;font-size:16px}
+    #teaPartyStage .tea-friend{bottom:38px!important}
+    #teaPartyStage .tea-party-button{bottom:7px!important;min-height:36px!important}
+    .fun-modal .explore-tabs{padding:7px 0 9px;margin:7px 0 12px}
+    .fun-modal .explore-tab{min-height:58px}
+  }
+  @media(max-width:390px){
+    #galleryModal .gallery-panel{padding-inline:12px}
+    #galleryModal .gallery-main{height:clamp(198px,32svh,230px)!important}
+    #galleryModal.is-empty .gallery-main{height:clamp(184px,29svh,205px)!important}
+    #galleryModal .gallery-tools .button{min-width:145px}
+    #teaPartyStage .tea-banquet-table{width:60%;bottom:53px}
+    #teaPartyStage .tea-friend-sakura{width:80px!important}
+    #teaPartyStage .tea-friend-pudding{width:60px!important}
+    #teaPartyStage .tea-friend-idol{width:75px!important}
+    #teaPartyStage .tea-friend-bunny{width:66px!important}
+  }
+  html.dark-theme #galleryModal .gallery-tools{border-color:#59465d}
+  html.dark-theme #galleryModal .gallery-tools .button{background:linear-gradient(110deg,#d894b0,#bb8dbd);border-color:#d49ab8;color:#342333}
+  @media(prefers-reduced-motion:reduce){
+    #teaPartyStage .tea-friend{animation:none!important}
+  }
+
+</style>
+
+</head>
 <body>
   <div class="page-bg"></div>
   <div class="floating-decor" aria-hidden="true">
@@ -3700,10 +3974,13 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
       <header class="fun-modal-heading">
         <p class="kicker">A LITTLE UNIVERSE · 03 EXPERIENCES</p>
         <h2 id="funModalTitle">Chọn một thế giới để ghé thăm.</h2>
-        <p class="subcopy">Ba góc nhỏ, ba kiểu phép màu. Cậu chọn một nơi, mọi điều thú vị sẽ mở ra ngay tại đây.</p>
+        <p class="subcopy">Ba thế giới nhỏ, mỗi lần ghé thăm đều có một bất ngờ khác. Cậu có thể tự chọn hoặc để xúc xắc đưa đường.</p>
       </header>
+      <div class="explore-discovery-row">
+        <p id="exploreDiscoveryText" aria-live="polite">Chưa biết bắt đầu từ đâu? Để một chút may mắn chọn giúp cậu.</p>
+        <button class="explore-random-button" id="exploreRandomButton" type="button"><span>⚄</span> Khám phá ngẫu nhiên</button>
+      </div>
 
-      <button class="explore-random-button" id="randomExploreButton" type="button"><span aria-hidden="true">✧</span><span><b>Khám phá ngẫu nhiên</b><small>Để một thế giới bất ngờ chọn cậu</small></span><span aria-hidden="true">↗</span></button>
       <nav class="explore-tabs" role="tablist" aria-label="Chọn thế giới khám phá">
         <button class="explore-tab is-active" id="exploreTabBakery" type="button" role="tab" aria-selected="true" aria-controls="exploreBakeryPanel" data-explore-tab="bakery">
           <span class="explore-tab-icon">🧁</span><span class="explore-tab-copy"><b>Tiệm bánh</b><small>Chọn món & mở tiệc</small></span><span class="explore-tab-arrow">↗</span>
@@ -3728,7 +4005,10 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
               <span class="tea-party-sign">SWEET DAY TEA PARTY <span>✦</span></span>
               <span class="tea-stage-light light-a" aria-hidden="true"></span><span class="tea-stage-light light-b" aria-hidden="true"></span>
               <span class="tea-stage-floor" aria-hidden="true"></span>
-              <div class="tea-party-table" id="teaPartyTable" aria-hidden="true"><span class="tea-table-top"><span class="tea-table-plate"><b id="teaTableIcon">✧</b></span><span class="tea-table-name" id="teaTableName">Bàn tiệc ngọt ngào</span></span><span class="tea-table-leg"></span></div>
+              <div class="tea-banquet-table" id="teaBanquetTable" hidden aria-hidden="true">
+                <span class="tea-table-ribbon">SWEET LITTLE FEAST</span>
+                <div class="tea-table-surface"><span class="tea-table-treats" id="teaTableTreats"></span></div>
+              </div>
               <span class="tea-spark tea-spark-a" aria-hidden="true">✦</span><span class="tea-spark tea-spark-b" aria-hidden="true">✧</span><span class="tea-spark tea-spark-c" aria-hidden="true">✿</span>
               <button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Sakura gửi cậu một lá bài may mắn — mong điều ước nào cũng thành hiện thực! ✧" aria-label="Chạm vào cô bé phép thuật">
                 <img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async">
@@ -3758,7 +4038,6 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
               </div>
               <div class="dessert-menu">
                 <div class="dessert-menu-heading"><span class="dessert-eyebrow">PICK YOUR LITTLE TREAT</span><b>Hôm nay cậu thích món nào?</b></div>
-                <button class="random-treat-button" id="randomTreatButton" type="button"><span aria-hidden="true">🎁</span> Bốc thăm món bất ngờ</button>
                 <div class="dessert-picks" aria-label="Chọn món ngọt">
                   <button class="dessert-pick" type="button" data-dessert="🍓" data-dessert-label="Dâu tây" data-message="Một đĩa dâu tây mọng ngọt — mong hôm nay của cậu đầy ắp niềm vui!">
                     <span class="dessert-pick-number">01</span><span class="dessert-pick-emoji">🍓</span><b>Dâu tây</b><small>Berry sweet</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
@@ -3773,7 +4052,8 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
                     <span class="dessert-pick-number">04</span><span class="dessert-pick-emoji">🍰</span><b>Bánh kem</b><small>Birthday slice</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
                   </button>
                 </div>
-                <p class="sweet-mood" id="sweetMood" aria-live="polite">Chọn một món ngọt. Hội chibi sẽ cùng cậu mở tiệc!</p>
+                <button class="random-treat-button" id="randomTreatButton" type="button"><span>✧</span> Chọn món bất ngờ cho tớ</button>
+                <p class="sweet-mood" id="sweetMood" aria-live="polite">Chọn món, bày bàn tiệc và xem hội chibi phản ứng nhé!</p>
               </div>
             </div>
           </section>
@@ -3797,8 +4077,8 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
                     <span class="magic-card-stamp">✦</span><small>TOUCH TO REVEAL</small>
                   </span>
                   <span class="magic-card-face magic-card-back">
-                    <span class="back-spark">✧</span><b id="magicCardSeal">THE BLOSSOM CARD</b><span class="back-flower" id="magicCardEmblem">✿</span>
-                    <span class="magic-rarity" id="magicCardRarity">RARE · BLOSSOM</span><small id="magicCardBackText">Một điều ước đang chờ cậu mở ra.</small><span class="magic-card-back-mark">SAKURA · ♡</span>
+                    <span class="back-spark">✧</span><b id="magicCardSeal">THE BLOSSOM CARD</b><span class="back-flower">✿</span>
+                    <small id="magicCardBackText">Một điều ước đang chờ cậu mở ra.</small><span class="magic-card-back-mark">SAKURA · ♡</span>
                   </span>
                 </span>
               </button>
@@ -3808,24 +4088,27 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
               <p class="world-kicker"><span>✿</span> CARD RELEASE · 001</p>
               <h4>Thu thập một chút phép màu.</h4>
               <p class="world-description">Mỗi lần mở thẻ, một lời chúc mới sẽ xuất hiện. Giữ lại điều khiến cậu mỉm cười nhất nhé.</p>
-              <div class="sakura-card-collection" aria-hidden="true"><span>✿</span><span>✧</span><span>☆</span><span>♡</span></div>
+              <div class="sakura-card-collection" aria-label="Bộ sưu tập thẻ">
+                <span>✿</span><span>✧</span><span>☆</span><span>♡</span>
+                <b id="sakuraDrawCount">0 / 12</b>
+              </div>
               <div class="sakura-note-card"><span>YOUR SECRET MESSAGE</span><p class="magic-card-note" id="magicCardNote" aria-live="polite">Một cánh hoa nhỏ mang theo lời chúc dịu dàng.</p></div>
-              <button class="button button-main sakura-reveal-button" id="magicCardReveal" type="button"><span>✧</span> Mở lá thẻ phép thuật</button>
-              <small class="sakura-hint">Cậu cũng có thể chạm trực tiếp vào lá thẻ.</small>
+              <button class="button button-main sakura-reveal-button" id="magicCardReveal" type="button"><span>✧</span> Rút một lá bài ngẫu nhiên</button>
+              <small class="sakura-hint">Mỗi lượt rút là một lá khác; chạm lá bài để rút tiếp.</small>
             </div>
           </div>
         </section>
 
         <section class="explore-panel idol-experience" id="exploreIdolPanel" data-experience-panel="idol" role="tabpanel" aria-labelledby="exploreTabIdol" hidden>
           <div class="experience-heading">
-            <div><p class="section-label">OSHI NO KO · AI HOSHINO · 03</p><h3>Đêm nay, ánh sao thuộc về Ai.</h3><p class="park-subtitle">Bật concert, gửi lời cổ vũ và cùng mở khóa màn encore nhỏ nhé.</p></div>
+            <div><p class="section-label">OSHI NO KO · AI HOSHINO · 03</p><h3>Đêm nay, ánh sao thuộc về Ai.</h3><p class="park-subtitle">Một sân khấu mini với ánh đèn, nhịp sáng và lời chúc dành riêng cho cậu.</p></div>
             <span class="park-head-stamp idol-stamp">ONE IN A MILLION ★</span>
           </div>
           <div class="idol-experience-layout">
             <div class="idol-copy-card">
               <p class="world-kicker idol-kicker"><span>★</span> SPECIAL LIVE PERFORMANCE</p>
               <h4>Shine a little brighter.</h4>
-              <p>Giữa hàng ngàn ánh đèn, vẫn có một ngôi sao tỏa sáng theo cách rất riêng. Chạm nút để bắt đầu màn trình diễn nhé.</p>
+              <p>Đêm diễn chỉ thật sự bừng sáng khi khán giả cùng cổ vũ. Bắt đầu sân khấu, rồi chạm năm nhịp để thắp sáng lightstick của Ai.</p>
               <div class="idol-signature"><span class="idol-signature-star">★</span><span><b>Ai Hoshino</b><small>Oshi no Ko · B.I. Komachi</small></span></div>
               <div class="idol-stage-stats"><span><b>01</b><small>STAR</small></span><span><b>∞</b><small>WISHES</small></span><span><b>♡</b><small>FOR YOU</small></span></div>
             </div>
@@ -3842,13 +4125,19 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
               <button class="idol-stage-button" id="idolStageButton" type="button" aria-pressed="false"><span>★</span> Bắt đầu concert <span>★</span></button>
             </div>
           </div>
-          <div class="idol-live-controls" id="idolLiveControls">
-            <div class="idol-cheer-copy"><span class="section-label">FAN PROJECT · ENCORE METER</span><b>Gửi Ai một tràng pháo tay.</b><small>Chạm 5 lần để mở khóa lời nhắn encore bí mật.</small></div>
-            <div class="idol-cheer-progress" role="progressbar" aria-label="Mức cổ vũ" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="idolCheerProgress"></span></div>
-            <div class="idol-cheer-footer"><span id="idolCheerCount" aria-live="polite">0 / 5 lượt cổ vũ</span><button id="idolCheerButton" type="button">Gửi tràng pháo tay <span aria-hidden="true">✦</span></button></div>
-            <p id="idolCheerMessage" aria-live="polite">Mỗi lần chạm là một ánh đèn nhỏ trong khán phòng.</p>
-          </div>
-          <p class="idol-closing-line"><span>✧</span> Mong cậu luôn tìm thấy ánh sáng của riêng mình.</p>
+          <section class="idol-quest-card" aria-label="Thử thách cổ vũ Ai">
+            <div class="idol-quest-copy">
+              <span class="idol-quest-kicker">FAN LIGHT CHALLENGE</span>
+              <b>Gửi Ai năm nhịp cổ vũ</b>
+              <p id="idolQuestStatus" aria-live="polite">Bật sân khấu, rồi chạm nút năm lần để lightstick sáng rực.</p>
+            </div>
+            <div class="idol-quest-meter">
+              <div class="idol-quest-track" role="progressbar" aria-label="Tiến độ cổ vũ" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="idolQuestProgress"><span id="idolProgressBar"></span></div>
+              <span id="idolTapCount">0 / 5 NHỊP</span>
+            </div>
+            <button class="idol-tap-button" id="idolTapButton" type="button" disabled><span>♡</span> Chạm để cổ vũ Ai</button>
+          </section>
+          <p class="idol-closing-line"><span>✧</span> Ánh sáng lớn nhất là khi mọi người cùng tỏa sáng.</p>
         </section>
       </div>
     </section>
@@ -4370,7 +4659,7 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
         const heading = document.createElement('h3');
         heading.textContent = 'Trang đầu tiên còn trống.';
         const description = document.createElement('p');
-        description.textContent = 'Thêm vài tấm ảnh để biến cuốn album này thành một nơi lưu giữ kỷ niệm.';
+        description.textContent = 'Thêm ảnh đầu tiên để bắt đầu cuốn album của cậu.';
         const add = document.createElement('button');
         add.className = 'button button-main';
         add.type = 'button';
@@ -5150,7 +5439,8 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
       });
     });
     setExploreExperience('bakery');
-    $('openFun').addEventListener('click',()=>{setExploreExperience('bakery');openModal('funModal')});
+    $('openFun').addEventListener('click',()=>{randomExploreExperience();openModal('funModal')});
+    $('exploreRandomButton').addEventListener('click',randomExploreExperience);
     $('openLetter').addEventListener('click',()=>openModal('letterModal'));
     $('navLetter').addEventListener('click',()=>openModal('letterModal'));
     $('dockLetter').addEventListener('click',()=>openModal('letterModal'));
@@ -5261,206 +5551,240 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
     });
 
     const magicCardNotes = [
-      {title:'THE BLOSSOM CARD',note:'Một cánh hoa nhỏ mang theo lời chúc dịu dàng.',symbol:'✿',rarity:'RARE · BLOSSOM',color:'#e7a4c2'},
-      {title:'THE STAR KEY',note:'Mong mọi cánh cửa tốt đẹp đều mở ra với cậu.',symbol:'✦',rarity:'EPIC · STAR KEY',color:'#e8c477'},
-      {title:'THE DREAM CARD',note:'Giữ lại những ước mơ khiến đôi mắt cậu sáng lên.',symbol:'☾',rarity:'RARE · DREAM',color:'#b9a7e5'},
-      {title:'THE SWEET WIND',note:'Mong những ngày phía trước luôn có gió lành.',symbol:'❀',rarity:'SPECIAL · BREEZE',color:'#a6d5c7'},
-      {title:'THE HAPPY HEART',note:'Một trái tim vui vẻ xứng đáng nhận thật nhiều điều đẹp.',symbol:'♡',rarity:'EPIC · HEART',color:'#ee9db4'},
-      {title:'THE RAINBOW CARD',note:'Sau mỗi ngày nhiều mây, mong cậu luôn gặp một vệt nắng.',symbol:'⌁',rarity:'SPECIAL · RAINBOW',color:'#d9a6de'},
-      {title:'THE MOONLIGHT CARD',note:'Mong cậu luôn có một nơi bình yên để trở về.',symbol:'☾',rarity:'RARE · MOONLIGHT',color:'#a7b9e8'},
-      {title:'THE LITTLE WISH',note:'Điều ước bé xinh hôm nay: cậu được vui theo cách của riêng mình.',symbol:'☆',rarity:'SECRET · LITTLE WISH',color:'#e6c18c'},
-      {title:'THE PETAL DANCE',note:'Chúc những điều tốt đẹp tìm đến cậu nhẹ nhàng như cánh hoa.',symbol:'❀',rarity:'SPECIAL · PETAL',color:'#e6a5d2'},
-      {title:'THE LUCKY CLOVER',note:'Một chút may mắn, thật nhiều can đảm và những khởi đầu mới.',symbol:'♣',rarity:'SECRET · LUCKY',color:'#a9c99f'}
+      {title:'THE BLOSSOM CARD',note:'Một cánh hoa nhỏ mang theo lời chúc dịu dàng.',symbol:'✿',color:'#d88eae'},
+      {title:'THE STAR CARD',note:'Mong cậu luôn có một vì sao dẫn đường qua những ngày nhiều mây.',symbol:'✦',color:'#e2b85d'},
+      {title:'THE DREAM CARD',note:'Đừng cất những ước mơ quá sâu. Chúng xứng đáng được nhìn thấy ánh sáng.',symbol:'☾',color:'#a98bd0'},
+      {title:'THE SWEET CARD',note:'Một chút ngọt ngào có thể biến một ngày bình thường thành kỷ niệm.',symbol:'♡',color:'#d98da7'},
+      {title:'THE WINDY CARD',note:'Mong gió lành đưa đến những cơ hội mà cậu chưa từng nghĩ tới.',symbol:'❀',color:'#8eb8ae'},
+      {title:'THE MIRROR CARD',note:'Hãy nhìn thấy cả những điều tốt đẹp mà cậu thường quên ghi nhận.',symbol:'✧',color:'#b8a0d7'},
+      {title:'THE MOON CARD',note:'Ngay cả những đêm yên tĩnh cũng đang âm thầm chuẩn bị bình minh.',symbol:'☽',color:'#8e9ec8'},
+      {title:'THE HEART CARD',note:'Mong cậu luôn gặp được những người trân trọng sự chân thành của mình.',symbol:'♥',color:'#d88798'},
+      {title:'THE CLOUD CARD',note:'Có những ngày chỉ cần nhẹ nhàng với bản thân cũng đã là điều can đảm.',symbol:'☁',color:'#a6b9ce'},
+      {title:'THE LUCKY CARD',note:'Một cơ hội nhỏ đôi khi mở ra cả một hành trình rất đẹp.',symbol:'♧',color:'#91b49b'},
+      {title:'THE RAINBOW CARD',note:'Mong sau mỗi cơn mưa, cậu vẫn còn tò mò về những điều phía trước.',symbol:'🌈',color:'#c89ac9'},
+      {title:'THE SUN CARD',note:'Chúc cậu giữ được sự ấm áp của riêng mình, dù đi đến bất cứ đâu.',symbol:'☀',color:'#e3b76b'}
     ];
     let magicCardIndex = -1;
-    function revealMagicCard(){
+    let sakuraDraws = 0;
+    function drawRandomMagicCard(){
       const card=$('magicCardButton');
-      const flipped=!card.classList.contains('is-flipped');
-      card.classList.toggle('is-flipped',flipped);
-      card.setAttribute('aria-pressed',String(flipped));
-      $('magicCardReveal').innerHTML=flipped?'<span>✧</span> Đóng lá thẻ':'<span>✧</span> Mở lá thẻ phép thuật';
-      if(flipped){
-        let nextIndex=Math.floor(Math.random()*magicCardNotes.length);
-        if(magicCardNotes.length>1 && nextIndex===magicCardIndex)nextIndex=(nextIndex+1)%magicCardNotes.length;
-        magicCardIndex=nextIndex;
-        const note=magicCardNotes[magicCardIndex];
-        $('magicCardSeal').textContent=note.title;
-        $('magicCardEmblem').textContent=note.symbol;
-        $('magicCardRarity').textContent=note.rarity;
-        card.style.setProperty('--card-accent',note.color);
+      const stage=card.closest('.sakura-card-stage');
+      stage.classList.remove('is-awakening');
+      void stage.offsetWidth;
+      stage.classList.add('is-awakening');
+      window.setTimeout(()=>stage.classList.remove('is-awakening'),1050);
+      const candidates=magicCardNotes.map((_,index)=>index).filter(index=>index!==magicCardIndex);
+      magicCardIndex=candidates[Math.floor(Math.random()*candidates.length)];
+      const note=magicCardNotes[magicCardIndex];
+      card.classList.remove('is-flipped','is-drawing');
+      void card.offsetWidth;
+      card.classList.add('is-drawing');
+      card.dataset.cardIndex=String(magicCardIndex);
+      $('magicCardSeal').textContent=note.title;
+      $('magicCardBackText').textContent=note.note;
+      $('magicCardButton').querySelector('.back-flower').textContent=note.symbol;
+      $('magicCardNote').textContent=note.note;
+      $('magicCardButton').style.setProperty('--seal-color',note.color);
+      stage.style.setProperty('--card-glow',note.color);
+      $('magicCardButton').setAttribute('aria-label','Lá bài '+note.title+'. Chạm để rút lá khác.');
+      $('magicCardReveal').innerHTML='<span>✧</span> Rút một lá khác';
+      sakuraDraws++;
+      $('sakuraDrawCount').textContent=Math.min(sakuraDraws,12)+' / 12';
+      $('sakuraDrawCount').setAttribute('aria-label','Đã rút '+sakuraDraws+' lá bài');
+      window.setTimeout(()=>{
+        card.classList.add('is-flipped');
         card.classList.remove('is-drawing');
-        void card.offsetWidth;
-        card.classList.add('is-drawing');
-        $('magicCardBackText').textContent=note.note;
-        $('magicCardNote').textContent=note.note;
-        if(!document.body.classList.contains('calm-mode'))burst(9);
-      }
+        if(!document.body.classList.contains('calm-mode'))burst(8);
+      },100);
     }
-    $('magicCardButton').addEventListener('click',revealMagicCard);
-    $('magicCardReveal').addEventListener('click',revealMagicCard);
+    $('magicCardButton').addEventListener('click',drawRandomMagicCard);
+    $('magicCardReveal').addEventListener('click',drawRandomMagicCard);
+
     let idolStageTimer=null;
-    $('idolStageButton').addEventListener('click',()=>{
-      const stage=$('idolStage');
-      const active=!stage.classList.contains('is-live');
+    let idolTapProgress=0;
+    const idolTapGoal=5;
+    const idolVictoryLines=[
+      'Ánh đèn sáng rực rồi! Ai nhận được lời cổ vũ của cậu. Encore! ✦',
+      'Cả khán phòng cùng sáng lên. Cậu vừa tạo nên màn encore thật đẹp! ♡',
+      'Năm nhịp hoàn hảo! Ngôi sao trên sân khấu đang tỏa sáng hết mình. ★'
+    ];
+    function setIdolProgress(value){
+      idolTapProgress=Math.max(0,Math.min(idolTapGoal,value));
+      $('idolQuestProgress').setAttribute('aria-valuenow',String(idolTapProgress));
+      $('idolProgressBar').style.width=(idolTapProgress/idolTapGoal*100)+'%';
+      $('idolTapCount').textContent=idolTapProgress+' / '+idolTapGoal+' NHỊP';
+    }
+    function startIdolChallenge(){
       window.clearTimeout(idolStageTimer);
-      stage.classList.toggle('is-live',active);
-      $('idolStageButton').setAttribute('aria-pressed',String(active));
-      $('idolStageCaption').textContent=active?'THE STAGE IS YOURS ✦':'ONE IN A MILLION ✦';
-      $('idolStageButton').innerHTML=active?'<span>★</span> Đang tỏa sáng! <span>★</span>':'<span>★</span> Bật đèn sân khấu <span>★</span>';
-      if(active){
-        if(!document.body.classList.contains('calm-mode'))burst(16);
+      const stage=$('idolStage');
+      stage.classList.add('is-live');
+      $('idolStageButton').setAttribute('aria-pressed','true');
+      $('idolStageButton').innerHTML='<span>★</span> Đêm diễn đang mở <span>★</span>';
+      $('idolStageCaption').textContent='THE STAGE IS YOURS ✦';
+      $('idolTapButton').disabled=false;
+      $('idolTapButton').innerHTML='<span>♡</span> Chạm để cổ vũ Ai';
+      setIdolProgress(0);
+      $('idolQuestStatus').textContent='Đèn đã bật! Chạm năm nhịp để gọi màn encore.';
+    }
+    function stopIdolChallenge(){
+      window.clearTimeout(idolStageTimer);
+      $('idolStage').classList.remove('is-live');
+      $('idolStageButton').setAttribute('aria-pressed','false');
+      $('idolStageButton').innerHTML='<span>★</span> Bắt đầu concert <span>★</span>';
+      $('idolStageCaption').textContent='ONE IN A MILLION ✦';
+      $('idolTapButton').disabled=true;
+      $('idolQuestStatus').textContent='Bật sân khấu để bắt đầu thử thách.';
+      $('idolTapButton').innerHTML='<span>♡</span> Chạm để cổ vũ Ai';
+      setIdolProgress(0);
+    }
+    $('idolStageButton').addEventListener('click',()=>{
+      if($('idolStage').classList.contains('is-live'))stopIdolChallenge();
+      else startIdolChallenge();
+    });
+    $('idolTapButton').addEventListener('click',()=>{
+      if($('idolTapButton').disabled)return;
+      setIdolProgress(idolTapProgress+1);
+      $('idolQuestStatus').textContent=idolTapProgress<idolTapGoal
+        ? 'Đã nhận '+idolTapProgress+' nhịp cổ vũ — thêm '+(idolTapGoal-idolTapProgress)+' nhịp nữa nhé!'
+        : 'Đủ năm nhịp rồi — chuẩn bị cho màn encore!';
+      $('idolStage').classList.remove('is-hitting');
+      void $('idolStage').offsetWidth;
+      $('idolStage').classList.add('is-hitting');
+      window.setTimeout(()=>$('idolStage').classList.remove('is-hitting'),380);
+      $('idolTapButton').classList.remove('is-tapping');
+      void $('idolTapButton').offsetWidth;
+      $('idolTapButton').classList.add('is-tapping');
+      if(!document.body.classList.contains('calm-mode'))burst(3);
+      if(idolTapProgress===idolTapGoal){
+        $('idolTapButton').disabled=true;
+        $('idolTapButton').innerHTML='<span>★</span> ENCORE!';
+        $('idolQuestStatus').textContent=idolVictoryLines[Math.floor(Math.random()*idolVictoryLines.length)];
+        $('idolStageCaption').textContent='ENCORE FOR YOU ✦';
+        $('idolStage').classList.add('is-encore');
+        if(!document.body.classList.contains('calm-mode'))burst(14);
         idolStageTimer=window.setTimeout(()=>{
-          stage.classList.remove('is-live');
-          $('idolStageButton').setAttribute('aria-pressed','false');
-          $('idolStageButton').innerHTML='<span>★</span> Bắt đầu concert <span>★</span>';
-          $('idolStageCaption').textContent='ONE IN A MILLION ✦';
-        },10000);
+          $('idolStage').classList.remove('is-encore');
+          stopIdolChallenge();
+        },5200);
       }
     });
 
     const teaPartyButton=$('teaPartyButton');
     const teaPartyStage=$('teaPartyStage');
+    const teaBanquetTable=$('teaBanquetTable');
+    const teaTableTreats=$('teaTableTreats');
     let teaPartyTimer=null;
-    function resetTeaParty(){
-      window.clearTimeout(teaPartyTimer);
-      teaPartyTimer=null;
-      teaPartyStage.classList.remove('is-partying');
-      document.querySelectorAll('.tea-friend.is-talking').forEach(friend=>friend.classList.remove('is-talking'));
-      teaPartyButton.setAttribute('aria-pressed','false');
-      teaPartyButton.innerHTML='<span>✧</span> Mở tiệc trà bánh <span>♡</span>';
-    }
-    function syncPartyTable(button){
-      if(!button)return;
-      $('teaTableIcon').textContent=button.dataset.dessert || '✧';
-      $('teaTableName').textContent=button.dataset.dessertLabel || 'Món ngọt bất ngờ';
-      teaPartyStage.classList.add('is-table-set');
-      const table=$('teaPartyTable');
-      table.classList.remove('is-serving');
-      void table.offsetWidth;
-      table.classList.add('is-serving');
-    }
-    function setDessertSelection(button){
-      document.querySelectorAll('.dessert-pick').forEach(item=>{
-        const selected=item===button;
-        item.classList.toggle('is-picked',selected);
-        item.setAttribute('aria-pressed',String(selected));
-      });
-      $('dessertSelectedIcon').textContent=button.dataset.dessert || '✧';
-      $('dessertSelectedName').textContent=button.dataset.dessertLabel || 'Món ngọt đã chọn';
-      $('sweetMood').textContent=button.dataset.message || 'Một món ngọt bé xinh dành riêng cho cậu!';
-      syncPartyTable(button);
-    }
-    function playTeaParty(duration=4200){
-      window.clearTimeout(teaPartyTimer);
-      let selected=document.querySelector('.dessert-pick.is-picked');
-      if(!selected){
-        const options=Array.from(document.querySelectorAll('.dessert-pick'));
-        if(options.length){selected=options[Math.floor(Math.random()*options.length)];setDessertSelection(selected);}
+    let lastDessertIndex=-1;
+    const dessertOptions=Array.from(document.querySelectorAll('.dessert-pick'));
+    function renderTeaTableTreats(selectedButton){
+      const selectedIndex=dessertOptions.indexOf(selectedButton);
+      const extras=dessertOptions.map((button,index)=>index).filter(index=>index!==selectedIndex);
+      // Fisher–Yates: choose the two side dishes without sort(Math.random()) bias.
+      for(let i=extras.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [extras[i],extras[j]]=[extras[j],extras[i]];
       }
-      syncPartyTable(selected);
+      const shuffled=extras.slice(0,2);
+      const served=[selectedButton,...shuffled.map(index=>dessertOptions[index])];
+      teaTableTreats.replaceChildren();
+      served.forEach((button,index)=>{
+        const treat=document.createElement('span');
+        treat.className='tea-table-treat';
+        treat.textContent=button.dataset.dessert || '✧';
+        treat.setAttribute('aria-label',button.dataset.dessertLabel || 'Món ngọt');
+        treat.style.setProperty('--treat-order',String(index));
+        teaTableTreats.append(treat);
+      });
+      teaBanquetTable.hidden=false;
+      teaBanquetTable.setAttribute('aria-hidden','false');
+      teaPartyStage.classList.add('has-banquet');
+    }
+    function playTeaParty(duration=3200){
+      window.clearTimeout(teaPartyTimer);
+      teaBanquetTable.hidden=false;
+      teaBanquetTable.setAttribute('aria-hidden','false');
+      teaPartyStage.classList.add('has-banquet');
       teaPartyStage.classList.remove('is-partying');
       void teaPartyStage.offsetWidth;
       teaPartyStage.classList.add('is-partying');
       teaPartyButton.setAttribute('aria-pressed','true');
       teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
-      teaPartyTimer=window.setTimeout(resetTeaParty,duration);
+      teaPartyTimer=window.setTimeout(()=>{
+        teaPartyStage.classList.remove('is-partying');
+        teaPartyButton.innerHTML='<span>✧</span> Mở tiệc lần nữa <span>♡</span>';
+        teaPartyButton.setAttribute('aria-pressed','false');
+      },duration);
     }
-    teaPartyButton.addEventListener('click',()=>{
-      if(teaPartyStage.classList.contains('is-partying')){resetTeaParty();return;}
-      playTeaParty(2100);
-      if(!document.body.classList.contains('calm-mode'))burst(8);
-    });
-    document.querySelectorAll('.tea-friend').forEach(friend=>{
-      friend.addEventListener('click',()=>{
-        document.querySelectorAll('.tea-friend').forEach(item=>item.classList.toggle('is-talking',item===friend));
-        $('sweetMood').textContent=friend.dataset.teaMessage || 'Một lời chúc bé xinh từ hội chibi!';
-        if(!document.body.classList.contains('calm-mode'))burst(3);
+    function chooseDessert(button,animate=true){
+      if(!button)return;
+      const selectedIndex=dessertOptions.indexOf(button);
+      dessertOptions.forEach(item=>{
+        const selected=item===button;
+        item.classList.toggle('is-picked',selected);
+        item.setAttribute('aria-pressed',String(selected));
       });
-    });
-    document.querySelectorAll('.dessert-pick').forEach(button=>{
-      button.setAttribute('aria-pressed','false');
-      button.addEventListener('click',()=>{
-        setDessertSelection(button);
-        const showcase=$('dessertShowcase');
-        showcase.classList.remove('is-served');
-        void showcase.offsetWidth;
-        showcase.classList.add('is-served');
-        if(!document.body.classList.contains('calm-mode'))burst(5);
-      });
-    });
-
-    $('randomTreatButton').addEventListener('click',()=>{
-      const options=Array.from(document.querySelectorAll('.dessert-pick'));
-      if(!options.length)return;
-      const current=options.findIndex(item=>item.classList.contains('is-picked'));
-      const candidates=options.filter((item,index)=>index!==current);
-      const choice=candidates[Math.floor(Math.random()*candidates.length)] || options[0];
-      setDessertSelection(choice);
+      lastDessertIndex=selectedIndex;
+      $('dessertSelectedIcon').textContent=button.dataset.dessert || '✧';
+      $('dessertSelectedName').textContent=button.dataset.dessertLabel || 'Món ngọt đã chọn';
+      $('dessertShowcase').querySelector('.dessert-showcase-label').textContent='MÓN NGỌT VỪA ĐƯỢC PHỤC VỤ';
+      $('sweetMood').textContent=button.dataset.message || 'Một món ngọt bé xinh dành riêng cho cậu!';
       const showcase=$('dessertShowcase');
       showcase.classList.remove('is-served');
       void showcase.offsetWidth;
       showcase.classList.add('is-served');
-      $('randomTreatButton').classList.remove('is-rolling');
+      renderTeaTableTreats(button);
+      if(animate)playTeaParty(2500);
+    }
+    function chooseRandomDessert(animate=true){
+      const candidates=dessertOptions.map((button,index)=>index).filter(index=>index!==lastDessertIndex);
+      const index=candidates[Math.floor(Math.random()*candidates.length)];
+      chooseDessert(dessertOptions[index],animate);
+      $('randomTreatButton').classList.remove('is-drawing');
       void $('randomTreatButton').offsetWidth;
-      $('randomTreatButton').classList.add('is-rolling');
-      if(!document.body.classList.contains('calm-mode'))burst(7);
+      $('randomTreatButton').classList.add('is-drawing');
+    }
+    dessertOptions.forEach((button,index)=>{
+      button.setAttribute('aria-pressed','false');
+      button.addEventListener('click',()=>chooseDessert(button,true));
+    });
+    $('randomTreatButton').addEventListener('click',()=>chooseRandomDessert(true));
+    teaPartyButton.addEventListener('click',()=>{
+      if(lastDessertIndex<0)chooseRandomDessert(false);
+      playTeaParty(3600);
+    });
+    document.querySelectorAll('.tea-friend').forEach(friend=>{
+      friend.addEventListener('click',()=>{
+        document.querySelectorAll('.tea-friend').forEach(item=>item.classList.toggle('is-talking',item===friend));
+        friend.classList.remove('is-reacting');
+        void friend.offsetWidth;
+        friend.classList.add('is-reacting');
+        $('sweetMood').textContent=friend.dataset.teaMessage || 'Một người bạn chibi gửi cậu lời chúc! ♡';
+        playTeaParty(1800);
+        if(!document.body.classList.contains('calm-mode'))burst(5);
+      });
     });
 
-    $('randomExploreButton').addEventListener('click',()=>{
-      const current=exploreTabs.find(tab=>tab.classList.contains('is-active'))?.dataset.exploreTab || '';
-      const options=exploreTabs.filter(tab=>tab.dataset.exploreTab!==current);
-      const next=options[Math.floor(Math.random()*options.length)] || exploreTabs[0];
-      const experience=next.dataset.exploreTab;
-      setExploreExperience(experience);
-      const randomButton=$('randomExploreButton');
+    const randomExperienceNames={
+      bakery:'Tiệm bánh đã chọn ngẫu nhiên một món ngọt để bày lên bàn.',
+      sakura:'Một lá bài Clow bí mật vừa được rút ra.',
+      idol:'Sân khấu Ai đã lên đèn — thử hoàn thành năm nhịp cổ vũ!'
+    };
+    let lastRandomExperience='';
+    function randomExploreExperience(){
+      const choices=['bakery','sakura','idol'].filter(name=>name!==lastRandomExperience);
+      const name=choices[Math.floor(Math.random()*choices.length)];
+      lastRandomExperience=name;
+      const randomButton=$('exploreRandomButton');
       randomButton.classList.remove('is-shuffling');
       void randomButton.offsetWidth;
       randomButton.classList.add('is-shuffling');
-      if(experience==='bakery'){
-        $('randomTreatButton').click();
-        window.setTimeout(()=>{if(!$('teaPartyStage').classList.contains('is-partying'))teaPartyButton.click();},180);
-      }else if(experience==='sakura'){
-        const card=$('magicCardButton');
-        if(card.classList.contains('is-flipped'))$('magicCardReveal').click();
-        window.setTimeout(()=>{if(!card.classList.contains('is-flipped'))$('magicCardReveal').click();},180);
-      }else{
-        if(!$('idolStage').classList.contains('is-live'))$('idolStageButton').click();
-        idolCheers=0;
-        $('idolStage').classList.remove('is-encore');
-        $('idolLiveControls').querySelector('[role="progressbar"]').setAttribute('aria-valuenow','0');
-        $('idolCheerCount').textContent='0 / 5 lượt cổ vũ';
-        $('idolCheerProgress').style.width='0%';
-        $('idolCheerButton').textContent='Gửi tràng pháo tay ✦';
-        $('idolCheerMessage').textContent='Concert bắt đầu rồi — gửi Ai một tràng pháo tay nhé!';
-      }
-    });
-
-    let idolCheers=0;
-    const idolCheerMessages=[
-      'Encore mở rồi! Mong cậu luôn tự tin tỏa sáng theo cách riêng.',
-      'Ánh đèn đã sáng hơn một chút — gửi cậu một lời chúc thật dịu dàng.',
-      'Màn encore dành riêng cho cậu: hãy giữ lấy những điều làm mình vui.',
-      'Khán phòng rực rỡ rồi! Chúc cậu gặp thật nhiều khoảnh khắc đáng nhớ.'
-    ];
-    $('idolCheerButton').addEventListener('click',()=>{
-      idolCheers=Math.min(5,idolCheers+1);
-      $('idolCheerCount').textContent=idolCheers+' / 5 lượt cổ vũ';
-      $('idolCheerProgress').style.width=(idolCheers*20)+'%';
-      $('idolLiveControls').querySelector('[role="progressbar"]').setAttribute('aria-valuenow',String(idolCheers));
-      const stage=$('idolStage');
-      stage.classList.remove('is-cheering');
-      void stage.offsetWidth;
-      stage.classList.add('is-cheering');
-      if(idolCheers===5){
-        stage.classList.add('is-encore');
-        $('idolCheerMessage').textContent=idolCheerMessages[Math.floor(Math.random()*idolCheerMessages.length)];
-        $('idolCheerButton').innerHTML='Encore đã mở khóa <span aria-hidden="true">✦</span>';
-        if(!document.body.classList.contains('calm-mode'))burst(12);
-      }else{
-        $('idolCheerMessage').textContent='Một ánh đèn nữa đã sáng lên. Còn '+(5-idolCheers)+' lần chạm để mở encore!';
-        $('idolCheerButton').innerHTML='Cổ vũ thêm <span aria-hidden="true">✦</span>';
-      }
-    });
+      window.setTimeout(()=>randomButton.classList.remove('is-shuffling'),560);
+      setExploreExperience(name);
+      $('exploreDiscoveryText').textContent=randomExperienceNames[name];
+      if(name==='bakery')chooseRandomDessert(true);
+      if(name==='sakura')drawRandomMagicCard();
+      if(name==='idol')startIdolChallenge();
+    }
 
     $('cake').addEventListener('click',toggleCandles);
     document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',closeModal));
