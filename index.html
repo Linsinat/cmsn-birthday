@@ -3731,6 +3731,127 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
   @keyframes aiHit{0%,100%{transform:translate3d(0,0,0) scale(1)}45%{transform:translate3d(0,-11px,0) scale(1.06) rotate(-3deg)}75%{transform:translate3d(0,-3px,0) scale(1.025) rotate(3deg)}}
   @media(prefers-reduced-motion:reduce){.idol-stage.is-hitting .idol-stage-chibi{animation:none!important}}
   body.calm-mode .idol-stage.is-hitting .idol-stage-chibi{animation:none!important}
+
+  /* Final QA pass: simplify the empty album, protect the party table and keep dark surfaces opaque. */
+  #galleryModal .gallery-panel{
+    max-height:min(90svh,900px);
+    scrollbar-gutter:stable;
+  }
+  #galleryModal .gallery-main img{object-fit:contain;max-width:100%;max-height:100%}
+  #galleryModal .gallery-empty{
+    min-height:220px;
+    padding:16px;
+    background:radial-gradient(ellipse at 50% 25%,rgba(224,190,214,.18),transparent 56%),linear-gradient(145deg,#f8eff5,#f1eaf4 58%,#f8f0ea);
+  }
+  #galleryModal .gallery-empty-inner{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    max-width:340px;
+  }
+  #galleryModal .gallery-empty-mark{width:48px;height:48px;margin:0;display:grid;place-items:center;font-size:23px}
+  #galleryModal .gallery-empty h3{margin:0;font-size:20px;line-height:1.2}
+  #galleryModal .gallery-empty p{max-width:32ch;margin:0;font-size:11px;line-height:1.5}
+  #galleryModal .gallery-empty .button{min-height:42px;margin-top:3px;padding:0 18px}
+  #galleryModal.is-empty .gallery-under-image,
+  #galleryModal.is-empty .gallery-side,
+  #galleryModal.is-empty .gallery-tools{display:none!important}
+  html.dark-theme #galleryModal .gallery-empty{
+    background:radial-gradient(ellipse at 50% 22%,rgba(190,139,178,.15),transparent 58%),linear-gradient(145deg,#302836,#352b3b 58%,#302d3d);
+    border-color:#59465d;
+  }
+  html.dark-theme #galleryModal .gallery-empty-mark{background:#463447;border-color:#946d88;color:#f2c4dc}
+  html.dark-theme #galleryModal .gallery-empty .button{background:linear-gradient(110deg,#d894b0,#bb8dbd);border-color:#d49ab8;color:#342333}
+
+  /* The tabs are a real opaque shelf, not a transparent layer over the characters. */
+  .fun-modal .explore-tabs{
+    position:sticky;top:0;z-index:30;
+    padding:8px 0 10px;margin:8px 0 13px;
+    background:#fff9fc;
+    box-shadow:0 7px 14px rgba(45,29,46,.06);
+  }
+  html.dark-theme .fun-modal .explore-tabs{
+    background:#29232f;
+    box-shadow:0 7px 14px rgba(0,0,0,.22);
+  }
+  .fun-modal .explore-scenes{position:relative;z-index:0}
+  .fun-modal .explore-panel{scroll-margin-top:82px}
+
+  /* Make the tea table read as a table: centered, broad, and in front of the chibis' feet. */
+  #teaPartyStage{min-height:306px!important}
+  #teaPartyStage .tea-banquet-table{
+    z-index:4;width:min(58%,238px);height:78px;bottom:54px;
+  }
+  #teaPartyStage .tea-table-surface{inset:17px 0 0;border-radius:50% 50% 18px 18px/43% 43% 14px 14px}
+  #teaPartyStage .tea-table-treats{inset:22px 7% 12px;gap:11px}
+  #teaPartyStage .tea-table-treat{width:31px;height:31px;font-size:18px}
+  #teaPartyStage .tea-friend{z-index:3;animation-duration:4.6s!important}
+  #teaPartyStage .tea-party-button{z-index:7!important;bottom:8px!important}
+  @keyframes chibiSway{
+    0%,100%{transform:translate3d(0,0,0) rotate(-.8deg)}
+    50%{transform:translate3d(0,-6px,0) rotate(.8deg)}
+  }
+  @media(max-width:760px){
+    #galleryModal .gallery-panel{
+      max-height:90svh;padding:16px 14px max(12px,env(safe-area-inset-bottom));
+    }
+    #galleryModal .album-heading{display:block;position:relative;padding:0 38px 0 0}
+    #galleryModal .album-heading .kicker{margin:0 0 6px;font-size:8px;letter-spacing:.13em}
+    #galleryModal .album-heading .panel h2,
+    #galleryModal .album-heading h2{margin:0;font-size:clamp(22px,6vw,25px);line-height:1.12}
+    #galleryModal .album-heading .subcopy{display:none}
+    #galleryModal .album-edition{display:none!important}
+    #galleryModal .gallery-layout{display:flex;flex-direction:column;gap:0;margin-top:11px}
+    #galleryModal .gallery-main{height:clamp(205px,34svh,250px)!important;min-height:0;border-radius:17px}
+    #galleryModal .gallery-under-image{min-height:45px;padding:5px 0 3px}
+    #galleryModal .gallery-caption-label{font-size:6px}
+    #galleryModal .gallery-caption{font-size:13px}
+    #galleryModal .gallery-control{width:34px;height:34px}
+    #galleryModal .gallery-side{gap:3px}
+    #galleryModal .gallery-side-heading{display:none}
+    #galleryModal .thumb-list{gap:7px;padding:5px 1px 4px}
+    #galleryModal .thumb{flex:0 0 66px;width:66px;height:56px}
+    #galleryModal .gallery-side-note,
+    #galleryModal .gallery-tools .helper{display:none!important}
+    #galleryModal .gallery-tools{
+      display:flex;align-items:center;justify-content:flex-end;
+      margin-top:7px;padding:8px 0 0!important;
+      border-top:1px solid #eadde7;background:transparent!important;
+    }
+    #galleryModal .gallery-tools .button{width:auto;min-width:150px;min-height:42px;padding:0 15px;font-size:10px}
+    #galleryModal.is-empty .album-heading{padding-right:38px}
+    #galleryModal.is-empty .gallery-layout{margin-top:12px}
+    #galleryModal.is-empty .gallery-main{height:clamp(190px,30svh,220px)!important}
+    #galleryModal.is-empty .gallery-empty{height:100%;min-height:0;padding:12px;border-radius:17px}
+    #galleryModal.is-empty .gallery-empty-inner{gap:7px}
+    #galleryModal.is-empty .gallery-empty-mark{width:40px;height:40px;font-size:20px}
+    #galleryModal.is-empty .gallery-empty h3{font-size:18px}
+    #galleryModal.is-empty .gallery-empty p{font-size:10px;line-height:1.4}
+    #galleryModal.is-empty .gallery-empty .button{min-height:39px;font-size:10px}
+    #teaPartyStage{min-height:286px!important}
+    #teaPartyStage .tea-banquet-table{width:min(58%,218px);height:72px;bottom:53px}
+    #teaPartyStage .tea-table-treats{inset:21px 6% 11px;gap:7px}
+    #teaPartyStage .tea-table-treat{width:28px;height:28px;font-size:16px}
+    #teaPartyStage .tea-friend{bottom:38px!important}
+    #teaPartyStage .tea-party-button{bottom:7px!important;min-height:36px!important}
+    .fun-modal .explore-tabs{padding:7px 0 9px;margin:7px 0 12px}
+    .fun-modal .explore-tab{min-height:58px}
+  }
+  @media(max-width:390px){
+    #galleryModal .gallery-panel{padding-inline:12px}
+    #galleryModal .gallery-main{height:clamp(198px,32svh,230px)!important}
+    #galleryModal.is-empty .gallery-main{height:clamp(184px,29svh,205px)!important}
+    #galleryModal .gallery-tools .button{min-width:145px}
+    #teaPartyStage .tea-banquet-table{width:60%;bottom:53px}
+    #teaPartyStage .tea-friend-sakura{width:80px!important}
+    #teaPartyStage .tea-friend-pudding{width:60px!important}
+    #teaPartyStage .tea-friend-idol{width:75px!important}
+    #teaPartyStage .tea-friend-bunny{width:66px!important}
+  }
+  html.dark-theme #galleryModal .gallery-tools{border-color:#59465d}
+  html.dark-theme #galleryModal .gallery-tools .button{background:linear-gradient(110deg,#d894b0,#bb8dbd);border-color:#d49ab8;color:#342333}
+  @media(prefers-reduced-motion:reduce){
+    #teaPartyStage .tea-friend{animation:none!important}
+  }
+
 </style>
 
 </head>
@@ -4525,7 +4646,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         const heading = document.createElement('h3');
         heading.textContent = 'Trang đầu tiên còn trống.';
         const description = document.createElement('p');
-        description.textContent = 'Thêm vài tấm ảnh để biến cuốn album này thành một nơi lưu giữ kỷ niệm.';
+        description.textContent = 'Thêm ảnh đầu tiên để bắt đầu cuốn album của cậu.';
         const add = document.createElement('button');
         add.className = 'button button-main';
         add.type = 'button';
@@ -5545,7 +5666,12 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     function renderTeaTableTreats(selectedButton){
       const selectedIndex=dessertOptions.indexOf(selectedButton);
       const extras=dessertOptions.map((button,index)=>index).filter(index=>index!==selectedIndex);
-      const shuffled=extras.sort(()=>Math.random()-.5).slice(0,2);
+      // Fisher–Yates: choose the two side dishes without sort(Math.random()) bias.
+      for(let i=extras.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [extras[i],extras[j]]=[extras[j],extras[i]];
+      }
+      const shuffled=extras.slice(0,2);
       const served=[selectedButton,...shuffled.map(index=>dessertOptions[index])];
       teaTableTreats.replaceChildren();
       served.forEach((button,index)=>{
