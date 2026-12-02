@@ -1,0 +1,42 @@
+name: Android-sized visual QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the exact committed site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory . > /tmp/cmsn-qa-server.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl --fail http://127.0.0.1:4173/ >/dev/null && break
+            sleep 1
+          done
+      - name: Render Android and desktop viewports
+        run: node .github/scripts/visual-qa.cjs
+      - name: Upload real browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmsn-birthday-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: warn
