@@ -1133,6 +1133,7 @@ body.calm-mode .hero-copy,body.calm-mode .art-stage,body.calm-mode .moment-link{
 }
 .magical-sticker img{transition:filter .25s}
 .magical-sticker:hover img{filter:drop-shadow(0 0 12px rgba(239,181,211,.6))}
+.magical-sticker.is-cheering img{animation:chibiCheer .76s cubic-bezier(.2,.75,.25,1) 1}
 .chibi-bubble{
   position:absolute;left:-12px;top:-34px;width:max-content;max-width:190px;
   padding:8px 11px;border:1px solid #e8cbd9;border-radius:13px 13px 13px 4px;
@@ -5239,15 +5240,7 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
       window.setTimeout(()=>element.classList.remove('is-bopping'),720);
       if(message)notify(message);
       if(!document.body.classList.contains('calm-mode'))burst(8);
-    }document.querySelectorAll('.tea-friend').forEach(friend=>{
-      friend.addEventListener('click',()=>{
-        document.querySelectorAll('.tea-friend.is-talking').forEach(item=>item.classList.remove('is-talking'));
-        friend.classList.add('is-talking');
-        playTeaParty(1600);
-        notify(friend.dataset.teaMessage || 'Một người bạn chibi gửi cậu lời chúc! ♡');
-        if(!document.body.classList.contains('calm-mode'))burst(4);
-      });
-    });
+    }
 
     $('birthdayEditButton').addEventListener('click',()=>{
       fillEditor();
@@ -5310,7 +5303,7 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
           $('idolStageButton').setAttribute('aria-pressed','false');
           $('idolStageButton').innerHTML='<span>★</span> Bật đèn sân khấu <span>★</span>';
           $('idolStageCaption').textContent='ONE IN A MILLION ✦';
-        },3900);
+        },10000);
       }
     });
 
@@ -5421,8 +5414,12 @@ body.calm-mode .tea-party-stage .tea-friend,body.calm-mode .tea-party-stage.is-p
         window.setTimeout(()=>{if(!card.classList.contains('is-flipped'))$('magicCardReveal').click();},180);
       }else{
         if(!$('idolStage').classList.contains('is-live'))$('idolStageButton').click();
+        idolCheers=0;
+        $('idolStage').classList.remove('is-encore');
+        $('idolLiveControls').querySelector('[role="progressbar"]').setAttribute('aria-valuenow','0');
         $('idolCheerCount').textContent='0 / 5 lượt cổ vũ';
         $('idolCheerProgress').style.width='0%';
+        $('idolCheerButton').textContent='Gửi tràng pháo tay ✦';
         $('idolCheerMessage').textContent='Concert bắt đầu rồi — gửi Ai một tràng pháo tay nhé!';
       }
     });
