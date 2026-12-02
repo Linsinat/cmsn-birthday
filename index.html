@@ -2656,6 +2656,33 @@ body.dark-theme .art-caption {
   }
 }
 
+
+/* Small-phone fit: keep the cake above the persistent navigation dock. */
+@media (max-width: 390px) {
+  main.hero .hero-signoff {
+    display: none !important;
+  }
+  main.hero .art-stage {
+    min-height: 238px !important;
+  }
+  main.hero .cake-button {
+    width: min(68%, 226px) !important;
+    max-width: 226px !important;
+  }
+  main.hero .cake-art {
+    max-width: 226px !important;
+  }
+  main.hero .magical-sticker {
+    width: 68px !important;
+    bottom: 13% !important;
+  }
+}
+@media (min-width: 391px) and (max-width: 760px) {
+  main.hero .magical-sticker {
+    bottom: 10% !important;
+  }
+}
+
 </style>
 
 </head>
