@@ -154,7 +154,11 @@ async function screenshot(page, name) {
       assert(albumMetrics.top >= -1 && albumMetrics.bottom <= target.height + 1,
         target.name + ': album panel escapes viewport');
       await screenshot(page, target.name + '-album-empty-dark');
-      await page.locator('#galleryMain .gallery-empty button').click();
+      assert(await page.locator('#editPhotos').isVisible(),
+        target.name + ': primary album action is not visible');
+      assert(!(await page.locator('#galleryMain .gallery-empty button').isVisible()),
+        target.name + ': duplicate empty-state action should not compete with the footer action');
+      await page.locator('#editPhotos').click();
       assert(await page.locator('#editorModal').evaluate(el => el.classList.contains('open')),
         target.name + ': Add photo did not open editor');
       assert(await page.locator('#tabPhotos').getAttribute('aria-selected') === 'true',
