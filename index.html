@@ -5409,6 +5409,23 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     }
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
+    function revealExploreTarget(element){
+      if(!element)return;
+      const modal=$('funModal');
+      const panel=modal?.querySelector('.fun-panel');
+      if(!panel||!modal.classList.contains('open'))return;
+      const panelRect=panel.getBoundingClientRect();
+      const targetRect=element.getBoundingClientRect();
+      const tabs=modal.querySelector('.explore-tabs');
+      const stickyOffset=(tabs?.getBoundingClientRect().height||0)+12;
+      const maxScroll=Math.max(0,panel.scrollHeight-panel.clientHeight);
+      const nextScroll=Math.max(0,Math.min(maxScroll,
+        panel.scrollTop+targetRect.top-panelRect.top-stickyOffset));
+      const reduceMotion=document.body.classList.contains('calm-mode')||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollTo({top:nextScroll,behavior:reduceMotion?'auto':'smooth'});
+    }
+
     const exploreTabs=Array.from(document.querySelectorAll('[data-explore-tab]'));
     const explorePanels=Array.from(document.querySelectorAll('[data-experience-panel]'));
     function setExploreExperience(name,focusTab=false){
@@ -5595,6 +5612,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         card.classList.add('is-flipped');
         card.classList.remove('is-drawing');
         if(!document.body.classList.contains('calm-mode'))burst(8);
+        revealExploreTarget(stage);
       },100);
     }
     $('magicCardButton').addEventListener('click',drawRandomMagicCard);
@@ -5662,6 +5680,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         $('idolStageCaption').textContent='ENCORE FOR YOU ✦';
         $('idolStage').classList.add('is-encore');
         if(!document.body.classList.contains('calm-mode'))burst(14);
+        revealExploreTarget($('idolStage'));
         idolStageTimer=window.setTimeout(()=>{
           $('idolStage').classList.remove('is-encore');
           stopIdolChallenge();
@@ -5733,7 +5752,10 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       void showcase.offsetWidth;
       showcase.classList.add('is-served');
       renderTeaTableTreats(button);
-      if(animate)playTeaParty(2500);
+      if(animate){
+        playTeaParty(2500);
+        window.setTimeout(()=>revealExploreTarget(teaPartyStage),60);
+      }
     }
     function chooseRandomDessert(animate=true){
       const candidates=dessertOptions.map((button,index)=>index).filter(index=>index!==lastDessertIndex);
