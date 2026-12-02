@@ -3482,11 +3482,16 @@ body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
       (currentMotionPreference !== 'full' && systemMotionQuery.matches);
     setCalmMode(initialCalmMode,false);
     if (currentMotionPreference === 'full' && systemMotionQuery.matches) document.body.classList.add('motion-override');
-    systemMotionQuery.addEventListener('change',()=>{
+    const handleSystemMotionChange = ()=>{
       document.body.classList.toggle('system-reduced-motion',systemMotionQuery.matches);
       document.body.classList.toggle('motion-override',systemMotionQuery.matches && currentMotionPreference === 'full');
       if (currentMotionPreference === null) setCalmMode(systemMotionQuery.matches,false);
-    });
+    };
+    if (typeof systemMotionQuery.addEventListener === 'function') {
+      systemMotionQuery.addEventListener('change',handleSystemMotionChange);
+    } else if (typeof systemMotionQuery.addListener === 'function') {
+      systemMotionQuery.addListener(handleSystemMotionChange);
+    }
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
     $('openFun').addEventListener('click',()=>openModal('funModal'));
