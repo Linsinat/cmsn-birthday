@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f4">
+  <script>
+    // Apply the saved theme before the first paint so mobile browser chrome and page edges agree.
+    (() => {
+      try {
+        if (localStorage.getItem('a-little-day-theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = '#211c25';
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta name="description" content="Một chiếc thiệp sinh nhật ngập sắc hoa anh đào, thẻ phép thuật, ánh sao idol và những món bánh ngọt.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -2471,6 +2483,135 @@ body.dark-theme .tea-party-stage{
   body:not(.motion-override) .tea-friend{animation:none!important}
 }
 
+
+/* ===== v5: true full-viewport theme + low-cost motion ===== */
+/* The root canvas must carry the theme too: Android overscroll and browser edges
+   are painted from html, not only from body. */
+html {
+  min-height: 100%;
+  background-color: #faf7f4;
+  color-scheme: light;
+}
+html.dark-theme {
+  min-height: 100%;
+  color-scheme: dark;
+  background-color: #211c25 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(112,72,100,.20), transparent 30%),
+    radial-gradient(ellipse at 92% 23%, rgba(76,70,112,.18), transparent 32%),
+    linear-gradient(145deg, #211c25 0%, #241f2a 58%, #211f2b 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+html.dark-theme body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent !important;
+  color: #eee4ed;
+}
+html.dark-theme .page-bg {
+  display: none !important;
+}
+body.dark-theme {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent !important;
+}
+body.dark-theme .topbar {
+  background: rgba(35,29,40,.92) !important;
+}
+body.dark-theme .wordmark-copy strong,
+body.dark-theme .top-btn,
+body.dark-theme .footer,
+body.dark-theme .section-side,
+body.dark-theme .section-label,
+body.dark-theme .tiny-note,
+body.dark-theme .art-caption {
+  color: #d8c8d7 !important;
+}
+/* Avoid permanent GPU layers and SVG drop-shadows on every animated character.
+   The browser can promote an element while its transform animation is active. */
+.cake-art,
+.magical-sticker,
+.magical-sticker img,
+.favorite-mascot,
+.favorite-mascot img,
+.idol-stage-chibi,
+.idol-stage-chibi img,
+.tea-friend,
+.tea-friend img {
+  filter: none !important;
+  will-change: auto !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: none;
+}
+.cake-art .flame {
+  filter: none !important;
+}
+.sakura-petal,
+.tea-petal {
+  filter: none !important;
+}
+/* The music meter previously animated height, which forces layout every frame.
+   Keep its visual rhythm but animate scaleY instead. */
+.widget-wave i {
+  height: 11px !important;
+  transform: scaleY(.28);
+  transform-origin: center bottom;
+  transition: opacity .12s linear;
+}
+@keyframes waveBeat {
+  to { transform: scaleY(1); }
+}
+/* Pulse only with composited properties; do not animate a large shadow. */
+@keyframes musicReadyPulse {
+  0%, 100% { transform: scale(1); opacity: .94; }
+  50% { transform: scale(1.035); opacity: 1; }
+}
+@media (max-width: 760px) {
+  /* A dozen falling petals and several spark loops compete with the main art
+     on mid-range Android GPUs. Keep the cute characters; quiet the decoration. */
+  .sakura-drift,
+  .tea-petal {
+    display: none !important;
+  }
+  .art-disc:after,
+  .art-spark,
+  .tea-spark,
+  .park-spark,
+  .magic-orbit,
+  .idol-stage-star {
+    animation: none !important;
+  }
+  .cake-art {
+    animation-duration: 7.2s !important;
+  }
+  .magical-sticker {
+    animation-duration: 6.2s !important;
+  }
+  .favorite-mascot,
+  .idol-stage-chibi,
+  .tea-friend {
+    animation-duration: 7.4s !important;
+  }
+  .mobile-dock {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255,252,251,.98);
+  }
+  body.dark-theme .mobile-dock {
+    background: rgba(47,39,50,.98) !important;
+    border-color: #5a485b !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .widget-wave.playing i {
+    animation: none !important;
+    transform: scaleY(.28);
+  }
+}
+
 </style>
 
 </head>
@@ -3393,8 +3534,11 @@ body.dark-theme .tea-party-stage{
     }
     function setTheme(mode) {
       const dark = mode === 'dark';
+      const root = document.documentElement;
+      root.classList.toggle('dark-theme',dark);
+      root.style.colorScheme = dark ? 'dark' : 'light';
+      root.style.backgroundColor = dark ? '#211c25' : '#faf7f4';
       document.body.classList.toggle('dark-theme',dark);
-      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       $('themeIcon').textContent = dark ? '☼' : '☾';
       $('themeToggle').setAttribute('aria-label',dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');
       $('themeToggle').title = dark ? 'Đổi sang giao diện sáng' : 'Đổi sang giao diện tối';
