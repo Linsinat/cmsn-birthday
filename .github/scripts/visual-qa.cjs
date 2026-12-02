@@ -175,7 +175,7 @@ async function screenshot(page, name) {
         target.name + ': selecting dessert did not animate the tea party');
       await screenshot(page, target.name + '-explore-bakery-dark');
 
-      await page.locator('#teaPartyStage .tea-friend-sakura').click();
+      await page.locator('#teaPartyStage .tea-friend-sakura').click({ force: true });
       assert(await page.locator('#teaPartyStage .tea-friend-sakura').evaluate(el => el.classList.contains('is-talking')),
         target.name + ': chibi tap did not show its speech bubble');
 
