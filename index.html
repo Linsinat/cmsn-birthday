@@ -5424,6 +5424,11 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     let sakuraDraws = 0;
     function drawRandomMagicCard(){
       const card=$('magicCardButton');
+      const stage=card.closest('.sakura-card-stage');
+      stage.classList.remove('is-awakening');
+      void stage.offsetWidth;
+      stage.classList.add('is-awakening');
+      window.setTimeout(()=>stage.classList.remove('is-awakening'),1050);
       const candidates=magicCardNotes.map((_,index)=>index).filter(index=>index!==magicCardIndex);
       magicCardIndex=candidates[Math.floor(Math.random()*candidates.length)];
       const note=magicCardNotes[magicCardIndex];
@@ -5546,7 +5551,6 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       teaPartyStage.classList.add('is-partying');
       teaPartyButton.setAttribute('aria-pressed','true');
       teaPartyButton.innerHTML='<span>✦</span> Tiệc đang diễn ra! <span>♡</span>';
-      $('sweetMood').textContent='Bàn tiệc đã bày xong — hội bạn đang chờ cậu nhập tiệc!';
       teaPartyTimer=window.setTimeout(()=>{
         teaPartyStage.classList.remove('is-partying');
         teaPartyButton.innerHTML='<span>✧</span> Mở tiệc lần nữa <span>♡</span>';
