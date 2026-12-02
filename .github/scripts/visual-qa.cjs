@@ -353,8 +353,11 @@ async function probeMotion(page, selector) {
       await page.locator('#exploreTabIdol').click();
       await waitForImages(page, '#idolStage img');
       const idolDarkBg=await page.locator('#idolStage').evaluate(el=>getComputedStyle(el).backgroundImage);
-      assert(idolDarkBg.includes('72, 51, 78') || idolDarkBg.includes('82, 51, 68') || idolDarkBg.includes('68, 54, 83'),
-        target.name + ': Ai stage is not dark in dark mode ('+idolDarkBg+')');
+      const idolRgbStops=[...idolDarkBg.matchAll(/rgb\\((\\d+),\\s*(\\d+),\\s*(\\d+)\\)/g)]
+        .map(match=>match.slice(1,4).map(Number));
+      const hasDarkIdolStop=idolRgbStops.some(([r,g,b])=>(.2126*r+.7152*g+.0722*b)<95);
+      assert(hasDarkIdolStop,
+        target.name + ': Ai stage is not using a dark palette ('+idolDarkBg+')');
       if (await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live'))) {
         await page.locator('#idolStageButton').click();
       }
