@@ -9,12 +9,13 @@
  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <style>
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes hair{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-4px) rotate(.25deg)}}
+@keyframes hair{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(1deg)}}
+@keyframes waveArm{0%,100%{transform:rotate(0)}34%{transform:rotate(-11deg)}68%{transform:rotate(4deg)}}
 @keyframes star{0%,100%{transform:scale(.96) rotate(-4deg);opacity:.78}50%{transform:scale(1.08) rotate(4deg);opacity:1}}
 @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
-.float{transform-origin:120px 250px;animation:bob 3.8s ease-in-out infinite}.backhair{transform-origin:120px 100px;animation:hair 5s ease-in-out infinite}.twinkle{transform-box:fill-box;transform-origin:center;animation:star 2.5s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 5s infinite}
-@media(prefers-reduced-motion:reduce){.float,.backhair,.twinkle,.eyes{animation:none!important}}
+.float{transform-origin:120px 250px;animation:bob 3.2s cubic-bezier(.42,0,.58,1) infinite}.backhair{transform-origin:120px 100px;animation:hair 4.2s ease-in-out infinite}.wave-arm{transform-box:fill-box;transform-origin:100% 12%;animation:waveArm 2.6s ease-in-out infinite}.twinkle{transform-box:fill-box;transform-origin:center;animation:star 2.2s ease-in-out infinite}.eyes{transform-origin:center;animation:blink 4.6s infinite}
+@media(prefers-reduced-motion:reduce){.float,.backhair,.wave-arm,.twinkle,.eyes{animation:none!important}}
 </style>
 <ellipse cx="119" cy="263" rx="52" ry="8" fill="#8c6b87" opacity=".13" filter="url(#soft)"/>
 <g class="float">
@@ -34,7 +35,7 @@
  <path d="M104 185L120 201L136 185" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
  <path d="M120 200l5 8 10 1-7 7 2 10-10-5-10 5 2-10-7-7 10-1Z" fill="#f6d88f" stroke="#caa65d" stroke-width="1.5"/>
  <!-- short arms -->
- <path d="M91 190Q73 194 68 209Q70 218 80 213L101 201Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
+ <path class="wave-arm" d="M91 190Q73 194 68 209Q70 218 80 213L101 201Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
  <path d="M149 190Q167 194 172 209Q170 218 160 213L139 201Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="2"/>
  <!-- big round face -->
  <path d="M47 100Q43 37 120 31Q197 37 193 100L185 145Q173 177 120 181Q67 177 55 145Z" fill="url(#skin)" stroke="#d5a69e" stroke-width="3"/>

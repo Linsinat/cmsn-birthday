@@ -1912,6 +1912,201 @@ body.calm-mode{scroll-behavior:auto!important}
   }
 }
 
+
+/* ===== A LITTLE DAY · cohesive visual + motion repair ===== */
+:root{
+  --paper:#f8f5fa;--surface:#fffdfd;--surface-2:#f2edf7;
+  --ink:#493c50;--muted:#887d91;--soft:#b1a4b7;
+  --rose:#d996ad;--rose-deep:#aa6f88;--rose-pale:#f6e9ef;
+  --lilac:#b8add7;--line:#e9dfec;--shadow:0 18px 52px rgba(79,60,91,.09);
+}
+body{background:var(--paper);color:var(--ink)}
+.page-bg{
+  background:
+    radial-gradient(ellipse at 9% 14%,rgba(246,220,231,.66),transparent 29%),
+    radial-gradient(ellipse at 91% 25%,rgba(224,220,246,.58),transparent 31%),
+    radial-gradient(ellipse at 54% 100%,rgba(245,231,219,.48),transparent 39%),
+    linear-gradient(145deg,#fcf9fc 0%,#f8f4fa 58%,#f4f1f8 100%)!important;
+}
+.wrap{width:min(1180px,calc(100% - 48px))}
+.topbar{min-height:76px;border-color:rgba(226,214,231,.9)}
+.mark{border-color:#e7d4e4;background:linear-gradient(145deg,#fffdfd,#fbf1f7);color:#aa6f88;box-shadow:0 7px 18px rgba(169,104,137,.09)}
+.wordmark-copy strong{color:#59495d;letter-spacing:.12em}
+.wordmark-copy small{color:#a392a9}
+.top-btn{border-color:transparent;color:#796d80;border-radius:12px}
+.top-btn:not(.primary){background:rgba(255,253,255,.55)}
+.top-btn:hover{background:#fff;border-color:#eadfea}
+.top-btn.primary{background:#5a4a60;border-color:#5a4a60;color:#fff;box-shadow:0 6px 16px rgba(76,58,83,.14)}
+.hero{
+  width:min(1180px,calc(100% - 48px));
+  grid-template-columns:minmax(0,1.02fr) minmax(330px,.98fr);
+  gap:20px;align-items:stretch;min-height:0;padding:34px 0 38px;
+}
+.hero-copy{
+  min-width:0;padding:clamp(28px,4.1vw,52px);
+  border:1px solid #eadfeb;border-radius:28px;
+  background:linear-gradient(145deg,#fffefe 0%,#fff8fb 58%,#f5f2fb 100%);
+  box-shadow:0 18px 52px rgba(79,60,91,.075);
+}
+.eyebrow{color:#a56c87;font-size:9px;letter-spacing:.14em}
+.eyebrow:before{background:#d69bb4}
+h1{font-size:clamp(44px,5.2vw,70px);line-height:1.08;color:#4b3d51;letter-spacing:-.045em}
+h1 em{color:#b16f8c}
+.to{color:#93869a}
+.to strong{color:#829bab;font-size:22px}
+.intro{max-width:46ch;color:#7e7182;font-size:14px;line-height:1.82}
+.hero-actions{gap:9px;margin-top:24px}
+.hero-actions .button{min-height:44px;border-radius:12px;padding-inline:15px;font-size:11px}
+.button-main{background:linear-gradient(135deg,#c5839e,#ae718e);box-shadow:0 4px 0 #8e5d76,0 9px 18px rgba(173,104,137,.12)}
+.button-main:hover{background:linear-gradient(135deg,#ce8ca7,#b77c98);box-shadow:0 5px 0 #8e5d76,0 12px 22px rgba(173,104,137,.16)}
+.button-outline{background:rgba(255,255,255,.76);border-color:#eadde8;color:#6d5e72}
+.hero-signoff{margin-top:23px;padding-top:15px;border-top:1px solid #eee3ed}
+.hero-signoff b{color:#94738b;font-size:8px;letter-spacing:.13em}
+.hero-signoff small{color:#a292a5}
+.art-stage{
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  min-height:490px!important;margin:0!important;padding:20px;
+  overflow:hidden!important;border:1px solid #e7ddeb;border-radius:28px!important;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(255,255,255,.97) 0 20%,rgba(255,247,252,.78) 48%,transparent 72%),
+    linear-gradient(145deg,#f7edf4 0%,#eeeefa 58%,#fbf0e9 100%)!important;
+  box-shadow:0 18px 52px rgba(79,60,91,.065);
+}
+.art-stage:before{
+  content:"";position:absolute;inset:16px;border:1px solid rgba(211,185,210,.34);
+  border-radius:22px;pointer-events:none;z-index:-1;
+}
+.art-disc{
+  width:min(77%,390px)!important;aspect-ratio:1;border:1px solid rgba(227,207,225,.68)!important;
+  background:radial-gradient(circle at 34% 25%,#fff 0 6%,transparent 6.5%),linear-gradient(145deg,#fffafd 0%,#f0ebf8 67%,#fff7f0 100%)!important;
+  box-shadow:inset 0 0 0 9px rgba(255,255,255,.42),0 20px 48px rgba(119,88,124,.10)!important;
+}
+.art-disc:before{border-color:rgba(194,163,197,.38)!important}
+.cake-button{
+  width:min(90%,400px)!important;max-width:400px;margin:0!important;
+  filter:drop-shadow(0 17px 18px rgba(101,68,90,.13));
+}
+.cake-art{
+  width:100%!important;max-width:100%!important;
+  filter:drop-shadow(0 10px 12px rgba(111,76,95,.10))!important;
+}
+.magical-sticker{
+  z-index:8!important;width:clamp(108px,10.8vw,136px)!important;
+  left:3%!important;bottom:3%!important;
+  filter:drop-shadow(0 11px 12px rgba(105,72,104,.18));
+  animation:chibiIdleSoft 3.6s cubic-bezier(.42,0,.58,1) infinite!important;
+}
+.magical-sticker img{width:100%;height:auto;display:block}
+.chibi-bubble{
+  border-color:#ead4e6;background:rgba(255,253,255,.97);color:#856d88;
+  box-shadow:0 8px 20px rgba(116,79,115,.12);
+}
+@keyframes chibiIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1)}
+  48%{transform:translate3d(0,-7px,0) rotate(1.1deg) scale(1.018)}
+  72%{transform:translate3d(0,-2px,0) rotate(.2deg) scale(1.005)}
+}
+@keyframes birthdayCakeFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(0,-5px,0) rotate(.2deg)}
+}
+@keyframes teaIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.4deg)}
+  50%{transform:translate3d(0,-4px,0) rotate(.45deg)}
+}
+body.calm-mode .cake-art{animation:birthdayCakeFloat 9s ease-in-out infinite!important}
+body.calm-mode .magical-sticker{animation:chibiIdleSoft 7.5s ease-in-out infinite!important}
+body.calm-mode .tea-friend{animation:teaIdleSoft 8s ease-in-out infinite!important}
+body.system-reduced-motion:not(.motion-override) .cake-art,
+body.system-reduced-motion:not(.motion-override) .magical-sticker,
+body.system-reduced-motion:not(.motion-override) .tea-friend,
+body.system-reduced-motion:not(.motion-override) .cake-button.is-reacting,
+body.system-reduced-motion:not(.motion-override) .magical-sticker.is-cheering img,
+body.system-reduced-motion:not(.motion-override) .tea-party-stage.is-partying .tea-friend img{
+  animation:none!important;will-change:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.motion-override .cake-art{animation:birthdayCakeFloat 6.8s ease-in-out infinite!important}
+  body.motion-override .magical-sticker{animation:chibiIdleSoft 3.6s ease-in-out infinite!important}
+  body.motion-override .tea-friend{animation:teaIdleSoft 4.9s ease-in-out infinite!important}
+  body.motion-override .cake-button.is-reacting{animation:cakeTapReaction .48s cubic-bezier(.2,.75,.3,1) both!important}
+}
+body.dark-theme .hero-copy{
+  border-color:#594a61;
+  background:linear-gradient(145deg,#302936 0%,#352a3b 58%,#2e2e43 100%);
+  box-shadow:0 22px 58px rgba(0,0,0,.19);
+}
+body.dark-theme .hero h1{color:#f3eaf2}
+body.dark-theme .hero h1 em{color:#e5acc2}
+body.dark-theme .hero .intro{color:#c9bbc9}
+body.dark-theme .hero .to{color:#c0b1c5}
+body.dark-theme .hero .to strong{color:#a9c5d3}
+body.dark-theme .hero-signoff{border-color:#57475d}
+body.dark-theme .hero-signoff b{color:#e0b0c4}
+body.dark-theme .hero-signoff small{color:#c0afc1}
+body.dark-theme .button-outline{background:#3a3242;border-color:#62536b;color:#f0e6f0}
+body.dark-theme .art-stage{
+  border-color:#5b4d66!important;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(117,91,121,.33) 0 18%,rgba(70,54,78,.23) 47%,transparent 72%),
+    linear-gradient(145deg,#292a3a 0%,#3d3044 55%,#3b3546 100%)!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.24);
+}
+body.dark-theme .art-stage:before{border-color:rgba(220,190,215,.19)}
+body.dark-theme .art-disc{
+  border-color:rgba(223,195,222,.25)!important;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.12) 0 7%,transparent 7.5%),linear-gradient(145deg,rgba(255,246,252,.10),rgba(202,180,219,.09))!important;
+  box-shadow:inset 0 0 0 9px rgba(255,255,255,.035),0 20px 48px rgba(0,0,0,.20)!important;
+}
+body.dark-theme .cake-art{filter:drop-shadow(0 13px 17px rgba(0,0,0,.25)) drop-shadow(0 0 12px rgba(237,187,212,.12))!important}
+body.dark-theme .cake-art > path[fill="#c7798c"]{fill:#dc9caf!important;stroke:#b97792!important}
+body.dark-theme .cake-art > path[fill="#a9c4d1"]{fill:#a6c9d5!important;stroke:#7fa9ba!important}
+body.dark-theme .cake-art > ellipse[fill="#f7e9e8"]{fill:#fff0ef!important;stroke:#d9b3bf!important}
+body.dark-theme .cake-art > ellipse[fill="#f8f8f4"]{fill:#fffaf0!important;stroke:#c7d6d3!important}
+body.dark-theme .cake-art > ellipse[fill="#fffdfa"]{fill:#fff7f3!important;stroke:#d8c9d0!important}
+body.dark-theme .cake-art > path[fill="#fffdfa"]{fill:#fff7f3!important;stroke:#e2d4d8!important}
+body.dark-theme .cake-art > g[fill="#d9a5a3"]{fill:#d995aa!important}
+@media(max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:14px;padding-top:26px}
+  .hero-copy{padding:30px}
+  .art-stage{min-height:420px!important}
+}
+@media(max-width:760px){
+  .wrap,.topbar{width:calc(100% - 28px)}
+  .topbar{min-height:62px}
+  .hero{
+    width:calc(100% - 28px);grid-template-columns:minmax(0,1fr);
+    gap:12px;padding:15px 0 22px;min-height:0;
+  }
+  .hero-copy{padding:24px 21px;border-radius:23px}
+  h1{font-size:clamp(39px,10vw,50px);margin:15px 0 12px}
+  .intro{font-size:13px;line-height:1.75}
+  .hero-actions{margin-top:17px}
+  .hero-signoff{margin-top:17px;padding-top:12px}
+  .art-stage{min-height:clamp(270px,72vw,330px)!important;padding:10px;margin-top:0!important;border-radius:23px!important}
+  .art-disc{width:min(72%,280px)!important}
+  .cake-button{width:min(88%,310px)!important}
+  .magical-sticker{width:88px!important;left:2%!important;bottom:3%!important}
+  .magical-sticker .chibi-bubble{opacity:1;transform:translateY(0) scale(.92);left:-2px;top:-31px;max-width:135px;padding:6px 8px;font-size:8px}
+  /* The bottom dock is the only persistent music control on phones. */
+  .mini-player{display:none!important}
+  .mobile-dock{z-index:95;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .dock-btn{min-height:48px}
+}
+@media(max-width:420px){
+  .hero-copy{padding:21px 17px}
+  h1{font-size:clamp(36px,10vw,43px)}
+  .hero-actions .button{min-height:42px;padding-inline:8px;font-size:10px}
+  .art-stage{min-height:260px!important}
+  .cake-button{width:min(86%,270px)!important}
+  .magical-sticker{width:80px!important}
+  .chibi-bubble{max-width:120px!important}
+}
+/* Keep the phone's music sheet scrollable and inside the safe viewport. */
+@media(max-width:760px){
+  .music-modal .music-library-panel{max-height:calc(100dvh - 18px);overflow-y:auto;overscroll-behavior:contain}
+}
+
 </style>
 </head>
 <body>
@@ -2816,12 +3011,21 @@ body.calm-mode{scroll-behavior:auto!important}
         box.remove();
       }
     }
-    function setCalmMode(active) {
+    const MOTION_PREFERENCE_KEY = 'a-little-day-motion-mode-v2';
+    const systemMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentMotionPreference = null;
+    function setCalmMode(active,userInitiated=false) {
       document.body.classList.toggle('calm-mode',active);
-      try { localStorage.setItem('a-little-day-calm-mode',active?'1':'0'); } catch(error) {}
+      document.body.classList.toggle('motion-override',!active && systemMotionQuery.matches && userInitiated);
+      if (userInitiated) {
+        currentMotionPreference = active ? 'calm' : 'full';
+        try { localStorage.setItem(MOTION_PREFERENCE_KEY,currentMotionPreference); } catch(error) {}
+      }
       $('toolMotion').setAttribute('aria-pressed',String(active));
       $('motionTitle').textContent = active ? 'Bật chuyển động' : 'Giảm chuyển động';
-      $('motionDescription').textContent = active ? 'Đang giảm chuyển động · chạm để khôi phục' : 'Đang bật hiệu ứng · chạm để giảm chuyển động';
+      $('motionDescription').textContent = active
+        ? 'Hiệu ứng trang trí được tiết chế; nhân vật chính vẫn chuyển động nhẹ.'
+        : (systemMotionQuery.matches ? 'Chuyển động đã được bật theo lựa chọn của cậu.' : 'Các chuyển động và hiệu ứng đang hoạt động.');
     }
     function setTheme(mode) {
       const dark = mode === 'dark';
@@ -2858,7 +3062,8 @@ body.calm-mode{scroll-behavior:auto!important}
     }
 
     const audioEngine = $('audioEngine');
-    audioEngine.preload = 'metadata';
+    audioEngine.preload = 'auto';
+    audioEngine.autoplay = true;
     audioEngine.playsInline = true;
     // Keep playback on the native media element so public cross-origin MP3 links do not need CORS headers.
     let playlist = [];
@@ -2896,29 +3101,39 @@ body.calm-mode{scroll-behavior:auto!important}
     }
     let widgetCollapsed = window.innerWidth <= 760;
     let activeSeekControl = null;
+    let autoStartPending = false;
     function updatePlayer() {
       const track = currentTrack >= 0 ? playlist[currentTrack] : null;
       const hasTrack = !!track;
       const isPlaying = hasTrack && !audioEngine.paused;
+      const waitingForGesture = hasTrack && !isPlaying && autoStartPending;
       $('miniPlayer').classList.toggle('has-track',hasTrack);
       $('miniPlayer').setAttribute('aria-hidden',String(!hasTrack));
       $('miniPlayer').classList.toggle('is-playing',isPlaying);
       $('miniPlayer').classList.toggle('is-collapsed',widgetCollapsed);
       $('miniTitle').textContent = hasTrack ? track.name : 'Một chút âm nhạc nhé';
-      $('miniSubtitle').textContent = hasTrack
-        ? (track.kind === 'asset' ? 'NHẠC ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO CÔNG KHAI')
-        : 'THÊM NHẠC ĐỂ BẮT ĐẦU';
-      $('widgetStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'MỘT GÓC ÂM NHẠC';
+      $('miniSubtitle').textContent = waitingForGesture
+        ? 'CHẠM ĐỂ BẬT NHẠC'
+        : (hasTrack
+          ? (track.kind === 'asset' ? 'NHẠC ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP TỪ THIẾT BỊ' : 'AUDIO CÔNG KHAI')
+          : 'THÊM NHẠC ĐỂ BẮT ĐẦU');
+      $('widgetStatus').textContent = waitingForGesture
+        ? 'NHẠC ĐÃ SẴN SÀNG'
+        : (hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'MỘT GÓC ÂM NHẠC');
       $('togglePlayback').textContent = isPlaying ? 'Ⅱ' : '▶';
       $('togglePlayback').setAttribute('aria-label',isPlaying?'Tạm dừng nhạc':'Phát nhạc');
       $('miniEqualizer').classList.toggle('playing',isPlaying);
 
-      $('managerStatus').textContent = hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'CHƯA CÓ BÀI HÁT';
+      $('managerStatus').textContent = waitingForGesture
+        ? 'CHẠM ĐỂ PHÁT NHẠC'
+        : (hasTrack ? (isPlaying ? 'ĐANG PHÁT' : 'ĐANG TẠM DỪNG') : 'CHƯA CÓ BÀI HÁT');
       $('managerStatus').parentElement.classList.toggle('is-playing',isPlaying);
       $('managerTrackTitle').textContent = hasTrack ? track.name : 'Chưa chọn bài nhạc';
-      $('managerTrackSubtitle').textContent = hasTrack
-        ? (track.kind === 'asset' ? 'TỆP MP3 ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
-        : 'Thêm một bài để bắt đầu nghe nhé.';
+      $('managerTrackSubtitle').textContent = waitingForGesture
+        ? 'Bài nhạc đã được chọn. Trình duyệt cần một thao tác để bắt đầu phát.'
+        : (hasTrack
+          ? (track.kind === 'asset' ? 'TỆP MP3 ĐI KÈM WEBSITE' : track.kind === 'file' ? 'TỆP NHẠC TRÊN THIẾT BỊ' : 'AUDIO TỪ ĐƯỜNG DẪN CÔNG KHAI')
+          : 'Thêm một bài để bắt đầu nghe nhé.');
       $('managerRecord').classList.toggle('playing',isPlaying);
       $('managerPlay').textContent = isPlaying ? 'Ⅱ' : '▶';
       $('managerPlay').setAttribute('aria-label',isPlaying?'Tạm dừng nhạc':'Phát nhạc');
@@ -3011,7 +3226,9 @@ body.calm-mode{scroll-behavior:auto!important}
             await audioEngine.play();
             updatePlayer();renderPlaylist();
           } catch (error) {
-            notify('Trình duyệt chưa cho phát. Chạm nút phát thêm lần nữa nhé.');
+            autoStartPending = !!(error && error.name === 'NotAllowedError');
+            updatePlayer();
+            if (autoStartPending) notify('Trình duyệt cần một lần chạm để bắt đầu phát nhạc.');
           }
         };
         playSelected();
@@ -3056,16 +3273,56 @@ body.calm-mode{scroll-behavior:auto!important}
           if (!audioEngine.src) audioEngine.src = new URL(playlist[currentTrack].url,document.baseURI).href;
           if (audioEngine.ended) audioEngine.currentTime = 0;
           await audioEngine.play();
+          autoStartPending = false;
         } catch(error) {
-          const message = error && error.name === 'NotAllowedError'
-            ? 'Trình duyệt đang chặn phát nhạc. Hãy bấm nút phát trực tiếp trên trang nhé.'
+          autoStartPending = !!(error && error.name === 'NotAllowedError');
+          const message = autoStartPending
+            ? 'Trình duyệt cần một thao tác để phát nhạc. Chạm vào trang để tiếp tục nhé.'
             : 'Không tải được bài nhạc. Có thể tệp chưa nằm trên website hoặc đường dẫn bị lỗi.';
           notify(message);
         }
-      } else audioEngine.pause();
+      } else {
+        audioEngine.pause();
+        autoStartPending = false;
+      }
       updatePlayer();
       renderPlaylist();
     }
+    async function attemptEntryAutoplay() {
+      if (currentTrack < 0 || !audioEngine.src) return;
+      autoStartPending = true;
+      updatePlayer();
+      try {
+        await audioEngine.play();
+        autoStartPending = false;
+        updatePlayer();
+        renderPlaylist();
+      } catch(error) {
+        autoStartPending = !!(error && error.name === 'NotAllowedError');
+        updatePlayer();
+        if (autoStartPending) notify('Bài nhạc đã sẵn sàng. Chạm vào trang một lần để bật nhạc nhé.');
+      }
+    }
+    function resumePendingAutoplay(event) {
+      if (!autoStartPending || currentTrack < 0) return;
+      const target = event.target;
+      if (target && target.closest && target.closest('#togglePlayback, #managerPlay')) return;
+      autoStartPending = false;
+      let request;
+      try { request = audioEngine.play(); }
+      catch(error) { autoStartPending = true; return; }
+      Promise.resolve(request).then(()=>{
+        autoStartPending = false;
+        updatePlayer();
+        renderPlaylist();
+      }).catch(error=>{
+        autoStartPending = !!(error && error.name === 'NotAllowedError');
+        updatePlayer();
+      });
+    }
+    document.addEventListener('pointerdown',resumePendingAutoplay,{capture:true,passive:true});
+    document.addEventListener('keydown',resumePendingAutoplay,{capture:true});
+
     function nextTrack(direction=1) {
       if (!playlist.length) return;
       let next;
@@ -3223,6 +3480,7 @@ body.calm-mode{scroll-behavior:auto!important}
     render();
     setInterval(renderBirthday,60000);
     initializePlaylist();
+    attemptEntryAutoplay();
 
     // Reveal secondary sections as they enter the viewport; keep content visible if unsupported.
     const revealItems=document.querySelectorAll('.reveal-on-scroll');
@@ -3237,7 +3495,17 @@ body.calm-mode{scroll-behavior:auto!important}
       },{threshold:.12});
       revealItems.forEach(item=>revealObserver.observe(item));
     }else revealItems.forEach(item=>item.classList.add('is-visible'));
-    try { setCalmMode(localStorage.getItem('a-little-day-calm-mode')==='1'); } catch(error) { setCalmMode(false); }
+    try { currentMotionPreference = localStorage.getItem(MOTION_PREFERENCE_KEY); } catch(error) {}
+    document.body.classList.toggle('system-reduced-motion',systemMotionQuery.matches);
+    const initialCalmMode = currentMotionPreference === 'calm' ||
+      (currentMotionPreference !== 'full' && systemMotionQuery.matches);
+    setCalmMode(initialCalmMode,false);
+    if (currentMotionPreference === 'full' && systemMotionQuery.matches) document.body.classList.add('motion-override');
+    systemMotionQuery.addEventListener('change',()=>{
+      document.body.classList.toggle('system-reduced-motion',systemMotionQuery.matches);
+      document.body.classList.toggle('motion-override',systemMotionQuery.matches && currentMotionPreference === 'full');
+      if (currentMotionPreference === null) setCalmMode(systemMotionQuery.matches,false);
+    });
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
     $('openFun').addEventListener('click',()=>openModal('funModal'));
@@ -3267,7 +3535,7 @@ body.calm-mode{scroll-behavior:auto!important}
       while(next===current) next=wishes[Math.floor(Math.random()*wishes.length)];
       $('wishText').textContent=next;
     });
-    $('toolMotion').addEventListener('click',()=>setCalmMode(!document.body.classList.contains('calm-mode')));
+    $('toolMotion').addEventListener('click',()=>setCalmMode(!document.body.classList.contains('calm-mode'),true));
     $('toolEditWords').addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('words');openModal('editorModal')});
 
     $('editOpen').addEventListener('click',()=>{fillEditor();switchEditorTab('words');openModal('editorModal')});
