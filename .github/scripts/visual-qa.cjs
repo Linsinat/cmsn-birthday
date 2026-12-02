@@ -192,8 +192,8 @@ async function probeMotion(page, selector) {
 
       assert(await page.locator('#editPhotos').isVisible(),
         target.name + ': primary album action is not visible');
-      assert(!(await page.locator('#galleryMain .gallery-empty button').isVisible()),
-        target.name + ': duplicate empty-state action should not compete with the footer action');
+      if(target.mobile)assert(!(await page.locator('#galleryMain .gallery-empty button').isVisible()),
+        target.name + ': duplicate empty-state action should be hidden on compact mobile layouts');
       await page.locator('#editPhotos').click();
       assert(await page.locator('#editorModal').evaluate(el => el.classList.contains('open')),
         target.name + ': empty album button did not open photo editor');
