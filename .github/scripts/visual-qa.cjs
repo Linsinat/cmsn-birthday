@@ -165,7 +165,7 @@ async function screenshot(page, name) {
       await page.waitForFunction(() => {
         const image=document.querySelector('#photoEditor .photo-edit-preview img');
         return !!image && image.complete && image.naturalWidth>0;
-      }, { timeout:5000 });
+      }, null, { timeout:5000 });
       assert((await page.locator('#photoEditor .photo-edit').first().locator('.helper').textContent()).includes('Ảnh trên thiết bị này'),
         target.name + ': uploaded photo did not update its preview state');
       await page.locator('#saveEdit').click();
