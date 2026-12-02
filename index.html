@@ -2143,6 +2143,14 @@ main.hero .art-stage{
 .cake-art .cake-sprinkles{fill:#d996a9!important}
 .cake-art .cake-sugar{fill:#fff!important}
 .cake-art .cake-heart{fill:#f8e6e8!important}
+/* Equal-or-higher specificity than the legacy attribute selectors in the dark palette. */
+body.dark-theme .cake-art .cake-plate{fill:var(--cake-plate)!important;stroke:var(--cake-plate-outline)!important}
+body.dark-theme .cake-art .cake-bottom-tier{fill:var(--cake-bottom)!important;stroke:var(--cake-bottom-outline)!important}
+body.dark-theme .cake-art .cake-bottom-surface,
+body.dark-theme .cake-art .cake-bottom-icing{fill:var(--cake-bottom-cream)!important;stroke:var(--cake-cream-outline)!important}
+body.dark-theme .cake-art .cake-top-tier{fill:var(--cake-top)!important;stroke:var(--cake-top-outline)!important}
+body.dark-theme .cake-art .cake-top-surface{fill:#eadde5!important;stroke:var(--cake-top-outline)!important}
+body.dark-theme .cake-art .cake-top-icing{fill:#eadde5!important;stroke:#bda7b7!important}
 .cake-art .candle-one{fill:#e4a7b7!important}
 .cake-art .candle-two{fill:#a8cbd8!important}
 .cake-art .candle-three{fill:#e7cf9d!important}
