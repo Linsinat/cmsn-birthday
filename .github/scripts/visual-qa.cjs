@@ -20,15 +20,29 @@ async function revealScrollableSections(page) {
       window.scrollTo(0, y);
       await new Promise(resolve => requestAnimationFrame(() =>
         requestAnimationFrame(resolve)));
-      await new Promise(resolve => setTimeout(resolve, 110));
+      await new Promise(resolve => setTimeout(resolve, 90));
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(750);
+  await page.waitForTimeout(500);
+}
+
+async function waitForImages(page, selector) {
+  await page.waitForFunction(sel => {
+    const images = [...document.querySelectorAll(sel)];
+    return images.length > 0 && images.every(img => img.complete && img.naturalWidth > 0);
+  }, selector, { timeout: 5000 });
 }
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+async function screenshot(page, name) {
+  await page.screenshot({
+    path: OUT + '/' + name + '.png',
+    animations: 'disabled',
+  });
 }
 
 (async () => {
@@ -52,39 +66,33 @@ function assert(condition, message) {
 
       const response = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
       assert(response && response.ok(), target.name + ': site did not return HTTP 200');
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(700);
 
       const light = await page.evaluate(() => ({
         width: innerWidth,
         documentWidth: document.documentElement.scrollWidth,
         theme: document.documentElement.classList.contains('dark-theme'),
-        rootBackground: getComputedStyle(document.documentElement).backgroundColor,
         themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
       }));
       assert(light.documentWidth <= light.width + 1, target.name + ': horizontal overflow in light mode');
 
-      // Set the saved preference and reload to test the no-white-flash initialization path.
       await page.evaluate(() => localStorage.setItem('a-little-day-theme', 'dark'));
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(900);
 
       const dark = await page.evaluate(() => {
         const bg = document.querySelector('.page-bg');
+        const count = document.querySelector('.birthday-count-wrap');
         return {
           width: innerWidth,
           documentWidth: document.documentElement.scrollWidth,
           rootTheme: document.documentElement.classList.contains('dark-theme'),
           bodyTheme: document.body.classList.contains('dark-theme'),
-          rootBackground: getComputedStyle(document.documentElement).backgroundColor,
-          bodyBackground: getComputedStyle(document.body).backgroundColor,
           pageBackgroundDisplay: bg ? getComputedStyle(bg).display : 'missing',
           themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
           cakeAnimation: document.querySelector('.cake-art')
             ? getComputedStyle(document.querySelector('.cake-art')).animationName : 'missing',
-          countWrapBackground: document.querySelector('.birthday-count-wrap')
-            ? getComputedStyle(document.querySelector('.birthday-count-wrap')).backgroundColor : 'missing',
-          countUnitBackground: document.querySelector('.count-unit')
-            ? getComputedStyle(document.querySelector('.count-unit')).backgroundColor : 'missing',
+          countWrapBackground: count ? getComputedStyle(count).backgroundColor : 'missing',
           mobilePlayerDisplay: document.querySelector('.mini-player')
             ? getComputedStyle(document.querySelector('.mini-player')).display : 'missing',
           mascotBubbleOpacity: document.querySelector('.chibi-bubble')
@@ -92,9 +100,8 @@ function assert(condition, message) {
         };
       });
 
-      assert(dark.rootTheme, target.name + ': html root did not receive dark theme');
-      assert(dark.bodyTheme, target.name + ': body did not receive dark theme');
-      assert(dark.themeColor === '#211c25', target.name + ': Android browser theme-color is not dark');
+      assert(dark.rootTheme && dark.bodyTheme, target.name + ': dark theme not applied to root and body');
+      assert(dark.themeColor === '#211c25', target.name + ': browser theme-color is not dark');
       assert(dark.pageBackgroundDisplay === 'none', target.name + ': dark root background fallback is not active');
       assert(dark.documentWidth <= dark.width + 1, target.name + ': horizontal overflow in dark mode');
       assert(dark.cakeAnimation !== 'none' && dark.cakeAnimation !== 'missing',
@@ -104,7 +111,7 @@ function assert(condition, message) {
         assert(dark.mobilePlayerDisplay === 'none',
           target.name + ': floating music player still covers the mobile hero');
         assert(dark.mascotBubbleOpacity === '0',
-          target.name + ': mascot bubble is visible before interaction');
+          target.name + ': hero mascot bubble is visible before interaction');
       }
       const wrapColor = dark.countWrapBackground.match(/rgba?\(([^)]+)\)/i);
       assert(wrapColor, target.name + ': countdown background could not be read');
@@ -112,29 +119,106 @@ function assert(condition, message) {
       const wrapAlpha = wrapParts.length > 3 ? wrapParts[3] : 1;
       const wrapLuma = [0,1,2].reduce((sum,i) =>
         sum + (wrapParts[i] * wrapAlpha + [33,28,37][i] * (1-wrapAlpha)), 0) / 3;
-      assert(wrapLuma < 95,
-        target.name + ': dark countdown panel is still too bright (' + dark.countWrapBackground + ')');
+      assert(wrapLuma < 95, target.name + ': dark countdown panel is still too bright');
 
       await revealScrollableSections(page);
       const darkRevealStats = await page.evaluate(() => ({
-        visible: [...document.querySelectorAll('.reveal-on-scroll')]
-          .filter(element => element.getClientRects().length).length,
-        revealed: [...document.querySelectorAll('.reveal-on-scroll')]
-          .filter(element => element.getClientRects().length && element.classList.contains('is-visible')).length,
+        revealVisible: [...document.querySelectorAll('.reveal-on-scroll')]
+          .filter(el => el.getClientRects().length).length,
+        revealActivated: [...document.querySelectorAll('.reveal-on-scroll')]
+          .filter(el => el.getClientRects().length && el.classList.contains('is-visible')).length,
         pageHeight: document.documentElement.scrollHeight,
       }));
+      await screenshot(page, target.name + '-dark-viewport');
       await page.screenshot({
-        path: OUT + '/' + target.name + '-dark-viewport.png',
-        animations: 'disabled',
-      });
-      await page.screenshot({
-        path: OUT + '/' + target.name + '-dark.png',
+        path: OUT + '/' + target.name + '-dark-full.png',
         fullPage: true,
         animations: 'disabled',
       });
 
-      await page.locator('#themeToggle').click();
+      // Album empty state, mobile layout, and route to photo editing.
+      await page.locator('#openGallery').click();
       await page.waitForTimeout(250);
+      assert(await page.locator('#galleryModal').evaluate(el => el.classList.contains('open')),
+        target.name + ': album modal did not open');
+      assert(await page.locator('#galleryMain .gallery-empty').count() === 1,
+        target.name + ': album empty state did not render');
+      const albumMetrics = await page.locator('#galleryModal .gallery-panel').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth };
+      });
+      assert(albumMetrics.top >= -1 && albumMetrics.bottom <= target.height + 1,
+        target.name + ': album panel escapes viewport');
+      await screenshot(page, target.name + '-album-empty-dark');
+      await page.locator('#galleryMain .gallery-empty button').click();
+      assert(await page.locator('#editorModal').evaluate(el => el.classList.contains('open')),
+        target.name + ': Add photo did not open editor');
+      assert(await page.locator('#tabPhotos').getAttribute('aria-selected') === 'true',
+        target.name + ': photo editor did not select the album tab');
+      await page.locator('#editorModal [data-close]').click();
+
+      // Explore bakery: selected treat must update the tray and launch the party.
+      await page.locator('#openFun').click();
+      assert(!(await page.locator('#exploreBakeryPanel').evaluate(el => el.hidden)),
+        target.name + ': bakery tab is not visible by default');
+      assert(await page.locator('#exploreSakuraPanel').evaluate(el => el.hidden),
+        target.name + ': Sakura panel should be hidden while bakery is active');
+      await waitForImages(page, '#teaPartyStage img');
+      await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').click();
+      assert(await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').getAttribute('aria-pressed') === 'true',
+        target.name + ': selected dessert did not receive aria-pressed');
+      assert((await page.locator('#dessertSelectedName').textContent()).trim() === 'Dâu tây',
+        target.name + ': selected dessert name did not update');
+      assert((await page.locator('#dessertSelectedIcon').textContent()).trim() === '🍓',
+        target.name + ': selected dessert icon did not update');
+      assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-partying')),
+        target.name + ': selecting dessert did not animate the tea party');
+      await screenshot(page, target.name + '-explore-bakery-dark');
+
+      await page.locator('#teaPartyStage .tea-friend-sakura').click();
+      assert(await page.locator('#teaPartyStage .tea-friend-sakura').evaluate(el => el.classList.contains('is-talking')),
+        target.name + ': chibi tap did not show its speech bubble');
+
+      // Cardcaptor Sakura: tab, flip interaction, and alternate message.
+      await page.locator('#exploreTabSakura').click();
+      assert(!(await page.locator('#exploreSakuraPanel').evaluate(el => el.hidden)),
+        target.name + ': Sakura tab did not open');
+      assert(await page.locator('#exploreBakeryPanel').evaluate(el => el.hidden),
+        target.name + ': bakery panel remained visible behind Sakura');
+      await waitForImages(page, '#magicCardButton img');
+      await page.locator('#magicCardReveal').click();
+      assert(await page.locator('#magicCardButton').evaluate(el => el.classList.contains('is-flipped')),
+        target.name + ': Sakura card did not flip');
+      assert(await page.locator('#magicCardButton').getAttribute('aria-pressed') === 'true',
+        target.name + ': Sakura card aria-pressed was not updated');
+      assert((await page.locator('#magicCardSeal').textContent()).trim().length > 0,
+        target.name + ': Sakura reveal title is empty');
+      await screenshot(page, target.name + '-explore-sakura-dark');
+
+      // Oshi no Ko / Ai Hoshino: full stage, live mode, and no overflow.
+      await page.locator('#exploreTabIdol').click();
+      assert(!(await page.locator('#exploreIdolPanel').evaluate(el => el.hidden)),
+        target.name + ': Ai stage tab did not open');
+      await waitForImages(page, '#idolStage img');
+      await page.locator('#idolStageButton').click();
+      assert(await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live')),
+        target.name + ': live stage class did not activate');
+      assert(await page.locator('#idolStageButton').getAttribute('aria-pressed') === 'true',
+        target.name + ': live stage aria-pressed was not updated');
+      const exploreMetrics = await page.locator('#funModal .fun-panel').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth };
+      });
+      assert(exploreMetrics.top >= -1 && exploreMetrics.bottom <= target.height + 1,
+        target.name + ': explore panel escapes viewport');
+      assert(exploreMetrics.scrollWidth <= exploreMetrics.clientWidth + 1,
+        target.name + ': horizontal overflow inside explore modal');
+      await screenshot(page, target.name + '-explore-idol-live-dark');
+      await page.locator('#funModal [data-close]').click();
+
+      // Return to light mode and verify theme synchronization.
+      await page.locator('#themeToggle').click();
+      await page.waitForTimeout(200);
       const lightAgain = await page.evaluate(() => ({
         rootTheme: document.documentElement.classList.contains('dark-theme'),
         bodyTheme: document.body.classList.contains('dark-theme'),
@@ -144,17 +228,14 @@ function assert(condition, message) {
       }));
       assert(!lightAgain.rootTheme && !lightAgain.bodyTheme,
         target.name + ': switching back to light did not clear both theme classes');
-      assert(lightAgain.themeColor === '#faf7f4', target.name + ': light browser theme-color did not restore');
+      assert(lightAgain.themeColor === '#faf7f4',
+        target.name + ': light browser theme-color did not restore');
       assert(lightAgain.documentWidth <= lightAgain.width + 1,
         target.name + ': horizontal overflow after returning to light mode');
 
-      await revealScrollableSections(page);
+      await screenshot(page, target.name + '-light-viewport');
       await page.screenshot({
-        path: OUT + '/' + target.name + '-light-viewport.png',
-        animations: 'disabled',
-      });
-      await page.screenshot({
-        path: OUT + '/' + target.name + '-light.png',
+        path: OUT + '/' + target.name + '-light-full.png',
         fullPage: true,
         animations: 'disabled',
       });
@@ -162,7 +243,17 @@ function assert(condition, message) {
       assert(pageErrors.length === 0,
         target.name + ': browser JavaScript errors: ' + pageErrors.join(' | '));
 
-      report.push({ target: target.name, light, dark, lightAgain, darkRevealStats, pageErrors });
+      report.push({
+        target: target.name, light, dark, darkRevealStats, albumMetrics, exploreMetrics, lightAgain, pageErrors,
+        interactions: {
+          albumEmptyState: true,
+          photoEditorLink: true,
+          bakeryDessertSelection: true,
+          chibiSpeech: true,
+          sakuraCardFlip: true,
+          aiLiveStage: true,
+        },
+      });
       await context.close();
     }
   } finally {
