@@ -155,7 +155,30 @@ async function screenshot(page, name) {
         target.name + ': Add photo did not open editor');
       assert(await page.locator('#tabPhotos').getAttribute('aria-selected') === 'true',
         target.name + ': photo editor did not select the album tab');
-      await page.locator('#editorModal [data-close]').click();
+      const testPhoto = Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR42mN8uOosAzbAxIADDE4JANc7Amg2MR/DAAAAAElFTkSuQmCC',
+        'base64'
+      );
+      await page.locator('#photoEditor [data-photo-file="0"]').setInputFiles({
+        name:'qa-memory.png',mimeType:'image/png',buffer:testPhoto,
+      });
+      await page.waitForFunction(() => {
+        const image=document.querySelector('#photoEditor .photo-edit-preview img');
+        return !!image && image.complete && image.naturalWidth>0;
+      }, { timeout:5000 });
+      assert((await page.locator('#photoEditor .photo-edit').first().locator('.helper').textContent()).includes('Ảnh trên thiết bị này'),
+        target.name + ': uploaded photo did not update its preview state');
+      await page.locator('#saveEdit').click();
+      assert(!(await page.locator('#editorModal').evaluate(el => el.classList.contains('open'))),
+        target.name + ': editor did not close after saving photo');
+      await page.locator('#openGallery').click();
+      await waitForImages(page, '#galleryMain img');
+      assert((await page.locator('#galleryCount').textContent()).trim() === '1 tấm ảnh',
+        target.name + ': uploaded photo was not counted in the album');
+      assert(await page.locator('#thumbList .thumb').count() === 1,
+        target.name + ': uploaded photo thumbnail was not rendered');
+      await screenshot(page, target.name + '-album-one-photo-dark');
+      await page.locator('#galleryModal [data-close]').click();
 
       // Explore bakery: selected treat must update the tray and launch the party.
       await page.locator('#openFun').click();
