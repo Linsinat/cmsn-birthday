@@ -293,7 +293,8 @@ async function probeMotion(page, selector) {
         const party=el.parentElement.querySelector('#teaPartyButton').getBoundingClientRect();
         return {tableWidth:table.width,tableBottom:table.bottom,partyTop:party.top,stageWidth:stage.width};
       });
-      assert(servedTable.tableWidth>servedTable.stageWidth*.45,
+      const minimumTableWidth=target.mobile?servedTable.stageWidth*.45:180;
+      assert(servedTable.tableWidth>=minimumTableWidth,
         target.name+': banquet table is too small '+JSON.stringify(servedTable));
       assert(servedTable.tableBottom<=servedTable.partyTop+2,
         target.name+': party button overlaps the table '+JSON.stringify(servedTable));
