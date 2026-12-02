@@ -23,7 +23,7 @@ jobs:
         run: |
           npm init -y
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Serve the exact committed site
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory . > /tmp/cmsn-qa-server.log 2>&1 &
