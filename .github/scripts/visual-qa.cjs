@@ -288,8 +288,9 @@ async function probeMotion(page, selector) {
       await page.waitForTimeout(900);
       const secondCard = await page.locator('#magicCardButton').getAttribute('data-card-index');
       assert(secondCard !== firstCard, target.name + ': consecutive Sakura draws repeated the same card');
-      assert((await page.locator('#sakuraDrawCount').textContent()).trim() === '2 / 12',
-        target.name + ': second Sakura draw was not counted');
+      const drawsAfterSecond = Number((await page.locator('#sakuraDrawCount').textContent()).split('/')[0].trim());
+      assert(drawsAfterSecond === drawsBefore + 2,
+        target.name + ': second Sakura draw was not counted (before=' + drawsBefore + ', after=' + drawsAfterSecond + ')');
       await screenshot(page, target.name + '-sakura-random-card-dark');
       await checkNoHorizontalOverflow(page, target.name + ' Sakura');
 
