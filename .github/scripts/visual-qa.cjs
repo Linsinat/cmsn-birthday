@@ -7,6 +7,7 @@ const ANDROID_UA =
   'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36';
 
 const targets = [
+  { name: 'android-360x640', width: 360, height: 640, dpr: 3, mobile: true },
   { name: 'android-360x800', width: 360, height: 800, dpr: 3, mobile: true },
   { name: 'android-393x873', width: 393, height: 873, dpr: 2.75, mobile: true },
   { name: 'desktop-1365x900', width: 1365, height: 900, dpr: 1, mobile: false },
@@ -131,6 +132,8 @@ async function probeMotion(page, selector) {
       assert(dark.bodyBackground === 'rgb(33, 28, 37)', target.name + ': body background is not dark (' + dark.bodyBackground + ')');
       assert(dark.colorScheme.includes('dark'), target.name + ': color-scheme is not dark');
       assert(dark.pageBackgroundDisplay === 'none', target.name + ': legacy page background should stay hidden in dark mode');
+      assert(await page.locator('#teaBanquetTable').evaluate(el => el.hidden),
+        target.name + ': bakery banquet table should start hidden');
       await checkNoHorizontalOverflow(page, target.name + ' dark landing');
 
       await screenshot(page, target.name + '-dark-viewport');
@@ -146,6 +149,9 @@ async function probeMotion(page, selector) {
       await page.waitForTimeout(180);
       assert(await page.locator('#galleryModal').evaluate(el => el.classList.contains('open')),
         target.name + ': album did not open');
+      const albumDarkBg=await page.locator('#galleryModal .gallery-panel').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert(albumDarkBg.includes('41, 35, 47') || albumDarkBg.includes('48, 38, 49'),
+        target.name + ': album surface is not dark in dark mode ('+albumDarkBg+')');
       assert(await page.locator('#galleryMain .gallery-empty').count() === 1,
         target.name + ': album empty state did not render');
       const albumMetrics = await page.locator('#galleryModal .gallery-panel').evaluate(el => {
@@ -200,6 +206,9 @@ async function probeMotion(page, selector) {
       await page.locator('#openFun').click();
       assert(await page.locator('#funModal').evaluate(el => el.classList.contains('open')),
         target.name + ': explore did not open');
+      const funDarkBg=await page.locator('#funModal .fun-panel').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert(funDarkBg.includes('41, 35, 47') || funDarkBg.includes('48, 38, 49'),
+        target.name + ': explore surface is not dark in dark mode ('+funDarkBg+')');
       assert(await page.locator('#exploreRandomButton').count() === 1,
         target.name + ': random discovery button is missing');
       const randomPicks = [];
@@ -233,6 +242,13 @@ async function probeMotion(page, selector) {
       }));
       if (dark.rootTheme) assert(teaDark.background.includes('48, 38, 51') || teaDark.background.includes('103, 73, 101'),
         target.name + ': bakery stage is not using its dark palette');
+      if (await page.locator('.dessert-pick.is-picked').count() === 0) {
+        await page.locator('#teaPartyButton').click();
+        assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('has-banquet')),
+          target.name + ': first party did not create the table');
+        assert(await page.locator('#teaTableTreats .tea-table-treat').count() >= 3,
+          target.name + ': first party did not auto-serve a random treat');
+      }
       await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').click();
       assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('has-banquet')),
         target.name + ': choosing a treat did not reveal the banquet table');
@@ -272,6 +288,9 @@ async function probeMotion(page, selector) {
       // Sakura: each draw changes to a random card, with a visible 3D reveal and draw counter.
       await page.locator('#exploreTabSakura').click();
       await waitForImages(page, '#magicCardButton img');
+      const sakuraDarkBg=await page.locator('.sakura-card-stage').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert(sakuraDarkBg.includes('85, 66, 94'),
+        target.name + ': Sakura card stage is not dark in dark mode ('+sakuraDarkBg+')');
       const drawsBefore = Number((await page.locator('#sakuraDrawCount').textContent()).split('/')[0].trim());
       await page.locator('#magicCardReveal').click();
       await page.waitForTimeout(900);
@@ -297,6 +316,9 @@ async function probeMotion(page, selector) {
       // Ai: this is a short participatory challenge, not a decorative on/off switch.
       await page.locator('#exploreTabIdol').click();
       await waitForImages(page, '#idolStage img');
+      const idolDarkBg=await page.locator('#idolStage').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert(idolDarkBg.includes('52, 43, 74') || idolDarkBg.includes('126, 82, 135'),
+        target.name + ': Ai stage is not dark in dark mode ('+idolDarkBg+')');
       if (await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live'))) {
         await page.locator('#idolStageButton').click();
       }
