@@ -3451,6 +3451,29 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       .album-modal .gallery-main{height:clamp(170px,27dvh,215px)!important}
     }
 
+
+    /* Final mobile art direction: keep the live stage and the Sakura card legible. */
+    .magic-card-back{gap:6px!important}
+    .magic-card-back b{display:block;max-width:100%;font-size:9px;line-height:1.25;overflow-wrap:anywhere}
+    .magic-card-back small{display:block;max-width:100%;font-size:10px;line-height:1.35}
+    .magic-card-back .back-flower{line-height:1;margin:7px 0!important}
+    .magic-card-back-mark{letter-spacing:.12em;white-space:nowrap}
+    @media(max-width:760px){
+      #exploreIdolPanel .idol-stage{order:-1;min-height:286px!important}
+      #exploreIdolPanel .idol-copy-card{order:1}
+      #exploreSakuraPanel .magic-card-back{padding:10px!important;gap:4px!important}
+      #exploreSakuraPanel .magic-card-back .back-spark{font-size:18px;line-height:1}
+      #exploreSakuraPanel .magic-card-back b{font-size:7px!important;max-width:100px;line-height:1.2}
+      #exploreSakuraPanel .magic-card-back .back-flower{font-size:33px!important;margin:4px 0!important}
+      #exploreSakuraPanel .magic-card-back small{font-size:8px!important;line-height:1.25;max-width:104px!important}
+      #exploreSakuraPanel .magic-card-back-mark{bottom:9px!important;font-size:5px!important}
+      #exploreIdolPanel .idol-stage-chibi{width:clamp(175px,54vw,208px)!important;max-height:224px!important}
+    }
+    @media(max-width:390px){
+      #exploreIdolPanel .idol-stage{min-height:272px!important}
+      #exploreIdolPanel .idol-stage-chibi{width:188px!important}
+    }
+
 </style>
 </head>
 <body>
@@ -4977,13 +5000,16 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         tab.classList.toggle('is-active',active);
         tab.setAttribute('aria-selected',String(active));
         tab.tabIndex=active?0:-1;
-        if(active && focusTab) tab.focus();
+        if(active && focusTab) tab.focus({preventScroll:true});
       });
       explorePanels.forEach(panel=>{
         const active=panel.dataset.experiencePanel===name;
         panel.hidden=!active;
         panel.classList.toggle('is-active',active);
       });
+      const explorePanel=$('funModal').querySelector('.fun-panel');
+      if(explorePanel) explorePanel.scrollTop=0;
+      $('toast').classList.remove('show');
     }
     exploreTabs.forEach((tab,index)=>{
       tab.addEventListener('click',()=>setExploreExperience(tab.dataset.exploreTab));
