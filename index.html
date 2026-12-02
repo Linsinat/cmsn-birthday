@@ -1660,20 +1660,20 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 .hero-sweet-orbit,.art-halo,.art-orbit,.anime-charms,.stage-note,.art-stamp,.art-spark,.idol-sticker,.hero-pudding,.hero-cupcake,.art-caption{display:none!important}
 .art-disc{width:min(78%,370px)!important;aspect-ratio:1;border:1px solid rgba(223,203,218,.72)!important;background:linear-gradient(145deg,#fff8fb 0%,#f4eff9 68%,#fff8ef 100%)!important;box-shadow:0 18px 45px rgba(113,81,106,.07)!important;opacity:1!important}
 .art-disc:before{inset:7%;border:1px solid rgba(209,185,204,.42)!important}.art-disc:after{display:none!important;animation:none!important}
-.cake-art{width:min(86%,350px)!important;max-width:350px!important;height:auto!important;transform:none!important;animation:none!important;filter:drop-shadow(0 15px 17px rgba(91,65,77,.12))!important;transition:filter .2s ease!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cake-art{width:min(86%,350px)!important;max-width:350px!important;height:auto!important;transform-origin:50% 68%;animation:birthdayCakeFloat 6.4s cubic-bezier(.45,0,.55,1) infinite!important;will-change:transform;filter:drop-shadow(0 15px 17px rgba(91,65,77,.12))!important;transition:filter .2s ease!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cake-art:hover{filter:drop-shadow(0 18px 20px rgba(91,65,77,.16))!important}.cake-art:focus-visible{outline:3px solid rgba(189,135,173,.75);outline-offset:7px;border-radius:18px}
 .cake-art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:cakeCandleFlicker 2.1s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(245,194,112,.36))}
 .cake-art .flame-two{animation-delay:-.7s}.cake-art .flame-three{animation-delay:-1.25s}
 .cake-art.candles-off .flame{opacity:0!important;animation:none!important;filter:none!important}
 @keyframes cakeCandleFlicker{0%,100%{transform:scale(.98,.98) rotate(-.5deg);opacity:.88}50%{transform:scale(1.02,1.04) rotate(.5deg);opacity:1}}
-.magical-sticker{width:clamp(70px,8vw,88px)!important;left:2%!important;bottom:4%!important;transform:none!important;translate:none!important;rotate:none!important;animation:none!important}
+.magical-sticker{width:clamp(70px,8vw,88px)!important;left:2%!important;bottom:4%!important;transform-origin:50% 90%;animation:chibiIdleSoft 4.8s ease-in-out infinite!important;will-change:transform}
 .magical-sticker img{display:block;width:100%;height:auto}.magical-sticker .sticker-spark{opacity:0!important;animation:none!important}
 .magical-sticker.is-cheering{animation:mascotTapPop .58s cubic-bezier(.2,.75,.3,1)!important}
 .magical-sticker.is-cheering .sticker-spark{opacity:1!important;animation:mascotSpark .62s ease-out 1!important}
 @keyframes mascotTapPop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-5px) scale(1.045)}72%{transform:translateY(0) scale(.99)}}
 @keyframes mascotSpark{0%{opacity:0;transform:scale(.65) rotate(0)}45%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:0;transform:scale(.88) rotate(16deg)}}
 .chibi-bubble{font-size:10px;line-height:1.45}
-.favorite-mascot,.idol-stage-chibi,.tea-friend{animation:none!important;transform:none!important}.tea-friend img{display:block;width:100%;height:auto}
+.favorite-mascot,.idol-stage-chibi{animation:none!important;transform:none!important}.tea-friend{animation:teaIdleSoft 5s ease-in-out infinite!important;transform-origin:50% 100%;will-change:transform}.tea-friend img{display:block;width:100%;height:auto}
 .tea-party-stage{min-height:245px!important;overflow:hidden;border-radius:20px!important;border:1px solid #eadde7!important;background:linear-gradient(145deg,#fffafc 0%,#f4effa 58%,#fff5ec 100%)!important;box-shadow:none!important}
 .tea-party-backdrop,.tea-spark,.tea-petal,.tea-party-sign{display:none!important}
 .tea-friend{position:absolute;bottom:15px!important;width:clamp(66px,9.4vw,94px)!important;max-width:22%;display:flex;align-items:flex-end;justify-content:center;padding:0;background:transparent;border:0;filter:drop-shadow(0 7px 8px rgba(109,73,104,.10))!important;transform-origin:50% 100%}
@@ -1715,6 +1715,82 @@ html{overflow-x:clip}body{background:#fbf8f6}.floating-decor{display:none!import
 body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+
+/* ===== Motion + mobile audio maintenance pass ===== */
+@keyframes birthdayCakeFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-5px,0) rotate(.22deg)}
+}
+@keyframes chibiIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
+  50%{transform:translate3d(0,-1px,0) rotate(.35deg)}
+}
+@keyframes teaIdleSoft{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(.35deg)}
+}
+.cake-art,.magical-sticker,.tea-friend{backface-visibility:hidden}
+.music-modal .music-library-panel{width:min(960px,100%);min-width:0}
+.music-modal .music-room{min-width:0}
+.music-modal .listen-panel,.music-modal .queue-panel{min-width:0}
+.music-modal .manager-title,.music-modal .manager-subtitle,
+.music-modal .playlist-title,.music-modal .queue-footnote{overflow-wrap:anywhere}
+
+@media(max-width:760px){
+  .mini-player{
+    right:10px;
+    bottom:calc(77px + env(safe-area-inset-bottom));
+    width:min(390px,calc(100vw - 20px));
+  }
+  .widget-card{padding:9px 10px 8px;border-radius:16px}
+  .widget-topline{margin-bottom:6px}
+  .widget-main{grid-template-columns:42px minmax(0,1fr) 34px 26px;gap:8px}
+  .record-scene{width:42px;height:42px}
+  .record-disc{left:5px;top:5px;width:32px;height:32px}
+  .widget-track{gap:3px}
+  .widget-track strong{font-size:13px}
+  .widget-footer{grid-template-columns:minmax(0,1fr);gap:0;margin-top:7px;padding-top:6px}
+  .widget-volume,.widget-bottomline{display:none}
+  .widget-timeline{grid-template-columns:29px minmax(0,1fr) 29px;gap:6px}
+  .music-modal .music-library-panel{
+    width:100%;
+    max-height:92dvh;
+    padding:25px 15px max(22px,env(safe-area-inset-bottom));
+  }
+  .music-modal .music-room{grid-template-columns:minmax(0,1fr);gap:11px;margin:11px 0}
+  .music-modal .listen-panel{padding:13px}
+  .music-modal .listen-artwork{height:112px}
+  .music-modal .manager-controls{flex-wrap:nowrap;gap:clamp(4px,1.8vw,8px);justify-content:center}
+  .music-modal .manager-control{width:40px;height:40px;flex:0 0 40px}
+  .music-modal .manager-control.primary{width:46px;height:46px;flex-basis:46px}
+  .music-modal .manager-progress input,.music-modal .manager-volume input{min-height:24px}
+  .music-modal .manager-volume input{width:min(48vw,170px)}
+  .music-modal .music-playlist{max-height:min(24dvh,190px);overscroll-behavior:contain}
+  .music-modal .direct-audio-row input{min-height:46px;font-size:16px}
+  .music-modal .audio-import{min-height:56px}
+}
+@media(max-width:420px){
+  .mini-player{right:8px;width:calc(100vw - 16px)}
+  .widget-card{padding:8px 9px 7px}
+  .widget-topline{margin-bottom:5px}
+  .widget-main{grid-template-columns:39px minmax(0,1fr) 34px 24px;gap:6px}
+  .record-scene{width:39px;height:39px}
+  .record-disc{left:4px;top:4px;width:31px;height:31px}
+  .widget-track strong{font-size:12px}
+  .widget-track small{font-size:7px}
+  .widget-play{width:34px;height:34px}
+  .widget-more{width:24px}
+  .widget-timeline{grid-template-columns:26px minmax(0,1fr) 26px;gap:4px;font-size:7px}
+  .art-stage{min-height:260px!important}
+  .cake-art{width:min(82%,240px)!important}
+  .magical-sticker{width:62px!important;left:2px!important;bottom:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cake-art,.magical-sticker,.tea-friend,.tea-party-stage.is-partying .tea-friend{
+    animation:none!important;will-change:auto!important
+  }
+}
 
 </style>
 </head>
@@ -2105,7 +2181,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
       </aside>
     </div>
 
-    <details class="music-add" open>
+    <details class="music-add">
       <summary><span class="add-summary-title">Thêm nhạc vào danh sách</span><small>từ thiết bị hoặc đường dẫn audio</small></summary>
       <div class="music-add-content">
         <label class="audio-import" for="musicFiles">
@@ -2668,6 +2744,10 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     let shuffleEnabled = false;
     let repeatOneEnabled = false;
     audioEngine.volume = 0.78;
+    try {
+      const storedVolume = localStorage.getItem(KEY + '-volume');
+      if (storedVolume !== null && Number.isFinite(Number(storedVolume))) audioEngine.volume = Math.max(0,Math.min(1,Number(storedVolume)));
+    } catch(error) {}
     function initializePlaylist() {
       config.musicTracks = cleanMusicTracks(config.musicTracks);
       playlist = config.musicTracks.map(track=>({
@@ -2875,7 +2955,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     }
     $('musicFiles').addEventListener('change',event=>{
       const files = Array.from(event.target.files || []);
-      const audioFiles = files.filter(file=>file.type.startsWith('audio/'));
+      const audioFiles = files.filter(file=>file.type.startsWith('audio/') || /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i.test(file.name));
       audioFiles.forEach(file=>{
         const url = URL.createObjectURL(file);
         const dot = file.name.lastIndexOf('.');
@@ -2936,6 +3016,7 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     $('managerSeek').addEventListener('input',()=>seekTo($('managerSeek').value));
     function setVolume(value) {
       audioEngine.volume = Math.max(0,Math.min(1,Number(value)));
+      try { localStorage.setItem(KEY + '-volume',String(audioEngine.volume)); } catch(error) {}
       updatePlayer();
     }
     $('volumeBar').addEventListener('input',()=>setVolume($('volumeBar').value));
@@ -2974,11 +3055,20 @@ body.calm-mode *,body.calm-mode *::before,body.calm-mode *::after{animation:none
     audioEngine.addEventListener('error',()=>{
       const track = playlist[currentTrack];
       if (!track) return;
-      $('miniSubtitle').textContent = 'KIỂM TRA TỆP MP3 CÔNG KHAI';
-      $('managerTrackSubtitle').textContent = 'Không tìm thấy tệp hoặc định dạng không được hỗ trợ.';
+      const code = audioEngine.error ? audioEngine.error.code : 0;
+      const detail = code === 4
+        ? 'Định dạng hoặc nguồn này không được trình duyệt hỗ trợ.'
+        : 'Nguồn nhạc không phản hồi hoặc không thể tải.';
+      const message = track.kind === 'file'
+        ? 'Không đọc được tệp "' + track.name + '". Hãy thử một bản MP3/M4A khác.'
+        : track.kind === 'url'
+          ? 'Không phát được "' + track.name + '". Hãy dùng link HTTPS trỏ trực tiếp tới tệp audio công khai.'
+          : 'Không tải được "' + track.name + '". Hãy kiểm tra lại tệp MP3 trong assets/audio.';
+      $('miniSubtitle').textContent = 'KHÔNG THỂ TẢI BÀI HÁT';
+      $('managerTrackSubtitle').textContent = detail;
       $('widgetStatus').textContent = 'LỖI TẢI ÂM THANH';
       $('managerStatus').textContent = 'LỖI TẢI ÂM THANH';
-      notify('Không tải được "' + track.name + '". Kiểm tra tệp MP3 trong thư mục assets/audio.');
+      notify(message);
     });
     window.addEventListener('beforeunload',()=>playlist.forEach(track=>{if(track.objectUrl)URL.revokeObjectURL(track.url)}));
 
