@@ -81,6 +81,14 @@ function assert(condition, message) {
           themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
           cakeAnimation: document.querySelector('.cake-art')
             ? getComputedStyle(document.querySelector('.cake-art')).animationName : 'missing',
+          countWrapBackground: document.querySelector('.birthday-count-wrap')
+            ? getComputedStyle(document.querySelector('.birthday-count-wrap')).backgroundColor : 'missing',
+          countUnitBackground: document.querySelector('.count-unit')
+            ? getComputedStyle(document.querySelector('.count-unit')).backgroundColor : 'missing',
+          mobilePlayerDisplay: document.querySelector('.mini-player')
+            ? getComputedStyle(document.querySelector('.mini-player')).display : 'missing',
+          mascotBubbleOpacity: document.querySelector('.chibi-bubble')
+            ? getComputedStyle(document.querySelector('.chibi-bubble')).opacity : 'missing',
         };
       });
 
@@ -91,6 +99,21 @@ function assert(condition, message) {
       assert(dark.documentWidth <= dark.width + 1, target.name + ': horizontal overflow in dark mode');
       assert(dark.cakeAnimation !== 'none' && dark.cakeAnimation !== 'missing',
         target.name + ': cake idle animation missing');
+
+      if (target.mobile) {
+        assert(dark.mobilePlayerDisplay === 'none',
+          target.name + ': floating music player still covers the mobile hero');
+        assert(dark.mascotBubbleOpacity === '0',
+          target.name + ': mascot bubble is visible before interaction');
+      }
+      const wrapColor = dark.countWrapBackground.match(/rgba?\(([^)]+)\)/i);
+      assert(wrapColor, target.name + ': countdown background could not be read');
+      const wrapParts = wrapColor[1].split(',').map(v => parseFloat(v.trim()));
+      const wrapAlpha = wrapParts.length > 3 ? wrapParts[3] : 1;
+      const wrapLuma = [0,1,2].reduce((sum,i) =>
+        sum + (wrapParts[i] * wrapAlpha + [33,28,37][i] * (1-wrapAlpha)), 0) / 3;
+      assert(wrapLuma < 95,
+        target.name + ': dark countdown panel is still too bright (' + dark.countWrapBackground + ')');
 
       await revealScrollableSections(page);
       const darkRevealStats = await page.evaluate(() => ({
