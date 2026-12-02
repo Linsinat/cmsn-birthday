@@ -168,6 +168,23 @@ async function probeMotion(page, selector) {
         target.name + ': album panel has horizontal overflow');
       if (target.mobile) assert(albumMetrics.height <= target.height * .94,
         target.name + ': album panel is too tall for mobile');
+      const emptyAlbum=await page.evaluate(()=>{
+        const panel=document.querySelector('#galleryModal .gallery-panel');
+        const frame=document.querySelector('#galleryMain .gallery-empty');
+        const action=frame?.querySelector('button');
+        const rect=action?.getBoundingClientRect();
+        return {
+          mainHeight:document.querySelector('#galleryMain').getBoundingClientRect().height,
+          actionVisible:!!rect&&rect.top>=0&&rect.bottom<=innerHeight,
+          sideDisplay:getComputedStyle(document.querySelector('#galleryModal .gallery-side')).display,
+          footerDisplay:getComputedStyle(document.querySelector('#galleryModal .gallery-tools')).display,
+          panelOverflow:panel.scrollHeight-panel.clientHeight
+        };
+      });
+      assert(emptyAlbum.actionVisible,target.name+': empty album CTA is clipped '+JSON.stringify(emptyAlbum));
+      if(target.mobile)assert(emptyAlbum.mainHeight<=225,target.name+': empty album frame is too tall '+JSON.stringify(emptyAlbum));
+      assert(emptyAlbum.sideDisplay==='none'&&emptyAlbum.footerDisplay==='none',
+        target.name+': empty album still shows redundant navigation/footer '+JSON.stringify(emptyAlbum));
       await screenshot(page, target.name + '-album-empty-dark');
 
       await page.locator('#galleryMain .gallery-empty button').click();
@@ -196,6 +213,13 @@ async function probeMotion(page, selector) {
         target.name + ': save did not close editor');
       await page.locator('#openGallery').click();
       await waitForImages(page, '#galleryMain img');
+      const photoFrame=await page.locator('#galleryMain img').evaluate(img=>({
+        naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,
+        objectFit:getComputedStyle(img).objectFit,
+        frameHeight:img.parentElement.getBoundingClientRect().height
+      }));
+      assert(photoFrame.naturalWidth>0&&photoFrame.naturalHeight>0&&photoFrame.objectFit==='contain',
+        target.name+': uploaded photo is not contained in its frame '+JSON.stringify(photoFrame));
       assert((await page.locator('#galleryCount').textContent()).trim() === '1 tấm ảnh',
         target.name + ': uploaded image count is incorrect');
       assert(await page.locator('#thumbList .thumb').count() === 1,
@@ -256,6 +280,16 @@ async function probeMotion(page, selector) {
         target.name + ': banquet table remains hidden');
       assert(await page.locator('#teaTableTreats .tea-table-treat').count() >= 3,
         target.name + ': table did not receive the chosen treat and side treats');
+      const servedTable=await page.locator('#teaBanquetTable').evaluate(el=>{
+        const table=el.getBoundingClientRect();
+        const stage=el.parentElement.getBoundingClientRect();
+        const party=el.parentElement.querySelector('#teaPartyButton').getBoundingClientRect();
+        return {tableWidth:table.width,tableBottom:table.bottom,partyTop:party.top,stageWidth:stage.width};
+      });
+      assert(servedTable.tableWidth>servedTable.stageWidth*.45,
+        target.name+': banquet table is too small '+JSON.stringify(servedTable));
+      assert(servedTable.tableBottom<=servedTable.partyTop+2,
+        target.name+': party button overlaps the table '+JSON.stringify(servedTable));
       assert((await page.locator('#dessertSelectedName').textContent()).trim() === 'Dâu tây',
         target.name + ': selected dessert name did not update');
       assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-partying')),
@@ -283,6 +317,8 @@ async function probeMotion(page, selector) {
       assert(chibiMotion.animationName.includes('chibiSway') || chibiMotion.animationName.includes('chibiCheer'),
         target.name + ': chibi has no idle/party animation');
       assert(chibiMotion.filter === 'none', target.name + ': chibi still uses a costly CSS filter');
+      if(target.mobile)assert(chibiMotion.framesOver34ms<7,
+        target.name+': chibi motion misses too many 30fps frame budgets '+JSON.stringify(chibiMotion));
       await checkNoHorizontalOverflow(page, target.name + ' bakery');
 
       // Sakura: each draw changes to a random card, with a visible 3D reveal and draw counter.
