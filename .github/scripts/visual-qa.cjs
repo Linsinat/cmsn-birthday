@@ -89,6 +89,8 @@ async function screenshot(page, name) {
           rootTheme: document.documentElement.classList.contains('dark-theme'),
           bodyTheme: document.body.classList.contains('dark-theme'),
           pageBackgroundDisplay: bg ? getComputedStyle(bg).display : 'missing',
+          htmlBackground: getComputedStyle(document.documentElement).backgroundColor,
+          bodyBackground: getComputedStyle(document.body).backgroundColor,
           themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
           cakeAnimation: document.querySelector('.cake-art')
             ? getComputedStyle(document.querySelector('.cake-art')).animationName : 'missing',
@@ -103,6 +105,8 @@ async function screenshot(page, name) {
       assert(dark.rootTheme && dark.bodyTheme, target.name + ': dark theme not applied to root and body');
       assert(dark.themeColor === '#211c25', target.name + ': browser theme-color is not dark');
       assert(dark.pageBackgroundDisplay === 'none', target.name + ': dark root background fallback is not active');
+      assert(dark.htmlBackground === 'rgb(33, 28, 37)' && dark.bodyBackground === 'rgb(33, 28, 37)',
+        target.name + ': html/body background is not consistently dark');
       assert(dark.documentWidth <= dark.width + 1, target.name + ': horizontal overflow in dark mode');
       assert(dark.cakeAnimation !== 'none' && dark.cakeAnimation !== 'missing',
         target.name + ': cake idle animation missing');
@@ -202,6 +206,13 @@ async function screenshot(page, name) {
       const teaBackground = await page.locator('#teaPartyStage').evaluate(el => getComputedStyle(el).backgroundImage);
       assert(teaBackground.includes('48, 38, 51'),
         target.name + ': tea stage dark background override is missing');
+      await page.locator('#randomTreatButton').click();
+      assert(await page.locator('.dessert-pick.is-picked').count() === 1,
+        target.name + ': random dessert did not select exactly one treat');
+      assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-table-set')),
+        target.name + ': random dessert did not put a treat on the table');
+      assert(await page.locator('#teaTableIcon').textContent() !== '✧',
+        target.name + ': random dessert table has no selected treat');
       await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').click();
       assert(await page.locator('.dessert-pick[data-dessert-label="Dâu tây"]').getAttribute('aria-pressed') === 'true',
         target.name + ': selected dessert did not receive aria-pressed');
@@ -209,8 +220,20 @@ async function screenshot(page, name) {
         target.name + ': selected dessert name did not update');
       assert((await page.locator('#dessertSelectedIcon').textContent()).trim() === '🍓',
         target.name + ': selected dessert icon did not update');
+      assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-table-set')),
+        target.name + ': selecting dessert did not set the table');
+      assert(!(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-partying'))),
+        target.name + ': choosing a treat incorrectly starts the whole party');
+      assert((await page.locator('#teaTableIcon').textContent()).trim() === '🍓',
+        target.name + ': table plate does not show the selected strawberry');
+      const idleChibiAnimation=await page.locator('.tea-friend-sakura').evaluate(el=>getComputedStyle(el).animationName);
+      assert(idleChibiAnimation === 'friendIdlePolish',
+        target.name + ': chibi idle animation is missing');
+      await page.locator('#teaPartyButton').click();
       assert(await page.locator('#teaPartyStage').evaluate(el => el.classList.contains('is-partying')),
-        target.name + ': selecting dessert did not animate the tea party');
+        target.name + ': opening the party did not start the party animation');
+      assert(await page.locator('#teaPartyButton').getAttribute('aria-pressed') === 'true',
+        target.name + ': party button state was not updated');
       assert(await page.locator('#toast').evaluate(el => !el.classList.contains('show')),
         target.name + ': tea party toast is covering the scene');
       const partyButtonColor=await page.locator('#teaPartyButton').evaluate(el=>getComputedStyle(el).color);
@@ -234,6 +257,18 @@ async function screenshot(page, name) {
       await page.locator('#magicCardReveal').click();
       assert(await page.locator('#magicCardButton').evaluate(el => el.classList.contains('is-flipped')),
         target.name + ': Sakura card did not flip');
+      const firstCardTitle=(await page.locator('#magicCardSeal').textContent()).trim();
+      assert((await page.locator('#magicCardEmblem').textContent()).trim().length>0,
+        target.name + ': Sakura card has no dynamic emblem');
+      assert((await page.locator('#magicCardRarity').textContent()).trim().length>0,
+        target.name + ': Sakura card has no rarity metadata');
+      await page.locator('#magicCardReveal').click();
+      assert(!(await page.locator('#magicCardButton').evaluate(el => el.classList.contains('is-flipped'))),
+        target.name + ': Sakura card did not close before a new draw');
+      await page.locator('#magicCardReveal').click();
+      const secondCardTitle=(await page.locator('#magicCardSeal').textContent()).trim();
+      assert(secondCardTitle!==firstCardTitle,
+        target.name + ': Sakura card repeated immediately instead of drawing a new card');
       assert(await page.locator('#magicCardButton').getAttribute('aria-pressed') === 'true',
         target.name + ': Sakura card aria-pressed was not updated');
       assert((await page.locator('#magicCardSeal').textContent()).trim().length > 0,
@@ -267,7 +302,34 @@ async function screenshot(page, name) {
         target.name + ': explore panel escapes viewport');
       assert(exploreMetrics.scrollWidth <= exploreMetrics.clientWidth + 1,
         target.name + ': horizontal overflow inside explore modal');
+      for(let tap=0;tap<5;tap++)await page.locator('#idolCheerButton').click();
+      assert((await page.locator('#idolCheerCount').textContent()).includes('5 / 5'),
+        target.name + ': Ai encore meter did not count five taps');
+      assert(await page.locator('#idolStage').evaluate(el => el.classList.contains('is-encore')),
+        target.name + ': Ai encore reward did not unlock');
+      assert(await page.locator('#idolLiveControls [role="progressbar"]').getAttribute('aria-valuenow') === '5',
+        target.name + ': Ai encore progress bar did not reach five');
       await screenshot(page, target.name + '-explore-idol-live-dark');
+
+      const currentWorld=await page.locator('[data-explore-tab].is-active').getAttribute('data-explore-tab');
+      await page.locator('#randomExploreButton').click();
+      await page.waitForTimeout(350);
+      const randomWorld=await page.locator('[data-explore-tab].is-active').getAttribute('data-explore-tab');
+      assert(randomWorld!==currentWorld,
+        target.name + ': random discovery did not change the active world');
+      const visiblePanel=page.locator('[data-experience-panel]:not([hidden])');
+      assert(await visiblePanel.count()===1,
+        target.name + ': random discovery did not leave exactly one world visible');
+      if(randomWorld==='bakery'){
+        assert(await page.locator('#teaPartyStage').evaluate(el=>el.classList.contains('is-table-set')),
+          target.name + ': random bakery scene did not set the table');
+      }else if(randomWorld==='sakura'){
+        assert(await page.locator('#magicCardButton').evaluate(el=>el.classList.contains('is-flipped')),
+          target.name + ': random Sakura scene did not reveal a card');
+      }else{
+        assert(await page.locator('#idolStage').evaluate(el=>el.classList.contains('is-live')),
+          target.name + ': random Ai scene did not start the concert');
+      }
       await page.locator('#funModal [data-close]').click();
 
       // Return to light mode and verify theme synchronization.
