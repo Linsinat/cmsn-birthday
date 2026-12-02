@@ -6,9 +6,9 @@
  <linearGradient id="cat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#f0dacd"/></linearGradient>
 </defs>
 <style>
- @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+ @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
  @keyframes blink{0%,45%,49%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
- .body{animation:bounce 3.5s ease-in-out infinite}
+ .body{animation:bounce 4.5s ease-in-out infinite}
  .lid{transform-origin:center;animation:blink 4.2s infinite}
  @media(prefers-reduced-motion:reduce){.body,.lid{animation:none!important}}
 </style>
