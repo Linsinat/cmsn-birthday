@@ -3372,7 +3372,86 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     }
     body.calm-mode .tea-party-stage.is-partying .tea-friend,
     body.calm-mode .idol-stage.is-live .idol-equalizer i{animation:none!important}
-  </style>
+  
+    /* Cascade fixes found in the first Android render. Legacy !important rules
+       were pinning the old white tea-stage and 53px dessert buttons. */
+    .tea-party-stage{
+      min-height:320px!important;
+      background:
+        radial-gradient(ellipse at 14% 16%,rgba(255,255,255,.82),transparent 27%),
+        radial-gradient(ellipse at 85% 20%,rgba(255,235,244,.88),transparent 29%),
+        linear-gradient(145deg,#fff2f7 0%,#f0ebfb 54%,#fff1e8 100%)!important;
+      border-color:#ead6e6!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 32px rgba(126,82,114,.09)!important;
+    }
+    .tea-party-stage .tea-party-sign,.tea-party-stage .tea-spark{display:block!important}
+    .tea-party-stage .tea-friend{
+      width:auto!important;max-width:none!important;bottom:34px!important;
+      filter:drop-shadow(0 6px 7px rgba(109,73,104,.13))!important;
+      animation:friendIdle 5.2s ease-in-out infinite!important;
+    }
+    .tea-party-stage .tea-friend img{width:100%!important;height:auto!important}
+    .tea-party-stage .tea-friend-sakura{left:4%!important;width:clamp(110px,14vw,150px)!important}
+    .tea-party-stage .tea-friend-pudding{left:27%!important;width:clamp(82px,10vw,108px)!important;bottom:27px!important}
+    .tea-party-stage .tea-friend-idol{left:auto!important;right:25%!important;width:clamp(102px,12.4vw,132px)!important}
+    .tea-party-stage .tea-friend-bunny{left:auto!important;right:4%!important;width:clamp(92px,11vw,120px)!important;bottom:27px!important}
+    .dessert-picks{
+      display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      gap:8px!important;width:100%!important;min-width:0
+    }
+    .dessert-picks .dessert-pick{
+      width:100%!important;min-width:0!important;max-width:none!important;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    html.dark-theme .tea-party-stage{
+      background:
+        radial-gradient(ellipse at 14% 16%,rgba(103,73,101,.45),transparent 27%),
+        radial-gradient(ellipse at 85% 20%,rgba(93,63,98,.42),transparent 29%),
+        linear-gradient(145deg,#302633 0%,#3d3047 54%,#342d43 100%)!important;
+      border-color:#60495f!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 32px rgba(0,0,0,.24)!important;
+    }
+    html.dark-theme .tea-party-stage:before{
+      background:linear-gradient(180deg,rgba(71,52,70,.72),rgba(48,39,57,.85))!important;
+      border-color:rgba(221,192,218,.12)!important;
+    }
+    html.dark-theme .tea-party-stage:after{background:rgba(0,0,0,.22)!important}
+    #galleryModal.is-empty .gallery-side-note{display:none}
+    #galleryModal.is-empty .gallery-tools .helper{display:none}
+    #galleryModal.is-empty .gallery-tools{justify-content:flex-end}
+    @media(max-width:760px){
+      .tea-party-stage{min-height:262px!important}
+      .tea-party-stage .tea-friend{bottom:38px!important}
+      .tea-party-stage .tea-friend-sakura{left:1%!important;width:clamp(78px,22vw,96px)!important}
+      .tea-party-stage .tea-friend-pudding{left:24%!important;width:clamp(60px,16vw,76px)!important;bottom:33px!important}
+      .tea-party-stage .tea-friend-idol{left:auto!important;right:21%!important;width:clamp(76px,20vw,92px)!important}
+      .tea-party-stage .tea-friend-bunny{left:auto!important;right:1%!important;width:clamp(67px,18vw,84px)!important;bottom:33px!important}
+      .dessert-picks{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+      .dessert-picks .dessert-pick{
+        width:100%!important;min-width:0!important;min-height:66px!important;
+        display:grid!important;grid-template-columns:26px minmax(0,1fr)!important;
+        grid-template-rows:auto auto!important;gap:1px 5px!important;
+        padding:7px 6px 6px 8px!important;text-align:left!important
+      }
+      .dessert-pick-emoji{grid-row:1/3!important;grid-column:1!important}
+      .dessert-pick>b{grid-column:2!important;align-self:end!important}
+      .dessert-pick>small{grid-column:2!important;align-self:start!important}
+      .album-modal .gallery-main{height:clamp(178px,29dvh,230px)!important}
+      .album-modal .gallery-under-image{min-height:52px!important}
+      .album-modal .thumb{height:60px!important}
+      .album-modal .gallery-tools{position:sticky;bottom:0;z-index:4;background:linear-gradient(180deg,rgba(255,253,250,0),rgba(255,253,250,.98) 24%);padding:12px 0 max(6px,env(safe-area-inset-bottom))!important}
+      html.dark-theme .album-modal .gallery-tools{background:linear-gradient(180deg,rgba(41,35,47,0),rgba(41,35,47,.98) 24%)}
+    }
+    @media(max-width:390px){
+      .tea-party-stage{min-height:246px!important}
+      .tea-party-stage .tea-friend-sakura{width:80px!important}
+      .tea-party-stage .tea-friend-pudding{width:60px!important}
+      .tea-party-stage .tea-friend-idol{width:75px!important}
+      .tea-party-stage .tea-friend-bunny{width:66px!important}
+      .album-modal .gallery-main{height:clamp(170px,27dvh,215px)!important}
+    }
+
+</style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -4008,12 +4087,15 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     }
     function openModal(id) {
       modals.forEach(modal=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});
-      $(id).classList.add('open');
-      $(id).setAttribute('aria-hidden','false');
+      const modal=$(id);
+      const panel=modal.querySelector('.panel');
+      if(panel) panel.scrollTop=0;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
       document.body.classList.add('locked');
       if (id === 'musicModal') { renderPlaylist(); updatePlayer(); }
-      const close = $(id).querySelector('.close');
-      if (close) close.focus();
+      const close = modal.querySelector('.close');
+      if (close) close.focus({preventScroll:true});
     }
     function closeModal() {
       modals.forEach(modal=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});
@@ -4121,6 +4203,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       thumbs.replaceChildren();
 
       const valid = Array.from({length:6},(_,i)=>i).filter(i=>currentImage(i));
+      $('galleryModal').classList.toggle('is-empty',valid.length===0);
       const count = valid.length;
       $('galleryCount').textContent = count + (count === 1 ? ' tấm ảnh' : ' tấm ảnh');
       $('gallerySideCount').textContent = count + ' / 6';
