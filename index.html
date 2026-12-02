@@ -4158,11 +4158,23 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       const image = document.createElement('img');
       image.src = src;
       image.alt = config.photoCaptions[activePhoto] || ('Kỷ niệm ' + (activePhoto+1));
+      image.className='gallery-photo';
+      image.decoding='async';
+      image.loading='eager';
       image.onerror = ()=>{
         main.replaceChildren();
-        const error = document.createElement('div');
-        error.className = 'gallery-empty';
-        error.textContent = 'Không thể tải ảnh này. Hãy kiểm tra lại đường dẫn ảnh nhé.';
+        const error=document.createElement('div');
+        error.className='gallery-failure';
+        const heading=document.createElement('b');
+        heading.textContent='Ảnh này chưa mở được.';
+        const detail=document.createElement('p');
+        detail.textContent='Đường dẫn ảnh có thể đã thay đổi. Cậu có thể cập nhật lại ảnh trong phần chỉnh sửa album.';
+        const edit=document.createElement('button');
+        edit.className='button button-main';
+        edit.type='button';
+        edit.textContent='Sửa ảnh này';
+        edit.addEventListener('click',()=>{closeModal();fillEditor();switchEditorTab('photos');openModal('editorModal')});
+        error.append(heading,detail,edit);
         main.append(error);
       };
       main.append(image);
@@ -4183,11 +4195,21 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
         btn.type = 'button';
         btn.setAttribute('aria-label','Mở ảnh ' + (position+1) + ': ' + (config.photoCaptions[photoIndex] || 'Kỷ niệm'));
         btn.setAttribute('aria-pressed',String(photoIndex===activePhoto));
+        if(photoIndex===activePhoto)btn.setAttribute('aria-current','true');
 
         const thumbImg = document.createElement('img');
         thumbImg.src = currentImage(photoIndex);
         thumbImg.alt = '';
         thumbImg.loading = 'lazy';
+        thumbImg.onerror=()=>{
+          thumbImg.hidden=true;
+          btn.classList.add('is-broken');
+          const fallback=document.createElement('span');
+          fallback.className='thumb-fallback';
+          fallback.textContent='✧';
+          fallback.setAttribute('aria-hidden','true');
+          btn.prepend(fallback);
+        };
 
         const info = document.createElement('span');
         info.className = 'thumb-info';
@@ -4864,7 +4886,34 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     }
     try { setTheme(localStorage.getItem('a-little-day-theme')==='dark'?'dark':'light'); } catch(error) { setTheme('light'); }
     $('themeToggle').addEventListener('click',()=>setTheme(document.body.classList.contains('dark-theme')?'light':'dark'));
-    $('openFun').addEventListener('click',()=>openModal('funModal'));
+    const exploreTabs=Array.from(document.querySelectorAll('[data-explore-tab]'));
+    const explorePanels=Array.from(document.querySelectorAll('[data-experience-panel]'));
+    function setExploreExperience(name,focusTab=false){
+      exploreTabs.forEach(tab=>{
+        const active=tab.dataset.exploreTab===name;
+        tab.classList.toggle('is-active',active);
+        tab.setAttribute('aria-selected',String(active));
+        tab.tabIndex=active?0:-1;
+        if(active && focusTab) tab.focus();
+      });
+      explorePanels.forEach(panel=>{
+        const active=panel.dataset.experiencePanel===name;
+        panel.hidden=!active;
+        panel.classList.toggle('is-active',active);
+      });
+    }
+    exploreTabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>setExploreExperience(tab.dataset.exploreTab));
+      tab.addEventListener('keydown',event=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const next=event.key==='Home'?0:event.key==='End'?exploreTabs.length-1:
+          (index+(event.key==='ArrowRight'?1:-1)+exploreTabs.length)%exploreTabs.length;
+        setExploreExperience(exploreTabs[next].dataset.exploreTab,true);
+      });
+    });
+    setExploreExperience('bakery');
+    $('openFun').addEventListener('click',()=>{setExploreExperience('bakery');openModal('funModal')});
     $('openLetter').addEventListener('click',()=>openModal('letterModal'));
     $('navLetter').addEventListener('click',()=>openModal('letterModal'));
     $('dockLetter').addEventListener('click',()=>openModal('letterModal'));
@@ -4990,30 +5039,41 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       {title:'THE HAPPY HEART',note:'Một trái tim vui vẻ xứng đáng nhận thật nhiều điều đẹp.'}
     ];
     let magicCardIndex = -1;
-    $('magicCardButton').addEventListener('click',()=>{
+    function revealMagicCard(){
       const card=$('magicCardButton');
       const flipped=!card.classList.contains('is-flipped');
       card.classList.toggle('is-flipped',flipped);
       card.setAttribute('aria-pressed',String(flipped));
-      magicCardIndex=(magicCardIndex+1)%magicCardNotes.length;
-      $('magicCardSeal').textContent=magicCardNotes[magicCardIndex].title;
-      $('magicCardNote').textContent=magicCardNotes[magicCardIndex].note;
-      if(!document.body.classList.contains('calm-mode')) burst(7);
-    });
+      $('magicCardReveal').innerHTML=flipped?'<span>✧</span> Đóng lá thẻ':'<span>✧</span> Mở lá thẻ phép thuật';
+      if(flipped){
+        magicCardIndex=(magicCardIndex+1)%magicCardNotes.length;
+        const note=magicCardNotes[magicCardIndex];
+        $('magicCardSeal').textContent=note.title;
+        $('magicCardBackText').textContent=note.note;
+        $('magicCardNote').textContent=note.note;
+        if(!document.body.classList.contains('calm-mode'))burst(9);
+      }
+    }
+    $('magicCardButton').addEventListener('click',revealMagicCard);
+    $('magicCardReveal').addEventListener('click',revealMagicCard);
+    let idolStageTimer=null;
     $('idolStageButton').addEventListener('click',()=>{
       const stage=$('idolStage');
       const active=!stage.classList.contains('is-live');
+      window.clearTimeout(idolStageTimer);
       stage.classList.toggle('is-live',active);
       $('idolStageButton').setAttribute('aria-pressed',String(active));
       $('idolStageCaption').textContent=active?'THE STAGE IS YOURS ✦':'ONE IN A MILLION ✦';
+      $('idolStageButton').innerHTML=active?'<span>★</span> Đang tỏa sáng! <span>★</span>':'<span>★</span> Bật đèn sân khấu <span>★</span>';
       if(active){
-        burst(24);
+        if(!document.body.classList.contains('calm-mode'))burst(16);
         notify('Sân khấu đã sáng lên — hôm nay cậu là ngôi sao! ✨');
-        window.setTimeout(()=>{
+        idolStageTimer=window.setTimeout(()=>{
           stage.classList.remove('is-live');
           $('idolStageButton').setAttribute('aria-pressed','false');
+          $('idolStageButton').innerHTML='<span>★</span> Bật đèn sân khấu <span>★</span>';
           $('idolStageCaption').textContent='ONE IN A MILLION ✦';
-        },2200);
+        },3900);
       }
     });
 
@@ -5043,12 +5103,30 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       if(!document.body.classList.contains('calm-mode'))burst(8);
       notify('Hội chibi mở tiệc rồi! Chọn một món ngọt nhé. 🍓');
     });
+    document.querySelectorAll('.tea-friend').forEach(friend=>{
+      friend.addEventListener('click',()=>{
+        document.querySelectorAll('.tea-friend').forEach(item=>item.classList.toggle('is-talking',item===friend));
+        $('sweetMood').textContent=friend.dataset.teaMessage || 'Một lời chúc bé xinh từ hội chibi!';
+        if(!document.body.classList.contains('calm-mode'))burst(3);
+      });
+    });
     document.querySelectorAll('.dessert-pick').forEach(button=>{
+      button.setAttribute('aria-pressed','false');
       button.addEventListener('click',()=>{
-        document.querySelectorAll('.dessert-pick').forEach(item=>item.classList.toggle('is-picked',item===button));
+        document.querySelectorAll('.dessert-pick').forEach(item=>{
+          const selected=item===button;
+          item.classList.toggle('is-picked',selected);
+          item.setAttribute('aria-pressed',String(selected));
+        });
+        $('dessertSelectedIcon').textContent=button.dataset.dessert || '✧';
+        $('dessertSelectedName').textContent=button.dataset.dessertLabel || 'Món ngọt đã chọn';
         $('sweetMood').textContent=button.dataset.message || 'Một món ngọt bé xinh dành riêng cho cậu!';
-        playTeaParty(1600);
-        if(!document.body.classList.contains('calm-mode'))burst(4);
+        const showcase=$('dessertShowcase');
+        showcase.classList.remove('is-served');
+        void showcase.offsetWidth;
+        showcase.classList.add('is-served');
+        playTeaParty(2500);
+        if(!document.body.classList.contains('calm-mode'))burst(5);
       });
     });
 
