@@ -2702,6 +2702,677 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
 
 </style>
 
+
+  <style id="album-explore-redesign-v11">
+    /* Album: one clear focal image, a compact filmstrip, no nested scrolling. */
+    .album-modal{align-items:center;padding:clamp(12px,3vw,28px)}
+    .album-modal .gallery-panel{
+      width:min(1000px,calc(100vw - 32px));max-width:1000px;
+      max-height:min(93dvh,940px);padding:clamp(20px,3vw,32px);
+      overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+      border:1px solid rgba(255,255,255,.82);border-radius:30px;
+      background:linear-gradient(145deg,#fffdfa 0%,#fff7f8 57%,#f8f5ff 100%);
+      box-shadow:0 28px 90px rgba(54,35,52,.22);
+    }
+    .album-modal .album-heading{align-items:center;gap:18px;padding-right:44px}
+    .album-heading-copy{min-width:0}
+    .album-modal .kicker{margin-bottom:9px;color:#b47a9b}
+    .album-modal .panel h2{margin:0 0 8px;font-size:clamp(27px,3.4vw,39px);line-height:1.12}
+    .album-modal .subcopy{max-width:58ch;font-size:12px;line-height:1.7}
+    .album-edition{
+      min-width:126px;align-items:center;justify-content:center;gap:4px;
+      padding:13px 14px;border:1px solid #ecdbe6;border-radius:19px;
+      background:linear-gradient(145deg,#fff,#fff3f8);color:#93657f;
+      box-shadow:0 8px 22px rgba(123,79,111,.07)
+    }
+    .album-count-mark{font-size:20px;color:#c48eaa}
+    .album-edition>span:nth-child(2){font:600 15px var(--serif);color:#775b72}
+    .album-edition small{font-size:7px;letter-spacing:.13em;color:#a78e9f}
+    .gallery-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:19px}
+    .gallery-showcase{display:grid;gap:0}
+    .gallery-main{
+      position:relative;width:100%;height:clamp(260px,48dvh,510px);min-height:0;
+      aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;
+      border:1px solid #eadde7;border-radius:23px;
+      background:
+        radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.94),transparent 61%),
+        linear-gradient(145deg,#f0edf2 0%,#f9edf1 55%,#eeeafa 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(97,65,89,.08)
+    }
+    .gallery-main:before{
+      content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.65);
+      border-radius:16px;pointer-events:none
+    }
+    .gallery-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;animation:galleryPhotoEnter .42s cubic-bezier(.2,.75,.25,1) both}
+    .gallery-main .gallery-empty{
+      position:absolute;inset:0;display:grid;place-items:center;padding:24px;
+      background:transparent;text-align:center
+    }
+    .gallery-empty-inner{max-width:330px;color:#715b6c}
+    .gallery-empty-mark{
+      width:72px;height:72px;margin:0 auto 14px;display:grid;place-items:center;
+      border:1px solid #e3bfd2;border-radius:24px;
+      background:linear-gradient(145deg,#fff8fc,#f2eafa);
+      color:#bd83a2;font-size:30px;box-shadow:0 12px 28px rgba(183,123,158,.12);
+      transform:rotate(-7deg)
+    }
+    .gallery-empty h3{margin:0 0 8px;color:#60495d;font:600 24px/1.2 var(--serif)}
+    .gallery-empty p{margin:0 auto 17px;max-width:34ch;color:#917d8d;font-size:11px;line-height:1.7}
+    .gallery-failure{position:relative;z-index:2;max-width:340px;padding:25px;text-align:center;color:#795d71}
+    .gallery-failure b{display:block;margin-bottom:7px;font:600 21px var(--serif)}
+    .gallery-failure p{margin:0 0 13px;font-size:11px;line-height:1.65;color:#9a8795}
+    .photo-index{position:absolute;z-index:2;left:19px;bottom:18px;padding:7px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(44,34,45,.66);color:#fff;font-size:8px;font-weight:900;letter-spacing:.14em;backdrop-filter:blur(8px)}
+    .gallery-under-image{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:66px;padding:11px 2px 7px}
+    .gallery-caption-wrap{min-width:0;flex:1}
+    .gallery-caption-label{display:block;margin-bottom:4px;color:#b1889f;font-size:7px;font-weight:900;letter-spacing:.16em}
+    .gallery-caption{margin:0;color:#665466;font:italic 17px/1.35 var(--serif);overflow-wrap:anywhere}
+    .gallery-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    .gallery-control{
+      width:40px;height:40px;border:1px solid #e8d8e3;border-radius:14px;
+      background:rgba(255,255,255,.9);color:#86647c;font-size:20px;line-height:1;
+      box-shadow:0 5px 14px rgba(106,75,99,.07);
+      transition:transform .2s,border-color .2s,background .2s
+    }
+    .gallery-control:not(:disabled):active{transform:scale(.92)}
+    .gallery-control:disabled{opacity:.35;cursor:not-allowed}
+    .gallery-position{min-width:48px;color:#9b8192;font-size:9px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+    .gallery-side{min-width:0;display:grid;gap:9px}
+    .gallery-side-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+    .gallery-side-heading>div{display:flex;flex-direction:column;gap:3px}
+    .gallery-side-heading b{color:#84657a;font-size:8px;letter-spacing:.14em}
+    .gallery-side-heading span{color:#ad9ba8;font-size:9px}
+    .gallery-side-heading small{color:#a17e94;font-size:9px;font-weight:900;font-variant-numeric:tabular-nums}
+    .thumb-list{
+      display:flex;gap:10px;min-width:0;overflow-x:auto;overflow-y:hidden;
+      padding:2px 1px 9px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+      scrollbar-width:thin;scrollbar-color:#d8bbcc transparent
+    }
+    .thumb{
+      position:relative;flex:0 0 105px;width:105px;height:82px;min-width:0;
+      overflow:hidden;padding:0;border:1px solid #e8d8e2;border-radius:14px;
+      background:#f5edf2;scroll-snap-align:start;
+      transition:transform .2s,border-color .2s,box-shadow .2s
+    }
+    .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+    .thumb.active{border:2px solid #bc83a3;box-shadow:0 0 0 3px rgba(188,131,163,.15),0 7px 18px rgba(121,77,111,.13)}
+    .thumb:active{transform:scale(.96)}
+    .thumb-info{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:5px;padding:6px 7px;background:linear-gradient(transparent,rgba(36,25,37,.76));color:#fff;text-align:left}
+    .thumb-number{font-size:8px;font-weight:900}
+    .thumb-caption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px}
+    .thumb-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#a77f99;font-size:18px}
+    .gallery-side-note{margin:0;color:#a38f9d;font-size:9px;line-height:1.5}
+    .gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding-top:13px;border-top:1px solid #eadde7}
+    .gallery-tools .helper{max-width:600px;color:#978793;font-size:9px;line-height:1.55}
+    .gallery-tools .button{min-height:42px;padding:0 16px;border-radius:13px;white-space:nowrap}
+    .gallery-modal .close{right:17px;top:16px}
+
+    /* Explore: switch between three small experiences instead of scrolling one long wall. */
+    .fun-modal{padding:clamp(12px,3vw,26px)}
+    .fun-modal .fun-panel{
+      width:min(1000px,calc(100vw - 32px));max-width:1000px;
+      max-height:min(94dvh,960px);padding:clamp(19px,3vw,30px);
+      border:1px solid rgba(255,255,255,.84);border-radius:30px;
+      background:linear-gradient(145deg,#fffdfa 0%,#fff7fa 54%,#f6f3ff 100%);
+      box-shadow:0 28px 90px rgba(54,35,52,.22)
+    }
+    .fun-modal-heading{margin-bottom:17px;padding-right:42px}
+    .fun-modal-heading .kicker{margin-bottom:8px}
+    .fun-modal-heading h2{font-size:clamp(27px,3.4vw,37px)}
+    .fun-modal-heading .subcopy{max-width:60ch}
+    .explore-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 16px}
+    .explore-tab{
+      position:relative;min-width:0;min-height:68px;display:flex;align-items:center;gap:10px;
+      padding:10px 12px;border:1px solid #eadde8;border-radius:17px;
+      background:rgba(255,255,255,.72);color:#816a7c;text-align:left;
+      transition:transform .2s,border-color .2s,background .2s,box-shadow .2s
+    }
+    .explore-tab:active{transform:scale(.98)}
+    .explore-tab.is-active{
+      border-color:#c999b4;background:linear-gradient(135deg,#fff8fc,#f6effa);
+      box-shadow:0 7px 20px rgba(154,103,139,.12),inset 0 0 0 1px rgba(255,255,255,.7)
+    }
+    .explore-tab-icon{
+      width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;
+      border:1px solid #efdae8;border-radius:13px;background:#fff2f8;color:#bb7fa2;font-size:19px
+    }
+    .explore-tab:nth-child(2) .explore-tab-icon{background:#f5efff;border-color:#e6d8f1;color:#a58ac0}
+    .explore-tab:nth-child(3) .explore-tab-icon{background:#f2efff;border-color:#e1daf7;color:#927cb8}
+    .explore-tab-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+    .explore-tab-copy b{color:#694f67;font:600 13px var(--serif)}
+    .explore-tab-copy small{color:#a18e9d;font-size:8px;line-height:1.35}
+    .explore-tab-arrow{margin-left:auto;color:#c08aa8;font-size:13px;opacity:.55}
+    .explore-tab.is-active .explore-tab-arrow{opacity:1}
+    .explore-scenes{min-width:0}
+    .explore-panel[hidden]{display:none!important}
+    .explore-panel{animation:experienceEnter .34s cubic-bezier(.2,.72,.2,1) both}
+    .experience-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 13px}
+    .experience-heading h3{margin:5px 0 5px;color:#60485f;font:600 clamp(21px,2.8vw,29px)/1.15 var(--serif);letter-spacing:-.025em}
+    .experience-heading .section-label{margin:0;color:#b27f9d;font-size:7px;font-weight:900;letter-spacing:.16em}
+    .experience-heading .park-subtitle{margin:0;color:#9a8898;font-size:10px;line-height:1.55}
+    .park-head-stamp{padding:7px 10px;border:1px dashed #dfbfd2;border-radius:999px;background:#fff8fb;color:#b57a9b;font-size:7px;font-weight:900;letter-spacing:.12em;white-space:nowrap;transform:rotate(2deg)}
+
+    /* Bakery scene: characters on a proper little stage, treats with a clear selected state. */
+    .tea-party-stage{
+      position:relative;isolation:isolate;min-height:320px;overflow:hidden;
+      border:1px solid #ead6e6;border-radius:23px;
+      background:
+        radial-gradient(ellipse at 14% 16%,rgba(255,255,255,.82),transparent 27%),
+        radial-gradient(ellipse at 85% 20%,rgba(255,235,244,.88),transparent 29%),
+        linear-gradient(145deg,#fff2f7 0%,#f0ebfb 54%,#fff1e8 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 32px rgba(126,82,114,.09)
+    }
+    .tea-party-stage:before{
+      content:"";position:absolute;z-index:0;left:-3%;right:-3%;bottom:-30px;height:112px;
+      border-radius:50% 50% 0 0/25% 25% 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,231,242,.78));
+      border-top:1px solid rgba(255,255,255,.84)
+    }
+    .tea-party-stage:after{
+      content:"";position:absolute;z-index:0;left:15%;right:15%;bottom:22px;height:16px;
+      border-radius:50%;background:rgba(133,98,131,.12);transform:scaleX(.9)
+    }
+    .tea-party-sign{
+      position:absolute;z-index:4;top:15px;left:50%;transform:translateX(-50%);
+      padding:7px 13px;border:1px solid rgba(228,205,225,.9);border-radius:999px;
+      background:rgba(255,252,255,.76);color:#a27d9d;font-size:7px;font-weight:900;
+      letter-spacing:.16em;white-space:nowrap
+    }
+    .tea-party-sign span{margin-left:5px;color:#d2a45b}
+    .tea-stage-light{position:absolute;z-index:0;top:-20%;width:110px;height:130%;
+      background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0));
+      transform-origin:top center;pointer-events:none}
+    .tea-stage-light.light-a{left:16%;transform:rotate(24deg)}
+    .tea-stage-light.light-b{right:15%;transform:rotate(-24deg)}
+    .tea-stage-floor{position:absolute;z-index:1;left:8%;right:8%;bottom:18px;height:52px;border:1px solid rgba(255,255,255,.6);
+      border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.65),rgba(243,222,237,.12) 72%,transparent 74%)}
+    .tea-spark{position:absolute;z-index:3;color:#d4aa63;font-size:20px;pointer-events:none;animation:softSparkle 3.8s ease-in-out infinite}
+    .tea-spark-a{left:20%;top:26%}.tea-spark-b{right:22%;top:27%;animation-delay:-1.6s}.tea-spark-c{right:8%;top:49%;color:#d38eb0;animation-delay:-2.4s}
+    .tea-friend{
+      position:absolute;z-index:3;bottom:34px;display:flex;align-items:center;justify-content:center;
+      padding:0;border:0;background:transparent;transform-origin:50% 100%;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation
+    }
+    .tea-friend img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none}
+    .tea-friend-sakura{left:4%;width:clamp(118px,14vw,156px);animation:friendIdle 5.2s ease-in-out infinite}
+    .tea-friend-pudding{left:27%;width:clamp(88px,10vw,112px);bottom:27px;animation:friendIdle 5.8s -1.2s ease-in-out infinite}
+    .tea-friend-idol{right:25%;width:clamp(111px,12.4vw,139px);animation:friendIdle 5.4s -2.1s ease-in-out infinite}
+    .tea-friend-bunny{right:4%;width:clamp(98px,11vw,124px);bottom:27px;animation:friendIdle 6s -2.8s ease-in-out infinite}
+    .tea-speech{
+      position:absolute;left:50%;top:-39px;width:max-content;max-width:170px;
+      padding:7px 10px;border:1px solid #e9d3e4;border-radius:12px 12px 12px 4px;
+      background:rgba(255,253,255,.97);color:#8e6e87;font:600 9px/1.4 var(--sans);
+      text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,7px) scale(.96);
+      transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none;
+      box-shadow:0 7px 19px rgba(112,78,108,.1)
+    }
+    .tea-friend.is-talking .tea-speech,.tea-friend:focus-visible .tea-speech{
+      opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)
+    }
+    .tea-friend:focus-visible{outline:2px solid #c48aac;outline-offset:4px;border-radius:20px}
+    .tea-party-button{
+      position:absolute;z-index:5;left:50%;bottom:11px;transform:translateX(-50%);
+      min-height:39px;padding:0 18px;border:1px solid #d9b2cd;border-radius:999px;
+      background:rgba(255,251,254,.97);color:#956a87;font-size:9px;font-weight:900;
+      letter-spacing:.025em;white-space:nowrap;box-shadow:0 7px 18px rgba(130,84,119,.13);
+      transition:transform .2s,background .2s,border-color .2s
+    }
+    .tea-party-button:active{transform:translateX(-50%) scale(.96)}
+    .tea-party-button span{color:#d0a45e}
+    .tea-party-stage.is-partying .tea-friend{animation:friendCelebrate .78s cubic-bezier(.2,.72,.22,1) 3}
+    .tea-party-stage.is-partying .tea-stage-light{animation:teaLightPulse 1.2s ease-in-out 2 alternate}
+    .tea-party-stage.is-partying .tea-spark{animation:softSparkle .7s ease-in-out 4;color:#e1ad55}
+
+    .dessert-play{
+      display:grid;grid-template-columns:minmax(145px,.7fr) minmax(0,1.65fr);gap:15px;
+      margin-top:13px;padding:14px;border:1px solid #eadde8;border-radius:21px;
+      background:linear-gradient(115deg,#fffaf6,#fff4f8 56%,#f5f1fc);
+      box-shadow:0 9px 24px rgba(111,77,95,.05)
+    }
+    .dessert-showcase{
+      min-width:0;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:12px;border:1px dashed #e3c8d9;border-radius:17px;
+      background:rgba(255,255,255,.64);text-align:center
+    }
+    .dessert-plate{
+      position:relative;width:78px;height:65px;margin-bottom:8px;display:grid;place-items:center;
+      border:1px solid rgba(221,193,215,.85);border-radius:50%;
+      background:radial-gradient(ellipse,#fff 0 46%,#f4eaf2 48% 59%,#fff 61%);
+      box-shadow:0 6px 14px rgba(113,79,109,.09)
+    }
+    .dessert-plate>span{font-size:34px;line-height:1}
+    .dessert-plate>i{position:absolute;right:2px;top:-5px;color:#c68ca9;font-size:15px;font-style:normal}
+    .dessert-showcase-label{color:#b18aa2;font-size:6px;font-weight:900;letter-spacing:.16em}
+    .dessert-showcase>b{margin-top:4px;color:#785c73;font:600 14px var(--serif)}
+    .dessert-showcase>small{margin-top:3px;color:#a28d9d;font-size:8px;line-height:1.4}
+    .dessert-showcase.is-served .dessert-plate{animation:plateServe .58s cubic-bezier(.2,.8,.2,1)}
+    .dessert-showcase.is-served .dessert-plate>span{animation:treatBounce .68s cubic-bezier(.2,.8,.2,1)}
+    .dessert-menu{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+    .dessert-menu-heading{display:flex;flex-direction:column;gap:4px}
+    .dessert-eyebrow{color:#bd88a2;font-size:7px;font-weight:900;letter-spacing:.17em}
+    .dessert-menu-heading>b{color:#745a70;font:600 16px/1.3 var(--serif)}
+    .dessert-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .dessert-pick{
+      position:relative;min-width:0;min-height:107px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+      padding:10px 6px 9px;border:1px solid #eadce7;border-radius:15px;
+      background:rgba(255,255,255,.78);color:#937b90;text-align:center;overflow:hidden;
+      transition:transform .2s,border-color .2s,background .2s,box-shadow .2s
+    }
+    .dessert-pick:active{transform:scale(.96)}
+    .dessert-pick-number{position:absolute;left:8px;top:7px;color:#c2a6b9;font-size:6px;font-weight:900;letter-spacing:.08em}
+    .dessert-pick-emoji{font-size:28px;line-height:1.1;transform-origin:50% 80%}
+    .dessert-pick>b{color:#785f76;font:600 11px var(--serif)}
+    .dessert-pick>small{color:#b29cab;font-size:7px}
+    .dessert-pick-check{position:absolute;right:6px;top:5px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#bb87a5;color:#fff;font-size:10px;opacity:0;transform:scale(.55);transition:opacity .18s,transform .18s}
+    .dessert-pick.is-picked{
+      border-color:#c08aaa;background:linear-gradient(145deg,#fff7fb,#f8eff8);
+      box-shadow:0 0 0 3px rgba(192,138,170,.12),0 8px 18px rgba(144,95,129,.1)
+    }
+    .dessert-pick.is-picked .dessert-pick-check{opacity:1;transform:scale(1)}
+    .dessert-pick.is-picked .dessert-pick-emoji{animation:treatBounce .55s cubic-bezier(.2,.8,.2,1)}
+    .sweet-mood{min-height:28px;margin:0;color:#9c8294;font-size:9px;line-height:1.55}
+
+    /* Sakura card reveal: a larger collectible card and an explicit, readable wish. */
+    .sakura-feature{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(240px,.92fr);gap:16px;align-items:stretch}
+    .sakura-card-stage{
+      position:relative;min-height:390px;overflow:hidden;border:1px solid #e5d9f0;border-radius:24px;
+      background:
+        radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.92),transparent 46%),
+        radial-gradient(ellipse at 10% 12%,rgba(244,220,244,.8),transparent 30%),
+        linear-gradient(145deg,#f7effb 0%,#eee9fb 52%,#fff1f7 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(104,78,134,.09)
+    }
+    .magic-aura{position:absolute;left:50%;top:50%;width:260px;height:260px;border:1px solid rgba(196,158,211,.3);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 18px rgba(255,255,255,.15),0 0 0 42px rgba(199,169,220,.08)}
+    .fan-card{width:172px;height:246px;border:1px solid #d8c8e9;border-radius:19px;background:linear-gradient(145deg,#fff,#f2e9fc);box-shadow:0 15px 32px rgba(115,83,133,.13)}
+    .fan-card-back{transform:translate(27px,4px) rotate(12deg);opacity:.66}
+    .fan-card-mid{transform:translate(-25px,2px) rotate(-11deg);opacity:.82}
+    .magic-flip{z-index:3;width:196px;height:280px;border-radius:20px;filter:none}
+    .magic-card-inner{transition:transform .72s cubic-bezier(.18,.76,.2,1)}
+    .magic-card-face{border:1px solid #d6c3e6;border-radius:19px;background:linear-gradient(145deg,#fffaff,#f0e8fb 56%,#fff0f7);box-shadow:0 18px 42px rgba(104,78,134,.16)}
+    .magic-card-face:before{inset:9px;border:1px solid rgba(197,164,214,.62);border-radius:13px}
+    .magic-card-front{padding:17px 13px 13px}
+    .magic-card-topline{position:absolute;top:18px;color:#9f83b8;font-size:6px;font-weight:900;letter-spacing:.16em}
+    .magic-card-front img{width:150px;height:194px;object-fit:contain}
+    .magic-card-stamp{right:17px;top:17px;font-size:18px}
+    .magic-card-front small{margin-top:-1px;color:#9e80b2;font-size:7px}
+    .magic-card-back{padding:22px;color:#8d70a6}
+    .magic-card-back b{font-size:10px;letter-spacing:.15em}
+    .magic-card-back small{max-width:150px;color:#927ea0;font:italic 12px/1.5 var(--serif)}
+    .back-spark{font-size:26px}
+    .back-flower{margin:16px 0;font-size:58px}
+    .magic-card-back-mark{position:absolute;bottom:20px;color:#b48ebd;font-size:7px;font-weight:900;letter-spacing:.15em}
+    .magic-stage-caption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#a58ab1;font-size:7px;font-weight:900;letter-spacing:.15em;white-space:nowrap}
+    .magic-orbit{font-size:22px;color:#c095bc}
+    .magic-orbit-a{top:17%;right:14%}.magic-orbit-b{left:13%;bottom:21%}.magic-orbit-c{right:20%;bottom:31%;animation-delay:-2s}
+    .sakura-copy{
+      min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+      padding:clamp(17px,2.5vw,26px);border:1px solid #e8ddeb;border-radius:23px;
+      background:linear-gradient(145deg,#fffdfd,#fbf6ff 60%,#fff6fa)
+    }
+    .sakura-copy .world-kicker{margin-bottom:13px;color:#a681b6;font-size:8px}
+    .sakura-copy h4{margin:0 0 9px;color:#674e71;font:600 clamp(23px,2.6vw,31px)/1.15 var(--serif)}
+    .sakura-copy .world-description{color:#98899b;font-size:11px;line-height:1.75}
+    .sakura-card-collection{display:flex;gap:8px;margin:17px 0}
+    .sakura-card-collection span{width:34px;height:42px;display:grid;place-items:center;border:1px solid #e2d1ec;border-radius:9px;background:linear-gradient(145deg,#fff,#f0e8fb);color:#b18cba;font-size:16px;box-shadow:0 5px 12px rgba(123,91,140,.08)}
+    .sakura-card-collection span:nth-child(2){transform:rotate(5deg);color:#d4a1b5}
+    .sakura-card-collection span:nth-child(3){transform:rotate(-5deg);color:#b9a4d7}
+    .sakura-card-collection span:nth-child(4){color:#c795b3}
+    .sakura-note-card{width:100%;margin:0 0 15px;padding:13px 14px;border-left:3px solid #c39cc8;border-radius:0 13px 13px 0;background:#f4eff8}
+    .sakura-note-card>span{display:block;margin-bottom:6px;color:#ad8ab5;font-size:6px;font-weight:900;letter-spacing:.16em}
+    .sakura-note-card .magic-card-note{position:static;margin:0;color:#806b88;font:italic 14px/1.55 var(--serif);text-align:left}
+    .sakura-reveal-button{min-height:43px;border-radius:13px}
+    .sakura-hint{margin-top:8px;color:#ad9aac;font-size:8px}
+
+    /* Ai's stage: light trusses, a full-size mascot and a controlled live animation. */
+    .idol-experience-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:15px;align-items:stretch}
+    .idol-copy-card{
+      display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(17px,2.5vw,25px);
+      border:1px solid #e6dcf2;border-radius:23px;background:linear-gradient(145deg,#fffdfd,#f8f3ff 58%,#fff3f8)
+    }
+    .idol-copy-card .world-kicker{margin-bottom:13px;color:#9580bc;font-size:8px}
+    .idol-copy-card h4{margin:0 0 10px;color:#5e527e;font:600 clamp(24px,2.7vw,32px)/1.12 var(--serif)}
+    .idol-copy-card>p:not(.world-kicker){margin:0;color:#968a9f;font-size:11px;line-height:1.75}
+    .idol-signature{display:flex;align-items:center;gap:10px;margin-top:18px}
+    .idol-signature-star{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e3d6f3;border-radius:12px;background:#f3eeff;color:#aa92d0;font-size:17px}
+    .idol-signature>span:last-child{display:flex;flex-direction:column;gap:3px}
+    .idol-signature b{color:#6d5a83;font:600 13px var(--serif)}
+    .idol-signature small{color:#a596aa;font-size:8px}
+    .idol-stage-stats{display:flex;gap:8px;margin-top:20px}
+    .idol-stage-stats span{flex:1;display:flex;flex-direction:column;gap:3px;padding:9px 7px;border:1px solid #e9e1f0;border-radius:12px;background:rgba(255,255,255,.58)}
+    .idol-stage-stats b{color:#a187bb;font:600 17px var(--serif)}
+    .idol-stage-stats small{color:#b3a3b8;font-size:6px;font-weight:900;letter-spacing:.1em}
+    .idol-stage{
+      position:relative;isolation:isolate;min-width:0;min-height:360px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;border:1px solid #dcd4ef;border-radius:24px;
+      background:
+        radial-gradient(ellipse at 50% 72%,rgba(230,196,245,.92),transparent 57%),
+        radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.86),transparent 27%),
+        linear-gradient(155deg,#e9e4fb 0%,#f8e9f7 53%,#eee8ff 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 15px 35px rgba(87,72,128,.11)
+    }
+    .idol-stage:before{content:"";position:absolute;z-index:0;left:-10%;right:-10%;bottom:24px;height:83px;border-radius:50%;border:1px solid rgba(255,255,255,.72);background:radial-gradient(ellipse,rgba(255,255,255,.66),rgba(224,211,244,.15) 65%,transparent 68%)}
+    .idol-stage:after{
+      content:"";position:absolute;z-index:1;inset:-20% -60%;pointer-events:none;
+      background:linear-gradient(105deg,transparent 43%,rgba(255,255,255,.0) 47%,rgba(255,255,255,.72) 50%,rgba(255,255,255,0) 54%,transparent 58%);
+      transform:translate3d(-65%,0,0) rotate(-10deg);opacity:0
+    }
+    .idol-stage-grid{position:absolute;z-index:0;inset:0;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(transparent,#000 34%,#000 90%)}
+    .idol-beam{position:absolute;z-index:1;top:-15%;width:28%;height:120%;transform-origin:top center;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(228,198,244,.02));opacity:.72}
+    .beam-left{left:16%;transform:rotate(23deg)}.beam-right{right:16%;transform:rotate(-23deg)}
+    .idol-stage-chibi{position:relative;z-index:3;width:clamp(175px,22vw,236px);max-height:270px;height:auto;object-fit:contain;transform-origin:50% 88%;animation:aiIdle 5.2s ease-in-out infinite}
+    .idol-mic-charm{position:absolute;z-index:4;right:8%;bottom:52px;width:clamp(70px,9vw,102px);height:auto;object-fit:contain;animation:micCharmIdle 5.6s ease-in-out infinite}
+    .idol-stage-star{position:absolute;z-index:3;color:#c69bd0;font-size:23px;animation:softSparkle 3.7s ease-in-out infinite}
+    .star-left{left:13%;top:25%}.star-right{right:13%;top:29%;animation-delay:-1.4s}.star-top{left:49%;top:16%;font-size:16px;animation-delay:-2s}
+    .idol-stage-caption{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);padding:7px 11px;border:1px solid rgba(213,194,231,.86);border-radius:999px;background:rgba(255,255,255,.72);color:#9981b5;font-size:7px;font-weight:900;letter-spacing:.16em;white-space:nowrap}
+    .idol-stage-floor-label{position:absolute;z-index:3;bottom:66px;color:#a891bd;font-size:6px;font-weight:900;letter-spacing:.2em}
+    .idol-equalizer{position:absolute;z-index:4;left:50%;bottom:54px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;height:18px;opacity:.7}
+    .idol-equalizer i{width:3px;height:7px;border-radius:99px;background:#b69bcc;transform:scaleY(.55);transform-origin:center}
+    .idol-stage-button{
+      position:absolute;z-index:6;left:50%;bottom:12px;transform:translateX(-50%);
+      min-height:39px;padding:0 17px;border:1px solid #cfc0e4;border-radius:999px;
+      background:rgba(255,255,255,.94);color:#806d9e;font-size:8px;font-weight:900;
+      letter-spacing:.06em;white-space:nowrap;box-shadow:0 7px 18px rgba(100,79,138,.14);
+      transition:transform .2s,background .2s,border-color .2s
+    }
+    .idol-stage-button:active{transform:translateX(-50%) scale(.96)}
+    .idol-stage-button span{color:#c3a05b}
+    .idol-closing-line{display:flex;justify-content:center;align-items:center;gap:8px;margin:13px 0 0;color:#a18da5;font:italic 12px var(--serif)}
+    .idol-closing-line span{color:#c49ac8}
+    .idol-stage.is-live{
+      background:
+        radial-gradient(ellipse at 50% 66%,rgba(255,221,240,.98),transparent 58%),
+        radial-gradient(ellipse at 18% 9%,rgba(255,255,255,.92),transparent 29%),
+        linear-gradient(155deg,#e4daf9,#fae5f3 53%,#e9e0fb);
+      border-color:#d2a4d7
+    }
+    .idol-stage.is-live:after{opacity:1;animation:idolLightSweep 1.05s cubic-bezier(.2,.65,.2,1) 2}
+    .idol-stage.is-live .idol-stage-chibi{animation:aiCheer .72s cubic-bezier(.2,.78,.2,1) 3}
+    .idol-stage.is-live .idol-stage-star{color:#e6b85e;animation:softSparkle .55s ease-in-out 5}
+    .idol-stage.is-live .idol-beam{opacity:1;animation:beamPulse .8s ease-in-out 3 alternate}
+    .idol-stage.is-live .idol-equalizer i{animation:equalizerPulse .48s ease-in-out infinite alternate}
+    .idol-stage.is-live .idol-stage-button{background:#fff2fa;border-color:#d4a9cc}
+
+    /* Dark theme: explicitly theme each nested surface, including the empty album. */
+    html.dark-theme .album-modal .gallery-panel,html.dark-theme .fun-modal .fun-panel{
+      background:linear-gradient(145deg,#29232f 0%,#302631 58%,#29283a 100%);
+      border-color:#554458;color:#efe3ed;box-shadow:0 28px 90px rgba(0,0,0,.48)
+    }
+    html.dark-theme .album-modal .panel h2,html.dark-theme .fun-modal .panel h2{color:#f1e4ee}
+    html.dark-theme .album-modal .subcopy,html.dark-theme .fun-modal .subcopy{color:#c4b2c2}
+    html.dark-theme .album-edition{background:linear-gradient(145deg,#403143,#352b3b);border-color:#644d63}
+    html.dark-theme .album-edition>span:nth-child(2){color:#f0dce9}
+    html.dark-theme .album-edition small{color:#c0a9bb}
+    html.dark-theme .gallery-main{
+      background:radial-gradient(ellipse at 50% 38%,rgba(85,67,89,.7),transparent 61%),linear-gradient(145deg,#302936,#3b2e3d 55%,#302e43);
+      border-color:#5a465b;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 34px rgba(0,0,0,.25)
+    }
+    html.dark-theme .gallery-main:before{border-color:rgba(231,207,228,.09)}
+    html.dark-theme .gallery-empty-inner{color:#eddfeb}
+    html.dark-theme .gallery-empty-mark{background:linear-gradient(145deg,#493647,#3a3047);border-color:#815e7b;color:#f0bcd5}
+    html.dark-theme .gallery-empty h3{color:#f2e5ef}
+    html.dark-theme .gallery-empty p,html.dark-theme .gallery-failure p{color:#c3b0c1}
+    html.dark-theme .gallery-failure{color:#f0dfe9}
+    html.dark-theme .gallery-caption{color:#eddfeb}
+    html.dark-theme .gallery-caption-label{color:#d4a5c1}
+    html.dark-theme .gallery-position,html.dark-theme .gallery-side-heading span,html.dark-theme .gallery-side-note{color:#bca9bb}
+    html.dark-theme .gallery-side-heading b{color:#e4c7da}
+    html.dark-theme .gallery-control{background:#403342;border-color:#654f65;color:#f0dce8}
+    html.dark-theme .thumb{background:#3d303e;border-color:#60495f}
+    html.dark-theme .thumb.active{border-color:#c18dad;box-shadow:0 0 0 3px rgba(193,141,173,.15)}
+    html.dark-theme .gallery-tools{border-color:#574458}
+    html.dark-theme .gallery-tools .helper{color:#bcaabb}
+    html.dark-theme .explore-tab{background:#342b39;border-color:#574459;color:#dac9db}
+    html.dark-theme .explore-tab.is-active{background:linear-gradient(135deg,#483346,#3d3049);border-color:#936c8d;box-shadow:0 7px 20px rgba(0,0,0,.2)}
+    html.dark-theme .explore-tab-copy b{color:#f0e0ed}
+    html.dark-theme .explore-tab-copy small{color:#bda9bd}
+    html.dark-theme .explore-tab-icon{background:#493544;border-color:#76556f;color:#e8b8d0}
+    html.dark-theme .explore-tab:nth-child(2) .explore-tab-icon{background:#44364d;border-color:#725c80;color:#d7c0ef}
+    html.dark-theme .explore-tab:nth-child(3) .explore-tab-icon{background:#3f3851;border-color:#685c84;color:#d1c3f2}
+    html.dark-theme .experience-heading h3{color:#f2e2ee}
+    html.dark-theme .experience-heading .section-label{color:#d5a7c1}
+    html.dark-theme .experience-heading .park-subtitle{color:#c0adbf}
+    html.dark-theme .park-head-stamp{background:#433344;border-color:#765570;color:#edc4db}
+    html.dark-theme .tea-party-stage{
+      border-color:#60495f;
+      background:radial-gradient(ellipse at 14% 16%,rgba(93,69,91,.5),transparent 27%),radial-gradient(ellipse at 85% 20%,rgba(93,64,94,.42),transparent 29%),linear-gradient(145deg,#302633,#3c3046 54%,#342e43)
+    }
+    html.dark-theme .tea-party-stage:before{background:linear-gradient(180deg,rgba(71,52,70,.72),rgba(48,39,57,.85));border-color:rgba(221,192,218,.12)}
+    html.dark-theme .tea-party-stage:after{background:rgba(0,0,0,.22)}
+    html.dark-theme .tea-party-sign{background:rgba(54,42,60,.9);border-color:#765775;color:#e8cbdf}
+    html.dark-theme .tea-stage-light{opacity:.35}
+    html.dark-theme .tea-stage-floor{border-color:rgba(235,213,234,.16);background:radial-gradient(ellipse,rgba(190,153,194,.2),rgba(76,58,85,.08) 72%,transparent 74%)}
+    html.dark-theme .tea-speech{background:#49394b;border-color:#7b5c78;color:#f0ddea}
+    html.dark-theme .tea-party-button{background:#4a384b;border-color:#805f7a;color:#f1dce9}
+    html.dark-theme .dessert-play{background:linear-gradient(115deg,#302733,#3b2e3d 56%,#302e43);border-color:#604c62}
+    html.dark-theme .dessert-showcase{background:rgba(27,22,31,.35);border-color:#6b526b}
+    html.dark-theme .dessert-plate{background:radial-gradient(ellipse,#eee2eb 0 46%,#57445b 48% 59%,#3c3044 61%);border-color:#735b73}
+    html.dark-theme .dessert-showcase-label{color:#d1a9c3}
+    html.dark-theme .dessert-showcase>b,html.dark-theme .dessert-menu-heading>b{color:#f1dfeb}
+    html.dark-theme .dessert-showcase>small,html.dark-theme .sweet-mood{color:#c1aec2}
+    html.dark-theme .dessert-eyebrow{color:#d2a4c1}
+    html.dark-theme .dessert-pick{background:#3e3142;border-color:#66506a;color:#decadd}
+    html.dark-theme .dessert-pick>b{color:#f0dce9}
+    html.dark-theme .dessert-pick>small,html.dark-theme .dessert-pick-number{color:#c0a9c5}
+    html.dark-theme .dessert-pick.is-picked{background:linear-gradient(145deg,#4e394c,#42354e);border-color:#bd8eaf;box-shadow:0 0 0 3px rgba(189,142,175,.12)}
+    html.dark-theme .sakura-card-stage{background:radial-gradient(ellipse at 50% 46%,rgba(85,66,94,.86),transparent 46%),radial-gradient(ellipse at 10% 12%,rgba(96,66,104,.45),transparent 30%),linear-gradient(145deg,#33283d,#373047 52%,#3d2c40)}
+    html.dark-theme .magic-aura{border-color:rgba(219,182,225,.22);box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 42px rgba(199,169,220,.035)}
+    html.dark-theme .fan-card{background:linear-gradient(145deg,#49384f,#392f4b);border-color:#735d83}
+    html.dark-theme .magic-card-face{background:linear-gradient(145deg,#49394f,#372e49 56%,#4b3345);border-color:#83688f}
+    html.dark-theme .magic-card-face:before{border-color:rgba(226,197,231,.28)}
+    html.dark-theme .magic-card-topline,html.dark-theme .magic-card-front small,html.dark-theme .magic-stage-caption{color:#d5b3df}
+    html.dark-theme .magic-card-back,html.dark-theme .magic-card-back small{color:#eddaef}
+    html.dark-theme .magic-card-back-mark{color:#d7b2dc}
+    html.dark-theme .magic-orbit{color:#e0b7d4}
+    html.dark-theme .sakura-copy{background:linear-gradient(145deg,#332a3b,#3b3049 60%,#3b2e3d);border-color:#65516d}
+    html.dark-theme .sakura-copy h4{color:#f0e1f0}
+    html.dark-theme .sakura-copy .world-description{color:#c7b4ca}
+    html.dark-theme .sakura-card-collection span{background:#493a50;border-color:#725a7a;color:#e3c4ea}
+    html.dark-theme .sakura-note-card{background:#423447;border-left-color:#bd94c5}
+    html.dark-theme .sakura-note-card>span{color:#d1a9d5}
+    html.dark-theme .sakura-note-card .magic-card-note{color:#ecdbea}
+    html.dark-theme .sakura-hint{color:#c0aec0}
+    html.dark-theme .idol-copy-card{background:linear-gradient(145deg,#342d43,#3c304b 58%,#443044);border-color:#625272}
+    html.dark-theme .idol-copy-card h4{color:#f0e5f4}
+    html.dark-theme .idol-copy-card>p:not(.world-kicker){color:#c6b8d0}
+    html.dark-theme .idol-signature-star{background:#4a3c59;border-color:#705f83;color:#e0caef}
+    html.dark-theme .idol-signature b{color:#f0e5f3}
+    html.dark-theme .idol-signature small{color:#c0b1cb}
+    html.dark-theme .idol-stage-stats span{background:#40354e;border-color:#665777}
+    html.dark-theme .idol-stage-stats b{color:#e0bee1}
+    html.dark-theme .idol-stage-stats small{color:#c0b0c8}
+    html.dark-theme .idol-stage{
+      border-color:#655578;
+      background:radial-gradient(ellipse at 50% 72%,rgba(126,82,135,.62),transparent 57%),radial-gradient(ellipse at 15% 10%,rgba(96,77,123,.48),transparent 27%),linear-gradient(155deg,#342b4a,#473149 53%,#342d4f)
+    }
+    html.dark-theme .idol-stage:before{border-color:rgba(238,214,242,.18);background:radial-gradient(ellipse,rgba(194,155,206,.18),rgba(89,69,112,.12) 65%,transparent 68%)}
+    html.dark-theme .idol-stage-grid{opacity:.14}
+    html.dark-theme .idol-beam{opacity:.35}
+    html.dark-theme .idol-stage-caption{background:rgba(55,43,67,.9);border-color:#79628e;color:#e6d0f0}
+    html.dark-theme .idol-stage-floor-label{color:#c7b0da}
+    html.dark-theme .idol-equalizer i{background:#d1acd8}
+    html.dark-theme .idol-stage-button{background:#4b3a57;border-color:#866c9c;color:#f0e5f3}
+    html.dark-theme .idol-closing-line{color:#c8b5ce}
+
+    @keyframes galleryPhotoEnter{from{opacity:.45;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+    @keyframes experienceEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes friendIdle{0%,100%{transform:translate3d(0,0,0) rotate(-.7deg)}50%{transform:translate3d(0,-5px,0) rotate(.7deg)}}
+    @keyframes friendCelebrate{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}34%{transform:translate3d(0,-13px,0) rotate(-5deg) scale(1.045)}68%{transform:translate3d(0,-3px,0) rotate(4deg) scale(1.02)}}
+    @keyframes teaLightPulse{from{opacity:.25}to{opacity:.8}}
+    @keyframes treatBounce{0%,100%{transform:translate3d(0,0,0) scale(1)}38%{transform:translate3d(0,-8px,0) scale(1.12)}72%{transform:translate3d(0,-2px,0) scale(1.04)}}
+    @keyframes plateServe{0%,100%{transform:scale(1)}38%{transform:scale(1.055)}72%{transform:scale(.99)}}
+    @keyframes softSparkle{0%,100%{opacity:.4;transform:translate3d(0,0,0) scale(.88) rotate(-6deg)}50%{opacity:1;transform:translate3d(0,-4px,0) scale(1.1) rotate(7deg)}}
+    @keyframes aiIdle{0%,100%{transform:translate3d(0,0,0) rotate(-.7deg)}50%{transform:translate3d(0,-6px,0) rotate(.7deg)}}
+    @keyframes micCharmIdle{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-5px,0) rotate(2deg)}}
+    @keyframes aiCheer{0%,100%{transform:translate3d(0,0,0) scale(1) rotate(0)}36%{transform:translate3d(0,-12px,0) scale(1.06) rotate(-4deg)}72%{transform:translate3d(0,-3px,0) scale(1.02) rotate(4deg)}}
+    @keyframes idolLightSweep{0%{transform:translate3d(-65%,0,0) rotate(-10deg);opacity:0}25%{opacity:1}100%{transform:translate3d(65%,0,0) rotate(-10deg);opacity:0}}
+    @keyframes beamPulse{from{opacity:.22}to{opacity:.9}}
+    @keyframes equalizerPulse{from{transform:scaleY(.4)}to{transform:scaleY(1.4)}}
+
+    @media(max-width:760px){
+      .album-modal{align-items:flex-end;padding:0}
+      .album-modal .gallery-panel{
+        width:100%;max-width:none;max-height:94dvh;
+        padding:23px 16px max(18px,env(safe-area-inset-bottom));
+        border-radius:25px 25px 0 0;border-bottom:0
+      }
+      .album-modal .album-heading{align-items:flex-start;padding-right:39px;gap:9px}
+      .album-modal .panel h2{font-size:27px}
+      .album-modal .subcopy{font-size:10px}
+      .album-edition{min-width:76px;padding:9px 7px;border-radius:14px}
+      .album-count-mark{font-size:16px}
+      .album-edition>span:nth-child(2){font-size:12px}
+      .album-edition small{font-size:5px;letter-spacing:.08em}
+      .gallery-layout{gap:8px;margin-top:13px}
+      .gallery-main{height:clamp(220px,38dvh,330px);min-height:0;aspect-ratio:4/3;border-radius:18px}
+      .gallery-main img{padding:8px}
+      .gallery-under-image{min-height:58px;padding:8px 0 5px;gap:7px}
+      .gallery-caption{font-size:14px}
+      .gallery-caption-label{font-size:6px}
+      .gallery-controls{gap:5px}
+      .gallery-control{width:35px;height:35px;border-radius:12px}
+      .gallery-position{min-width:41px;font-size:8px}
+      .gallery-side{gap:6px}
+      .gallery-side-heading b{font-size:7px}
+      .gallery-side-heading span{font-size:8px}
+      .thumb-list{gap:8px;padding:1px 1px 7px}
+      .thumb{flex:0 0 78px;width:78px;height:70px;border-radius:11px}
+      .thumb-info{padding:5px}
+      .thumb-caption{font-size:7px}
+      .gallery-side-note{font-size:8px}
+      .gallery-tools{align-items:stretch;flex-direction:column;gap:9px;margin-top:9px;padding-top:10px}
+      .gallery-tools .helper{font-size:8px;line-height:1.5}
+      .gallery-tools .button{width:100%;min-height:40px}
+      .fun-modal{align-items:flex-end;padding:0}
+      .fun-modal .fun-panel{
+        width:100%;max-width:none;max-height:94dvh;padding:22px 15px max(18px,env(safe-area-inset-bottom));
+        border-radius:25px 25px 0 0;border-bottom:0
+      }
+      .fun-modal-heading{margin-bottom:12px;padding-right:39px}
+      .fun-modal-heading h2{font-size:26px}
+      .fun-modal-heading .subcopy{font-size:10px;line-height:1.6}
+      .explore-tabs{gap:6px;margin:12px 0}
+      .explore-tab{min-height:60px;flex-direction:column;justify-content:center;gap:4px;padding:7px 3px;border-radius:13px;text-align:center}
+      .explore-tab-icon{width:29px;height:29px;flex:0 0 29px;border-radius:10px;font-size:15px}
+      .explore-tab-copy{gap:2px}
+      .explore-tab-copy b{font-size:10px}
+      .explore-tab-copy small{max-width:105px;font-size:6px}
+      .explore-tab-arrow{display:none}
+      .experience-heading{align-items:flex-start;gap:8px;margin-bottom:10px}
+      .experience-heading h3{font-size:21px}
+      .experience-heading .park-subtitle{font-size:9px}
+      .park-head-stamp{padding:6px 7px;font-size:5px;letter-spacing:.07em}
+      .tea-party-stage{min-height:254px;border-radius:18px}
+      .tea-party-sign{top:11px;padding:6px 9px;font-size:6px}
+      .tea-friend{bottom:39px}
+      .tea-friend-sakura{left:1%;width:clamp(80px,22vw,103px)}
+      .tea-friend-pudding{left:24%;width:clamp(61px,16vw,77px);bottom:35px}
+      .tea-friend-idol{right:22%;width:clamp(77px,20vw,93px)}
+      .tea-friend-bunny{right:1%;width:clamp(68px,18vw,84px);bottom:35px}
+      .tea-speech{top:-33px;max-width:118px;padding:6px 7px;font-size:7px}
+      .tea-party-button{bottom:9px;min-height:35px;padding:0 13px;font-size:8px}
+      .tea-spark{font-size:16px}
+      .dessert-play{grid-template-columns:88px minmax(0,1fr);gap:9px;margin-top:9px;padding:9px;border-radius:16px}
+      .dessert-showcase{min-height:139px;padding:7px;border-radius:13px}
+      .dessert-plate{width:62px;height:54px;margin-bottom:6px}
+      .dessert-plate>span{font-size:28px}
+      .dessert-showcase-label{font-size:5px}
+      .dessert-showcase>b{font-size:11px}
+      .dessert-showcase>small{font-size:6px}
+      .dessert-menu{gap:7px}
+      .dessert-menu-heading>b{font-size:12px}
+      .dessert-eyebrow{font-size:6px}
+      .dessert-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .dessert-pick{min-height:65px;display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto;gap:1px 5px;padding:7px 6px 6px 8px;border-radius:11px;text-align:left}
+      .dessert-pick-number{left:5px;top:3px;font-size:5px}
+      .dessert-pick-emoji{grid-row:1/3;grid-column:1;font-size:23px}
+      .dessert-pick>b{grid-column:2;align-self:end;font-size:9px}
+      .dessert-pick>small{grid-column:2;align-self:start;font-size:6px}
+      .dessert-pick-check{width:14px;height:14px;right:4px;top:4px;font-size:8px}
+      .sweet-mood{font-size:8px;min-height:26px}
+      .sakura-feature,.idol-experience-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+      .sakura-card-stage{min-height:295px;border-radius:18px}
+      .magic-aura{width:205px;height:205px}
+      .fan-card{width:128px;height:183px;border-radius:15px}
+      .magic-flip{width:146px;height:207px;border-radius:16px}
+      .magic-card-face{border-radius:15px}
+      .magic-card-face:before{inset:7px;border-radius:11px}
+      .magic-card-topline{top:14px;font-size:5px}
+      .magic-card-front img{width:110px;height:146px}
+      .magic-card-front small{font-size:6px}
+      .magic-card-stamp{right:12px;top:12px;font-size:14px}
+      .magic-card-back{padding:14px}
+      .magic-card-back b{font-size:8px}
+      .magic-card-back small{font-size:10px}
+      .back-flower{margin:10px 0;font-size:43px}
+      .magic-card-back-mark{bottom:14px;font-size:6px}
+      .magic-stage-caption{bottom:11px;font-size:6px}
+      .magic-orbit{font-size:17px}
+      .sakura-copy{padding:15px;border-radius:17px}
+      .sakura-copy h4{font-size:22px}
+      .sakura-copy .world-description{font-size:10px}
+      .sakura-card-collection{margin:11px 0}
+      .sakura-note-card{margin-bottom:10px;padding:10px 11px}
+      .sakura-note-card .magic-card-note{font-size:12px}
+      .sakura-reveal-button{min-height:39px;width:100%}
+      .sakura-hint{font-size:7px}
+      .idol-copy-card{padding:14px;border-radius:17px}
+      .idol-copy-card h4{font-size:23px}
+      .idol-copy-card>p:not(.world-kicker){font-size:10px}
+      .idol-signature{margin-top:11px}
+      .idol-stage-stats{margin-top:11px}
+      .idol-stage-stats span{padding:6px}
+      .idol-stage{min-height:300px;border-radius:18px}
+      .idol-stage-chibi{width:clamp(170px,52vw,205px);max-height:220px}
+      .idol-mic-charm{right:5%;bottom:45px;width:75px}
+      .idol-stage-caption{top:11px;padding:6px 9px;font-size:6px}
+      .idol-stage-floor-label{bottom:54px;font-size:5px}
+      .idol-equalizer{bottom:42px}
+      .idol-stage-button{bottom:8px;min-height:36px;font-size:7px}
+      .idol-closing-line{font-size:10px}
+    }
+    @media(max-width:390px){
+      .album-modal .gallery-panel{padding-inline:12px}
+      .album-modal .panel h2{font-size:24px}
+      .album-modal .subcopy{max-width:31ch;font-size:9px}
+      .gallery-main{height:clamp(205px,35dvh,285px)}
+      .explore-tabs{gap:4px}
+      .explore-tab{min-height:57px}
+      .explore-tab-copy b{font-size:9px}
+      .explore-tab-copy small{font-size:5px}
+      .tea-party-stage{min-height:236px}
+      .tea-friend-sakura{width:79px;left:0}
+      .tea-friend-pudding{width:59px;left:23%}
+      .tea-friend-idol{width:73px;right:21%}
+      .tea-friend-bunny{width:65px;right:0}
+      .dessert-play{grid-template-columns:78px minmax(0,1fr);padding:7px}
+      .dessert-showcase{min-height:132px}
+      .dessert-pick{min-height:62px}
+      .sakura-card-stage{min-height:270px}
+      .idol-stage{min-height:280px}
+    }
+    @media(max-height:700px) and (max-width:760px){
+      .fun-modal .fun-panel{max-height:96dvh}
+      .tea-party-stage{min-height:220px}
+      .tea-friend{bottom:35px}
+      .dessert-showcase{min-height:118px}
+      .sakura-card-stage{min-height:250px}
+      .idol-stage{min-height:255px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .explore-panel,.tea-friend,.tea-spark,.dessert-showcase.is-served .dessert-plate,
+      .dessert-showcase.is-served .dessert-plate>span,.dessert-pick.is-picked .dessert-pick-emoji,
+      .magic-flip .magic-card-inner,.idol-stage-chibi,.idol-mic-charm,.idol-stage.is-live:after,
+      .idol-stage.is-live .idol-beam,.idol-stage.is-live .idol-equalizer i{
+        animation:none!important;transition:none!important
+      }
+      .idol-stage.is-live .idol-equalizer i{transform:scaleY(.75)}
+    }
+    body.calm-mode .tea-friend,body.calm-mode .tea-spark,body.calm-mode .magic-orbit,
+    body.calm-mode .idol-stage-chibi,body.calm-mode .idol-mic-charm,
+    body.calm-mode .idol-stage.is-live:after,body.calm-mode .dessert-pick.is-picked .dessert-pick-emoji{
+      animation:none!important
+    }
+    body.calm-mode .tea-party-stage.is-partying .tea-friend,
+    body.calm-mode .idol-stage.is-live .idol-equalizer i{animation:none!important}
+  </style>
 </head>
 <body>
   <div class="page-bg"></div>
@@ -2805,83 +3476,152 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
 
   <div class="modal fun-modal" id="funModal" aria-hidden="true">
     <section class="panel wide fun-panel" role="dialog" aria-modal="true" aria-labelledby="funModalTitle">
-      <button class="close" data-close aria-label="Đóng">×</button>
+      <button class="close" data-close aria-label="Đóng khu khám phá">×</button>
       <header class="fun-modal-heading">
-        <p class="kicker">SWEET LITTLE WORLDS · 02</p>
-        <h2 id="funModalTitle">Một khu vườn dành riêng cho cậu.</h2>
-        <p class="subcopy">Mở tiệc cùng hội chibi, lật thẻ phép thuật và thắp sáng sân khấu idol.</p>
+        <p class="kicker">A LITTLE UNIVERSE · 03 EXPERIENCES</p>
+        <h2 id="funModalTitle">Chọn một thế giới để ghé thăm.</h2>
+        <p class="subcopy">Ba góc nhỏ, ba kiểu phép màu. Cậu chọn một nơi, mọi điều thú vị sẽ mở ra ngay tại đây.</p>
       </header>
-<section class="sweet-anime-park wrap reveal-on-scroll" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
-    <header class="park-heading">
-      <div><p class="section-label">A LITTLE ANIME TEA PARTY · 03</p><h2 id="sweetAnimeTitle">Tiệm bánh của những người bạn chibi.</h2><p class="park-subtitle">Một góc nhỏ để Sakura, cô nàng idol và hội thú bông cùng mở tiệc.</p></div>
-      <span class="park-head-stamp">♡ SWEET DAY ♡</span>
-    </header>
-    <div class="tea-party-stage" id="teaPartyStage"><button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Cô bé phép thuật gửi cậu một lời chúc lấp lánh! ✧" aria-label="Chạm vào cô bé phép thuật"><img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async"><span class="tea-speech">Tớ bắt được một lá bài rồi! ✧</span></button>
-      <button class="tea-friend tea-friend-pudding" type="button" data-tea-message="Mèo pudding chia cho cậu một chiếc bánh ngọt! 🍮" aria-label="Chạm vào mèo pudding"><img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="120" height="115" loading="lazy" decoding="async"><span class="tea-speech">Pudding của tớ đâu? ♡</span></button>
-      <button class="tea-friend tea-friend-idol" type="button" data-tea-message="Một lời cổ vũ từ sân khấu ngôi sao! ★" aria-label="Chạm vào chibi idol"><img src="./assets/mascots/chibi-idol-star.svg" alt="" width="140" height="165" loading="lazy" decoding="async"><span class="tea-speech">Let’s shine! ✦</span></button>
-      <button class="tea-friend tea-friend-bunny" type="button" data-tea-message="Thỏ cupcake mời cậu một chiếc bánh bé xinh! 🧁" aria-label="Chạm vào thỏ cupcake"><img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="125" height="125" loading="lazy" decoding="async"><span class="tea-speech">Mời cậu một chiếc bánh!</span></button>
-      <button class="tea-party-button" id="teaPartyButton" type="button" aria-pressed="false"><span>✧</span> Mở tiệc trà bánh <span>♡</span></button>
-    </div>
-    <div class="dessert-play">
-      <div class="dessert-play-copy"><span class="dessert-eyebrow">PICK A LITTLE TREAT</span><b id="sweetMood" aria-live="polite">Chọn một món ngọt để hội chibi gửi cậu lời chúc nhé!</b></div>
-      <div class="dessert-picks" aria-label="Chọn món ngọt">
-        <button class="dessert-pick" type="button" data-dessert="🍓" data-message="Một chiếc dâu tây ngọt ngào — mong ngày của cậu luôn mọng đầy niềm vui!"><span>🍓</span><small>Dâu tây</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🧁" data-message="Cupcake bé xinh dành cho một ngày thật đáng yêu."><span>🧁</span><small>Cupcake</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🍮" data-message="Một cốc pudding mềm mịn, gửi cậu chút dịu dàng."><span>🍮</span><small>Pudding</small></button>
-        <button class="dessert-pick" type="button" data-dessert="🍰" data-message="Thêm một lát bánh kem, thêm một điều ước thành hiện thực."><span>🍰</span><small>Bánh kem</small></button>
+
+      <nav class="explore-tabs" role="tablist" aria-label="Chọn thế giới khám phá">
+        <button class="explore-tab is-active" id="exploreTabBakery" type="button" role="tab" aria-selected="true" aria-controls="exploreBakeryPanel" data-explore-tab="bakery">
+          <span class="explore-tab-icon">🧁</span><span class="explore-tab-copy"><b>Tiệm bánh</b><small>Chọn món & mở tiệc</small></span><span class="explore-tab-arrow">↗</span>
+        </button>
+        <button class="explore-tab" id="exploreTabSakura" type="button" role="tab" aria-selected="false" aria-controls="exploreSakuraPanel" data-explore-tab="sakura">
+          <span class="explore-tab-icon">✿</span><span class="explore-tab-copy"><b>Thế giới Sakura</b><small>Lật mở thẻ phép thuật</small></span><span class="explore-tab-arrow">↗</span>
+        </button>
+        <button class="explore-tab" id="exploreTabIdol" type="button" role="tab" aria-selected="false" aria-controls="exploreIdolPanel" data-explore-tab="idol">
+          <span class="explore-tab-icon">★</span><span class="explore-tab-copy"><b>Sân khấu Ai</b><small>Thắp sáng đêm diễn</small></span><span class="explore-tab-arrow">↗</span>
+        </button>
+      </nav>
+
+      <div class="explore-scenes">
+        <section class="explore-panel bakery-experience is-active" id="exploreBakeryPanel" data-experience-panel="bakery" role="tabpanel" aria-labelledby="exploreTabBakery">
+          <section class="sweet-anime-park" id="sweetAnimePark" aria-labelledby="sweetAnimeTitle">
+            <header class="experience-heading">
+              <div><p class="section-label">THE LITTLE PASTRY CLUB · 01</p><h3 id="sweetAnimeTitle">Bàn tiệc đã sẵn sàng!</h3><p class="park-subtitle">Hội bạn chibi đang đợi cậu chọn món ngọt để bắt đầu bữa tiệc.</p></div>
+              <span class="park-head-stamp">♡ MADE WITH SUGAR ♡</span>
+            </header>
+
+            <div class="tea-party-stage" id="teaPartyStage">
+              <span class="tea-party-sign">SWEET DAY TEA PARTY <span>✦</span></span>
+              <span class="tea-stage-light light-a" aria-hidden="true"></span><span class="tea-stage-light light-b" aria-hidden="true"></span>
+              <span class="tea-stage-floor" aria-hidden="true"></span>
+              <span class="tea-spark tea-spark-a" aria-hidden="true">✦</span><span class="tea-spark tea-spark-b" aria-hidden="true">✧</span><span class="tea-spark tea-spark-c" aria-hidden="true">✿</span>
+              <button class="tea-friend tea-friend-sakura" type="button" data-tea-message="Sakura gửi cậu một lá bài may mắn — mong điều ước nào cũng thành hiện thực! ✧" aria-label="Chạm vào cô bé phép thuật">
+                <img src="./assets/mascots/chibi-magical-girl.svg" alt="" width="150" height="175" loading="lazy" decoding="async">
+                <span class="tea-speech">Tớ có một lá bài dành cho cậu! ✧</span>
+              </button>
+              <button class="tea-friend tea-friend-pudding" type="button" data-tea-message="Mèo pudding chia cho cậu một phần bánh mềm thật ngọt! 🍮" aria-label="Chạm vào mèo pudding">
+                <img src="./assets/mascots/chibi-pudding-cat.svg" alt="" width="120" height="115" loading="lazy" decoding="async">
+                <span class="tea-speech">Pudding đã sẵn sàng! ♡</span>
+              </button>
+              <button class="tea-friend tea-friend-idol" type="button" data-tea-message="Ai gửi cậu một lời cổ vũ lấp lánh — cứ tỏa sáng theo cách của cậu nhé! ★" aria-label="Chạm vào chibi idol">
+                <img src="./assets/mascots/chibi-idol-star.svg" alt="" width="140" height="165" loading="lazy" decoding="async">
+                <span class="tea-speech">Cậu là ngôi sao hôm nay! ✦</span>
+              </button>
+              <button class="tea-friend tea-friend-bunny" type="button" data-tea-message="Thỏ cupcake mời cậu một chiếc bánh bé xinh vừa mới ra lò! 🧁" aria-label="Chạm vào thỏ cupcake">
+                <img src="./assets/mascots/cupcake-bunny-v6.svg" alt="" width="125" height="125" loading="lazy" decoding="async">
+                <span class="tea-speech">Bánh vừa ra lò nè!</span>
+              </button>
+              <button class="tea-party-button" id="teaPartyButton" type="button" aria-pressed="false"><span>✧</span> Mở tiệc trà bánh <span>♡</span></button>
+            </div>
+
+            <div class="dessert-play">
+              <div class="dessert-showcase" id="dessertShowcase" aria-live="polite">
+                <div class="dessert-plate"><span id="dessertSelectedIcon">✧</span><i>♡</i></div>
+                <span class="dessert-showcase-label">MÓN NGỌT CỦA CẬU</span>
+                <b id="dessertSelectedName">Chưa chọn món</b>
+                <small>Chọn một món để bày lên bàn tiệc</small>
+              </div>
+              <div class="dessert-menu">
+                <div class="dessert-menu-heading"><span class="dessert-eyebrow">PICK YOUR LITTLE TREAT</span><b>Hôm nay cậu thích món nào?</b></div>
+                <div class="dessert-picks" aria-label="Chọn món ngọt">
+                  <button class="dessert-pick" type="button" data-dessert="🍓" data-dessert-label="Dâu tây" data-message="Một đĩa dâu tây mọng ngọt — mong hôm nay của cậu đầy ắp niềm vui!">
+                    <span class="dessert-pick-number">01</span><span class="dessert-pick-emoji">🍓</span><b>Dâu tây</b><small>Berry sweet</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="dessert-pick" type="button" data-dessert="🧁" data-dessert-label="Cupcake" data-message="Một chiếc cupcake bé xinh, phủ kem mềm và một chút phép màu dành riêng cho cậu.">
+                    <span class="dessert-pick-number">02</span><span class="dessert-pick-emoji">🧁</span><b>Cupcake</b><small>Little joy</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="dessert-pick" type="button" data-dessert="🍮" data-dessert-label="Pudding" data-message="Một cốc pudding mềm mịn — gửi cậu chút dịu dàng ngọt ngào.">
+                    <span class="dessert-pick-number">03</span><span class="dessert-pick-emoji">🍮</span><b>Pudding</b><small>Soft & sweet</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="dessert-pick" type="button" data-dessert="🍰" data-dessert-label="Bánh kem" data-message="Một lát bánh kem thật đẹp — thêm một điều ước, thêm một niềm vui mới.">
+                    <span class="dessert-pick-number">04</span><span class="dessert-pick-emoji">🍰</span><b>Bánh kem</b><small>Birthday slice</small><span class="dessert-pick-check" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <p class="sweet-mood" id="sweetMood" aria-live="polite">Chọn một món ngọt. Hội chibi sẽ cùng cậu mở tiệc!</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="explore-panel sakura-experience" id="exploreSakuraPanel" data-experience-panel="sakura" role="tabpanel" aria-labelledby="exploreTabSakura" hidden>
+          <div class="experience-heading">
+            <div><p class="section-label">CARDCAPTOR SAKURA · 02</p><h3>Một lá bài đang chờ được đánh thức.</h3><p class="park-subtitle">Chạm vào chiếc thẻ ở giữa để lật mở một lời chúc bí mật.</p></div>
+            <span class="park-head-stamp sakura-stamp">THE CLOW MISTERY</span>
+          </div>
+          <div class="sakura-feature">
+            <div class="magic-display sakura-card-stage">
+              <span class="magic-aura" aria-hidden="true"></span>
+              <span class="fan-card fan-card-back" aria-hidden="true"></span><span class="fan-card fan-card-mid" aria-hidden="true"></span>
+              <span class="magic-orbit magic-orbit-a" aria-hidden="true">✧</span><span class="magic-orbit magic-orbit-b" aria-hidden="true">✿</span><span class="magic-orbit magic-orbit-c" aria-hidden="true">☆</span>
+              <button class="magic-flip" id="magicCardButton" type="button" aria-label="Lật mở lá thẻ Sakura" aria-pressed="false">
+                <span class="magic-card-inner">
+                  <span class="magic-card-face magic-card-front">
+                    <span class="magic-card-topline">THE MAGIC COLLECTION</span>
+                    <img src="./assets/mascots/card-magic-charm-v6.svg" alt="Lá thẻ phép thuật hình ngôi sao" width="180" height="220" loading="lazy" decoding="async">
+                    <span class="magic-card-stamp">✦</span><small>TOUCH TO REVEAL</small>
+                  </span>
+                  <span class="magic-card-face magic-card-back">
+                    <span class="back-spark">✧</span><b id="magicCardSeal">THE BLOSSOM CARD</b><span class="back-flower">✿</span>
+                    <small id="magicCardBackText">Một điều ước đang chờ cậu mở ra.</small><span class="magic-card-back-mark">SAKURA · ♡</span>
+                  </span>
+                </span>
+              </button>
+              <span class="magic-stage-caption">✿ A WISH SEALED WITH MAGIC ✿</span>
+            </div>
+            <div class="sakura-copy">
+              <p class="world-kicker"><span>✿</span> CARD RELEASE · 001</p>
+              <h4>Thu thập một chút phép màu.</h4>
+              <p class="world-description">Mỗi lần mở thẻ, một lời chúc mới sẽ xuất hiện. Giữ lại điều khiến cậu mỉm cười nhất nhé.</p>
+              <div class="sakura-card-collection" aria-hidden="true"><span>✿</span><span>✧</span><span>☆</span><span>♡</span></div>
+              <div class="sakura-note-card"><span>YOUR SECRET MESSAGE</span><p class="magic-card-note" id="magicCardNote" aria-live="polite">Một cánh hoa nhỏ mang theo lời chúc dịu dàng.</p></div>
+              <button class="button button-main sakura-reveal-button" id="magicCardReveal" type="button"><span>✧</span> Mở lá thẻ phép thuật</button>
+              <small class="sakura-hint">Cậu cũng có thể chạm trực tiếp vào lá thẻ.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="explore-panel idol-experience" id="exploreIdolPanel" data-experience-panel="idol" role="tabpanel" aria-labelledby="exploreTabIdol" hidden>
+          <div class="experience-heading">
+            <div><p class="section-label">OSHI NO KO · AI HOSHINO · 03</p><h3>Đêm nay, ánh sao thuộc về Ai.</h3><p class="park-subtitle">Một sân khấu mini với ánh đèn, nhịp sáng và lời chúc dành riêng cho cậu.</p></div>
+            <span class="park-head-stamp idol-stamp">ONE IN A MILLION ★</span>
+          </div>
+          <div class="idol-experience-layout">
+            <div class="idol-copy-card">
+              <p class="world-kicker idol-kicker"><span>★</span> SPECIAL LIVE PERFORMANCE</p>
+              <h4>Shine a little brighter.</h4>
+              <p>Giữa hàng ngàn ánh đèn, vẫn có một ngôi sao tỏa sáng theo cách rất riêng. Chạm nút để bắt đầu màn trình diễn nhé.</p>
+              <div class="idol-signature"><span class="idol-signature-star">★</span><span><b>Ai Hoshino</b><small>Oshi no Ko · B.I. Komachi</small></span></div>
+              <div class="idol-stage-stats"><span><b>01</b><small>STAR</small></span><span><b>∞</b><small>WISHES</small></span><span><b>♡</b><small>FOR YOU</small></span></div>
+            </div>
+            <div class="idol-stage" id="idolStage">
+              <span class="idol-stage-grid" aria-hidden="true"></span>
+              <span class="idol-beam beam-left" aria-hidden="true"></span><span class="idol-beam beam-right" aria-hidden="true"></span>
+              <span class="idol-stage-star star-left" aria-hidden="true">✦</span><span class="idol-stage-star star-right" aria-hidden="true">✧</span><span class="idol-stage-star star-top" aria-hidden="true">★</span>
+              <span class="idol-stage-caption" id="idolStageCaption">ONE IN A MILLION ✦</span>
+              <span class="idol-stage-platform" aria-hidden="true"></span>
+              <img class="idol-stage-chibi" src="./assets/mascots/chibi-idol-star.svg" alt="Chibi idol Ai với tóc hồng và ánh sao" width="190" height="220" loading="lazy" decoding="async">
+              <img class="idol-mic-charm" src="./assets/mascots/idol-stage-charm-v6.svg" alt="" width="120" height="114" loading="lazy" decoding="async">
+              <div class="idol-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="idol-stage-floor-label">THE STAGE IS YOURS · ♡</span>
+              <button class="idol-stage-button" id="idolStageButton" type="button" aria-pressed="false"><span>★</span> Bật đèn sân khấu <span>★</span></button>
+            </div>
+          </div>
+          <p class="idol-closing-line"><span>✧</span> Mong cậu luôn tìm thấy ánh sáng của riêng mình.</p>
+        </section>
       </div>
-    </div>
-  </section>
-
-  <section class="favorite-worlds wrap reveal-on-scroll" id="favoriteWorlds" aria-labelledby="favoriteWorldsTitle">
-    <header class="world-heading">
-      <div><p class="section-label">HER LITTLE UNIVERSE · 02</p><h2 class="moments-title" id="favoriteWorldsTitle">Những thế giới cậu yêu thích.</h2></div>
-      <p class="world-heading-note">một chút phép thuật, một chút ánh sao <span>✦</span></p>
-    </header>
-    <div class="world-grid">
-      <article class="world-card sakura-world">
-        <div class="world-copy">
-          <p class="world-kicker"><span>✿</span> CARDCAPTOR SAKURA</p>
-          <h3>Gửi cậu một lá thư từ thế giới phép thuật.</h3>
-          <p class="world-description">Cánh hoa anh đào, chiếc chìa khóa nhỏ và những lá thẻ mang điều ước. Chạm vào lá thẻ để mở một lời chúc bí mật nhé.</p>
-          <div class="world-footnote"><span class="world-dot">✧</span><span><b>Sakura Kinomoto</b><small>Cardcaptor Sakura · Thủ lĩnh thẻ bài</small></span></div>
-        </div>
-        <div class="magic-display">
-          <span class="fan-card fan-card-back"></span><span class="fan-card fan-card-mid"></span>
-          <button class="magic-flip" id="magicCardButton" type="button" aria-label="Lật thẻ phép thuật" aria-pressed="false">
-            <span class="magic-card-inner">
-              <span class="magic-card-face magic-card-front"><img src="./assets/mascots/card-magic-charm-v6.svg" alt="" width="180" height="220" loading="lazy" decoding="async"><span class="magic-card-stamp">✦</span><small>CHẠM ĐỂ MỞ THẺ</small></span>
-              <span class="magic-card-face magic-card-back"><span class="back-spark">✧</span><b id="magicCardSeal">THE BLOSSOM CARD</b><span class="back-flower">✿</span><small>một điều ước đang chờ</small></span>
-            </span>
-          </button>
-          <span class="magic-orbit magic-orbit-a">✧</span><span class="magic-orbit magic-orbit-b">✿</span>
-          <p class="magic-card-note" id="magicCardNote" aria-live="polite">Một cánh hoa nhỏ mang theo lời chúc dịu dàng.</p>
-        </div>
-      </article>
-      <article class="world-card idol-world">
-        <div class="world-copy">
-          <p class="world-kicker idol-kicker"><span>★</span> OSHI NO KO · IDOL STAGE</p>
-          <h3>Đêm nay, sân khấu thuộc về Ai.</h3>
-          <p class="world-description">Ánh đèn hồng tím, những chiếc lightstick và hàng ngàn vì sao. Bấm nút để bật sân khấu mini dành riêng cho cậu.</p>
-          <div class="world-footnote"><span class="world-dot idol-dot">★</span><span><b>Ai Hoshino</b><small>Oshi no Ko · Shine like a star</small></span></div>
-        </div>
-        <div class="idol-stage" id="idolStage">
-          <span class="idol-beam beam-left"></span><span class="idol-beam beam-right"></span>
-          <span class="idol-stage-star star-left">✦</span><span class="idol-stage-star star-right">✧</span>
-          <img class="idol-stage-chibi" src="./assets/mascots/chibi-idol-star.svg" alt="Chibi idol tóc hồng với micro và ngôi sao" width="150" height="175" loading="lazy" decoding="async">
-          <img class="idol-mic-charm" src="./assets/mascots/idol-stage-charm-v6.svg" alt="" width="120" height="114" loading="lazy" decoding="async">
-          <span class="idol-stage-caption" id="idolStageCaption">ONE IN A MILLION ✦</span>
-          <button class="idol-stage-button" id="idolStageButton" type="button" aria-pressed="false"><span>✦</span> Thắp sáng sân khấu</button>
-        </div>
-      </article>
-    </div>
-    <div class="sweet-bar">
-      <img src="./assets/mascots/cupcake-bunny-v6.svg" alt="Thỏ chibi trong chiếc bánh cupcake" width="112" height="112" loading="lazy" decoding="async">
-      <div class="sweet-copy"><span class="world-kicker sweet-kicker">A TINY PASTRY CORNER</span><b>Một góc nhỏ dành cho tín đồ đồ ngọt.</b><small>Bánh kem mềm, dâu tây, pudding và những chiếc cupcake xinh xắn.</small></div>
-      <div class="sweet-treats" aria-label="Món ngọt yêu thích"><span>🍓</span><span>🧁</span><span>🍮</span><span>🍰</span></div>
-    </div>
-  </section>
-
     </section>
   </div>
 
@@ -2958,45 +3698,54 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
     <div class="panel-actions"><button class="button button-outline" id="copyLetter">Sao chép lời nhắn</button><button class="button button-main" id="editFromLetter">Chỉnh sửa nội dung</button></div>
   </section></div>
 
-  <div class="modal album-modal" id="galleryModal" aria-hidden="true"><section class="panel wide gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
-    <button class="close" data-close aria-label="Đóng">×</button>
-    <header class="album-heading">
-      <div class="album-heading-copy">
-        <p class="kicker">THE MEMORY BOOK <span>· 02</span></p>
-        <h2 id="galleryTitle">Những ngày mình muốn giữ.</h2>
-        <p class="subcopy">Một vài khoảnh khắc nhỏ, được cất lại thật cẩn thận.</p>
-      </div>
-      <div class="album-edition"><span id="galleryCount">0 tấm ảnh</span><small>một cuốn album nhỏ</small></div>
-    </header>
+  <div class="modal album-modal" id="galleryModal" aria-hidden="true">
+    <section class="panel wide gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <button class="close" data-close aria-label="Đóng album">×</button>
+      <header class="album-heading">
+        <div class="album-heading-copy">
+          <p class="kicker">THE MEMORY BOOK <span>· 02</span></p>
+          <h2 id="galleryTitle">Những ngày mình muốn giữ.</h2>
+          <p class="subcopy">Mỗi bức ảnh là một trang nhỏ. Chọn ảnh bên dưới để xem, hoặc mở trình chỉnh sửa để thêm kỷ niệm.</p>
+        </div>
+        <div class="album-edition">
+          <span class="album-count-mark">✧</span>
+          <span id="galleryCount">0 tấm ảnh</span>
+          <small>ALBUM CỦA RIÊNG CẬU</small>
+        </div>
+      </header>
 
-    <div class="gallery-layout">
-      <div class="gallery-showcase">
-        <div class="gallery-main" id="galleryMain" aria-live="polite"></div>
-        <div class="gallery-under-image">
-          <p class="gallery-caption" id="galleryCaption">Một góc nhỏ cho những điều đáng nhớ.</p>
-          <div class="gallery-controls">
-            <button class="gallery-control" id="prevPhoto" type="button" aria-label="Ảnh trước">‹</button>
-            <span class="gallery-position" id="galleryPosition">01 / 00</span>
-            <button class="gallery-control" id="nextPhoto" type="button" aria-label="Ảnh tiếp theo">›</button>
+      <div class="gallery-layout">
+        <div class="gallery-showcase">
+          <div class="gallery-main" id="galleryMain" aria-live="polite" aria-label="Ảnh kỷ niệm đang chọn"></div>
+          <div class="gallery-under-image">
+            <div class="gallery-caption-wrap">
+              <span class="gallery-caption-label">A LITTLE MEMORY</span>
+              <p class="gallery-caption" id="galleryCaption">Một góc nhỏ cho những điều đáng nhớ.</p>
+            </div>
+            <div class="gallery-controls" aria-label="Điều hướng album">
+              <button class="gallery-control" id="prevPhoto" type="button" aria-label="Ảnh trước">‹</button>
+              <span class="gallery-position" id="galleryPosition">00 / 00</span>
+              <button class="gallery-control" id="nextPhoto" type="button" aria-label="Ảnh tiếp theo">›</button>
+            </div>
           </div>
         </div>
+
+        <aside class="gallery-side">
+          <div class="gallery-side-heading">
+            <div><b>NHỮNG TRANG ẢNH</b><span>Chạm vào một tấm để mở</span></div>
+            <small id="gallerySideCount">0 / 6</small>
+          </div>
+          <div class="thumb-list" id="thumbList" aria-label="Chọn ảnh trong album"></div>
+          <p class="gallery-side-note">Trên điện thoại, cậu có thể vuốt dải ảnh sang ngang để xem tất cả.</p>
+        </aside>
       </div>
 
-      <aside class="gallery-side">
-        <div class="gallery-side-heading">
-          <span>NHỮNG TRANG ẢNH</span>
-          <small id="gallerySideCount">0 / 6</small>
-        </div>
-        <div class="thumb-list" id="thumbList" aria-label="Chọn ảnh trong album"></div>
-        <p class="gallery-side-note">Chọn một tấm ảnh để xem lớn hơn.</p>
-      </aside>
-    </div>
-
-    <footer class="gallery-tools">
-      <span class="helper"><span class="gallery-note-mark">✳</span> Ảnh tải từ máy chỉ hiển thị trên thiết bị này; dùng URL công khai để gửi kèm trong link thiệp.</span>
-      <button class="button button-main" id="editPhotos" type="button">Sắp xếp album <span>↗</span></button>
-    </footer>
-  </section></div>
+      <footer class="gallery-tools">
+        <span class="helper"><span class="gallery-note-mark">✳</span> Ảnh tải từ máy chỉ lưu trên thiết bị này. Muốn chia sẻ album qua link, hãy dùng URL ảnh công khai.</span>
+        <button class="button button-main" id="editPhotos" type="button">Thêm / sắp xếp ảnh <span>↗</span></button>
+      </footer>
+    </section>
+  </div>
 
   <div class="modal" id="wishModal" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
     <button class="close" data-close aria-label="Đóng">×</button>
