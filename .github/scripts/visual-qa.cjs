@@ -1,0 +1,122 @@
+const fs = require('node:fs/promises');
+const { chromium } = require('playwright');
+
+const BASE_URL = 'http://127.0.0.1:4173/';
+const OUT = 'artifacts/visual-qa';
+const ANDROID_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36';
+
+const targets = [
+  { name: 'android-360x800', width: 360, height: 800, dpr: 3, mobile: true },
+  { name: 'android-393x873', width: 393, height: 873, dpr: 2.75, mobile: true },
+  { name: 'desktop-1365x900', width: 1365, height: 900, dpr: 1, mobile: false },
+];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+(async () => {
+  await fs.mkdir(OUT, { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  const report = [];
+
+  try {
+    for (const target of targets) {
+      const context = await browser.newContext({
+        viewport: { width: target.width, height: target.height },
+        deviceScaleFactor: target.dpr,
+        isMobile: target.mobile,
+        hasTouch: target.mobile,
+        userAgent: target.mobile ? ANDROID_UA : undefined,
+        colorScheme: 'light',
+      });
+      const page = await context.newPage();
+      const pageErrors = [];
+      page.on('pageerror', error => pageErrors.push(String(error)));
+
+      const response = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+      assert(response && response.ok(), target.name + ': site did not return HTTP 200');
+      await page.waitForTimeout(900);
+
+      const light = await page.evaluate(() => ({
+        width: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        theme: document.documentElement.classList.contains('dark-theme'),
+        rootBackground: getComputedStyle(document.documentElement).backgroundColor,
+        themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
+      }));
+      assert(light.documentWidth <= light.width + 1, target.name + ': horizontal overflow in light mode');
+
+      // Set the saved preference and reload to test the no-white-flash initialization path.
+      await page.evaluate(() => localStorage.setItem('a-little-day-theme', 'dark'));
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(1000);
+
+      const dark = await page.evaluate(() => {
+        const bg = document.querySelector('.page-bg');
+        return {
+          width: innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          rootTheme: document.documentElement.classList.contains('dark-theme'),
+          bodyTheme: document.body.classList.contains('dark-theme'),
+          rootBackground: getComputedStyle(document.documentElement).backgroundColor,
+          bodyBackground: getComputedStyle(document.body).backgroundColor,
+          pageBackgroundDisplay: bg ? getComputedStyle(bg).display : 'missing',
+          themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
+          cakeAnimation: document.querySelector('.cake-art')
+            ? getComputedStyle(document.querySelector('.cake-art')).animationName : 'missing',
+        };
+      });
+
+      assert(dark.rootTheme, target.name + ': html root did not receive dark theme');
+      assert(dark.bodyTheme, target.name + ': body did not receive dark theme');
+      assert(dark.themeColor === '#211c25', target.name + ': Android browser theme-color is not dark');
+      assert(dark.pageBackgroundDisplay === 'none', target.name + ': dark root background fallback is not active');
+      assert(dark.documentWidth <= dark.width + 1, target.name + ': horizontal overflow in dark mode');
+      assert(dark.cakeAnimation !== 'none' && dark.cakeAnimation !== 'missing',
+        target.name + ': cake idle animation missing');
+
+      await page.screenshot({
+        path: OUT + '/' + target.name + '-dark.png',
+        fullPage: true,
+        animations: 'disabled',
+      });
+
+      await page.locator('#themeToggle').click();
+      await page.waitForTimeout(250);
+      const lightAgain = await page.evaluate(() => ({
+        rootTheme: document.documentElement.classList.contains('dark-theme'),
+        bodyTheme: document.body.classList.contains('dark-theme'),
+        themeColor: document.querySelector('meta[name="theme-color"]')?.content || null,
+        documentWidth: document.documentElement.scrollWidth,
+        width: innerWidth,
+      }));
+      assert(!lightAgain.rootTheme && !lightAgain.bodyTheme,
+        target.name + ': switching back to light did not clear both theme classes');
+      assert(lightAgain.themeColor === '#faf7f4', target.name + ': light browser theme-color did not restore');
+      assert(lightAgain.documentWidth <= lightAgain.width + 1,
+        target.name + ': horizontal overflow after returning to light mode');
+
+      await page.screenshot({
+        path: OUT + '/' + target.name + '-light.png',
+        fullPage: true,
+        animations: 'disabled',
+      });
+
+      assert(pageErrors.length === 0,
+        target.name + ': browser JavaScript errors: ' + pageErrors.join(' | '));
+
+      report.push({ target: target.name, light, dark, lightAgain, pageErrors });
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+
+  await fs.writeFile(OUT + '/report.json', JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
