@@ -181,6 +181,8 @@ async function screenshot(page, name) {
 
       // Cardcaptor Sakura: tab, flip interaction, and alternate message.
       await page.locator('#exploreTabSakura').click();
+      assert(await page.locator('#funModal .fun-panel').evaluate(el => el.scrollTop === 0),
+        target.name + ': explore modal did not reset scroll on tab change');
       assert(!(await page.locator('#exploreSakuraPanel').evaluate(el => el.hidden)),
         target.name + ': Sakura tab did not open');
       assert(await page.locator('#exploreBakeryPanel').evaluate(el => el.hidden),
@@ -197,8 +199,12 @@ async function screenshot(page, name) {
 
       // Oshi no Ko / Ai Hoshino: full stage, live mode, and no overflow.
       await page.locator('#exploreTabIdol').click();
+      assert(await page.locator('#funModal .fun-panel').evaluate(el => el.scrollTop === 0),
+        target.name + ': explore modal did not reset scroll on Ai tab');
       assert(!(await page.locator('#exploreIdolPanel').evaluate(el => el.hidden)),
         target.name + ': Ai stage tab did not open');
+      assert(await page.locator('#toast').evaluate(el => !el.classList.contains('show')),
+        target.name + ': previous toast is covering the explore scene');
       await waitForImages(page, '#idolStage img');
       await page.locator('#idolStageButton').click();
       assert(await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live')),
