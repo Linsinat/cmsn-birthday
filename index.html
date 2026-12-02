@@ -2369,6 +2369,108 @@ body.dark-theme main.hero .art-disc{
     animation:none!important;
   }
 }
+
+/* ===== Final dark-edge + smooth-motion audit ===== */
+body.dark-theme{
+  background:#211c25!important;
+  color:#eee4ed!important;
+  color-scheme:dark;
+}
+body.dark-theme .page-bg{
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(112,72,100,.20),transparent 30%),
+    radial-gradient(ellipse at 92% 24%,rgba(76,70,112,.20),transparent 32%),
+    radial-gradient(ellipse at 55% 100%,rgba(91,67,82,.16),transparent 40%),
+    linear-gradient(145deg,#211c25 0%,#241f2a 58%,#211f2b 100%)!important;
+}
+body.dark-theme .topbar{
+  background:rgba(35,29,40,.88)!important;
+  border-color:#4a3d4d!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.12);
+}
+body.dark-theme .wordmark-copy strong,
+body.dark-theme .top-btn,
+body.dark-theme .top-btn:not(.primary),
+body.dark-theme .footer,
+body.dark-theme .section-side,
+body.dark-theme .birthday-kicker{
+  color:#d8c8d7!important;
+}
+body.dark-theme .top-btn:not(.primary){
+  background:#302735!important;
+  border-color:#504153!important;
+}
+body.dark-theme .top-btn:hover{
+  background:#403344!important;
+  border-color:#77596d!important;
+}
+body.dark-theme .birthday-panel,
+body.dark-theme .sweet-anime-park,
+body.dark-theme .world-section,
+body.dark-theme .moments-section{
+  color:#e9dce8;
+}
+body.dark-theme .birthday-panel,
+body.dark-theme .sweet-anime-park{
+  border-color:#514253!important;
+  background:linear-gradient(145deg,#2a2430,#302634 58%,#292737)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.18)!important;
+}
+body.dark-theme .birthday-title,
+body.dark-theme .moments-title,
+body.dark-theme .park-heading h2,
+body.dark-theme .sweet-copy>b{
+  color:#f0e2ed!important;
+}
+body.dark-theme .birthday-subtitle,
+body.dark-theme .park-subtitle,
+body.dark-theme .world-heading-note,
+body.dark-theme .sweet-copy>small{
+  color:#c8b6c8!important;
+}
+body.dark-theme .footer{border-color:#4c3f4d!important}
+body.dark-theme .art-caption{color:#c6b4c7!important}
+body.dark-theme .hero-copy,
+body.dark-theme .art-stage,
+body.dark-theme .birthday-panel,
+body.dark-theme .sweet-anime-park,
+body.dark-theme .tea-party-stage{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* Keep moving art on transforms and remove expensive permanent SVG filters. */
+.cake-art,.magical-sticker,.favorite-mascot,.idol-stage-chibi,.tea-friend,.tea-friend img{
+  backface-visibility:hidden;
+  transform:translateZ(0);
+}
+.cake-button,.cake-art,.magical-sticker,.favorite-mascot,.idol-stage-chibi,.tea-friend{filter:none!important}
+.magical-sticker{will-change:auto!important}
+.cake-art{animation:birthdayCakeFloat 6.4s cubic-bezier(.42,0,.58,1) infinite!important}
+.magical-sticker{animation:chibiIdleSoft 4.6s cubic-bezier(.42,0,.58,1) infinite!important}
+.favorite-mascot{animation:puddingIdle 4.2s ease-in-out infinite!important}
+.idol-stage-chibi{animation:idolIdle 4.8s ease-in-out infinite!important}
+.tea-friend{animation:teaIdle 5s ease-in-out infinite!important}
+@keyframes birthdayCakeFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
+@keyframes chibiIdleSoft{0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}50%{transform:translate3d(0,-5px,0) rotate(.6deg)}}
+@keyframes puddingIdle{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+@keyframes idolIdle{0%,100%{transform:translate3d(0,0,0) rotate(-.5deg)}50%{transform:translate3d(0,-4px,0) rotate(.5deg)}}
+@keyframes teaIdle{0%,100%{transform:translate3d(0,0,0) rotate(-.5deg)}50%{transform:translate3d(0,-4px,0) rotate(.5deg)}}
+@media(max-width:760px){
+  .floating-decor{opacity:.38!important}
+  .sakura-drift{opacity:.48!important}
+  .cake-button,.cake-art,.magical-sticker,.favorite-mascot,.idol-stage-chibi,.tea-friend{filter:none!important}
+  .cake-art{animation-duration:7.2s!important}
+  .magical-sticker{animation-duration:5.2s!important}
+  .tea-friend{animation-duration:5.8s!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.motion-override) .cake-art,
+  body:not(.motion-override) .magical-sticker,
+  body:not(.motion-override) .favorite-mascot,
+  body:not(.motion-override) .idol-stage-chibi,
+  body:not(.motion-override) .tea-friend{animation:none!important}
+}
+
 </style>
 
 </head>
