@@ -3752,8 +3752,15 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
   #galleryModal .gallery-empty p{max-width:32ch;margin:0;font-size:11px;line-height:1.5}
   #galleryModal .gallery-empty .button{min-height:42px;margin-top:3px;padding:0 18px}
   #galleryModal.is-empty .gallery-under-image,
-  #galleryModal.is-empty .gallery-side,
-  #galleryModal.is-empty .gallery-tools{display:none!important}
+  #galleryModal.is-empty .gallery-side{display:none!important}
+  #galleryModal.is-empty .gallery-empty .button{display:none!important}
+  #galleryModal.is-empty .gallery-tools{
+    display:flex!important;align-items:center;justify-content:flex-end;
+    margin-top:7px;padding:8px 0 0!important;border-top:1px solid #eadde7;
+    background:transparent!important
+  }
+  #galleryModal.is-empty .gallery-tools .helper{display:none!important}
+  #galleryModal.is-empty .gallery-tools .button{display:inline-flex!important;min-width:150px;min-height:42px}
   html.dark-theme #galleryModal .gallery-empty{
     background:radial-gradient(ellipse at 50% 22%,rgba(190,139,178,.15),transparent 58%),linear-gradient(145deg,#302836,#352b3b 58%,#302d3d);
     border-color:#59465d;
@@ -3761,6 +3768,12 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
   html.dark-theme #galleryModal .gallery-empty-mark{background:#463447;border-color:#946d88;color:#f2c4dc}
   html.dark-theme #galleryModal .gallery-empty .button{background:linear-gradient(110deg,#d894b0,#bb8dbd);border-color:#d49ab8;color:#342333}
 
+  .explore-random-button.is-shuffling{animation:randomButtonPop .5s cubic-bezier(.2,.8,.25,1)}
+  .explore-panel.is-active{animation:exploreSceneEnter .42s cubic-bezier(.2,.72,.22,1) both;will-change:transform,opacity}
+  @keyframes exploreSceneEnter{0%{opacity:0;transform:translate3d(0,12px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){
+    .explore-panel.is-active,.explore-random-button.is-shuffling{animation:none!important;transition:none!important}
+  }
   /* The tabs are a real opaque shelf, not a transparent layer over the characters. */
   .fun-modal .explore-tabs{
     position:sticky;top:0;z-index:30;
@@ -4109,7 +4122,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
               <img class="idol-mic-charm" src="./assets/mascots/idol-stage-charm-v6.svg" alt="" width="120" height="114" loading="lazy" decoding="async">
               <div class="idol-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <span class="idol-stage-floor-label">THE STAGE IS YOURS · ♡</span>
-              <button class="idol-stage-button" id="idolStageButton" type="button" aria-pressed="false"><span>★</span> Bật đèn sân khấu <span>★</span></button>
+              <button class="idol-stage-button" id="idolStageButton" type="button" aria-pressed="false"><span>★</span> Bắt đầu concert <span>★</span></button>
             </div>
           </div>
           <section class="idol-quest-card" aria-label="Thử thách cổ vũ Ai">
@@ -5617,7 +5630,7 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       window.clearTimeout(idolStageTimer);
       $('idolStage').classList.remove('is-live');
       $('idolStageButton').setAttribute('aria-pressed','false');
-      $('idolStageButton').innerHTML='<span>★</span> Bật đèn sân khấu <span>★</span>';
+      $('idolStageButton').innerHTML='<span>★</span> Bắt đầu concert <span>★</span>';
       $('idolStageCaption').textContent='ONE IN A MILLION ✦';
       $('idolTapButton').disabled=true;
       $('idolQuestStatus').textContent='Bật sân khấu để bắt đầu thử thách.';
@@ -5761,6 +5774,11 @@ body.dark-theme .birthday-panel.is-unset .count-unit small {
       const choices=['bakery','sakura','idol'].filter(name=>name!==lastRandomExperience);
       const name=choices[Math.floor(Math.random()*choices.length)];
       lastRandomExperience=name;
+      const randomButton=$('exploreRandomButton');
+      randomButton.classList.remove('is-shuffling');
+      void randomButton.offsetWidth;
+      randomButton.classList.add('is-shuffling');
+      window.setTimeout(()=>randomButton.classList.remove('is-shuffling'),560);
       setExploreExperience(name);
       $('exploreDiscoveryText').textContent=randomExperienceNames[name];
       if(name==='bakery')chooseRandomDessert(true);
