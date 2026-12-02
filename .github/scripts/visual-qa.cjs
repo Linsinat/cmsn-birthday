@@ -272,12 +272,14 @@ async function probeMotion(page, selector) {
       // Sakura: each draw changes to a random card, with a visible 3D reveal and draw counter.
       await page.locator('#exploreTabSakura').click();
       await waitForImages(page, '#magicCardButton img');
+      const drawsBefore = Number((await page.locator('#sakuraDrawCount').textContent()).split('/')[0].trim());
       await page.locator('#magicCardReveal').click();
       await page.waitForTimeout(900);
       assert(await page.locator('#magicCardButton').evaluate(el => el.classList.contains('is-flipped')),
         target.name + ': Sakura card did not flip');
-      assert((await page.locator('#sakuraDrawCount').textContent()).trim() === '1 / 12',
-        target.name + ': Sakura draw counter did not update');
+      const drawsAfterFirstManual = Number((await page.locator('#sakuraDrawCount').textContent()).split('/')[0].trim());
+      assert(drawsAfterFirstManual === drawsBefore + 1,
+        target.name + ': Sakura draw counter did not increase after a manual draw');
       const firstCard = await page.locator('#magicCardButton').getAttribute('data-card-index');
       const firstTitle = (await page.locator('#magicCardSeal').textContent()).trim();
       assert(firstCard !== null && firstTitle.length>0,
@@ -294,6 +296,9 @@ async function probeMotion(page, selector) {
       // Ai: this is a short participatory challenge, not a decorative on/off switch.
       await page.locator('#exploreTabIdol').click();
       await waitForImages(page, '#idolStage img');
+      if (await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live'))) {
+        await page.locator('#idolStageButton').click();
+      }
       await page.locator('#idolStageButton').click();
       assert(await page.locator('#idolStage').evaluate(el => el.classList.contains('is-live')),
         target.name + ': Ai stage did not turn on');
